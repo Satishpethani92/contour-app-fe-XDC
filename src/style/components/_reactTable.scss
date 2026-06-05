@@ -1,0 +1,46 @@
+@import '../variables';
+
+.react-table {
+  color: $iron-gray;
+  thead {
+    border-top: 1px solid $granite-gray;
+  }
+  & > thead,
+  & > tbody {
+    tr {
+      border-bottom: 1px solid $granite-gray;
+      th {
+        font-weight: 600;
+      }
+      th,
+      td {
+        padding: 16px 0px 16px 16px;
+        word-wrap: break-word;
+        text-align: left;
+        line-height: 1.5rem;
+        font-size: 1rem;
+      }
+
+      th[title='Toggle SortBy'] {
+        text-decoration-line: underline;
+        text-underline-position: under;
+      }
+      th:last-child {
+        padding-right: 16px;
+      }
+      a {
+        color: $link-color;
+      }
+    }
+  }
+
+  & > tbody {
+    tr:hover {
+      background-color: $ice-blue !important;
+    }
+  }
+
+  &--sort {
+    margin-left: 7px;
+  }
+}

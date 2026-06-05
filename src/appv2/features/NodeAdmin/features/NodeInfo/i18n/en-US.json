@@ -1,0 +1,7 @@
+{
+  "nodeInformation": "Node Information",
+  "nodeDetails": "Node Details",
+  "nodeX500Name": "Node X500 name",
+  "contourVersion": "Contour version",
+  "error": "Failed to retrieve node information"
+}

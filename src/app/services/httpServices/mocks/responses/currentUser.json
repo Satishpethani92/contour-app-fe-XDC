@@ -1,0 +1,25 @@
+{
+  "id": "sample-user-id",
+  "username": "sample-user",
+  "displayName": "sample-user",
+  "email": "sample-user@gmail.com",
+  "staffId": null,
+  "contactCountryCode": null,
+  "contactNumber": null,
+  "newUser": true,
+  "accountEnabled": true,
+  "allowedRetries": 5,
+  "roles": ["sample-maker-id", "sample-checker-id", "sample-approver-id"],
+  "status": {
+    "createdBy": "BUILTIN:2d10a7e4-0675-459d-b081-8de3c421aa25",
+    "checkedBy": "BUILTIN:2d10a7e4-0675-459d-b081-8de3c421aa25",
+    "prevObjId": "7f25b1b1-9121-492d-aa59-9761a3ee85ec",
+    "creationTime": 1587960175904,
+    "checkedAt": 1587960175913,
+    "action": "ADDED",
+    "checkResult": true,
+    "active": true
+  },
+  "properties": [],
+  "scopedId": "sample-user-scope-id"
+}

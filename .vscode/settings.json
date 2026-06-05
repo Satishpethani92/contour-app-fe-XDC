@@ -1,0 +1,31 @@
+{
+  // File-specific formatter configurations
+  "[javascript]": {
+    "editor.defaultFormatter": "rvest.vs-code-prettier-eslint", // Combines Prettier and ESLint for JavaScript
+    "editor.formatOnSave": true // Enable format on save for JavaScript files
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "rvest.vs-code-prettier-eslint", // Prettier + ESLint for TypeScript
+    "editor.formatOnSave": true
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "rvest.vs-code-prettier-eslint", // For .tsx files
+    "editor.formatOnSave": true
+  },
+  "[scss]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode", // Use Prettier for SCSS
+    "editor.formatOnSave": true
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode", // Prettier for JSON
+    "editor.formatOnSave": true
+  },
+
+  // Disable global formatOnSave to avoid accidental formatting
+  "editor.formatOnSave": false,
+
+  // ESLint: Automatically fix issues on save
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  }
+}

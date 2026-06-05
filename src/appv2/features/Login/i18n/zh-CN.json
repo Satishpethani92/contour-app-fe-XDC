@@ -1,0 +1,19 @@
+{
+  "cannotLogin": "无法登录？",
+  "loginViaSSO": "通过单点登录 (SSO) 方式登录",
+  "error.unregisteredUser": "该用户尚未注册，请与您的管理员联系",
+  "error.accountLocked": "用户名或密码错误。由于尝试登录失败次数过多，该账户已被锁定。已向您发送一封电子邮件以重置您的密码。",
+  "error.invalidUsernameOrPassword": "用户名或密码错误。",
+  "error.otpVerificationError": "验证被否绝。您的操作无法完成。",
+  "error.unknownError": "发生未知错误，请与您的管理员联系。",
+  "error.ssoFail": "单点登录失败，请与您公司的管理员联系。",
+  "error.missingNodeAdminPermission": "您无权登录。如您觉得不应该发生这种情况，请联系您的管理员以获得支持。",
+  "warning.IEWarning": "Contour 不再支持 IE。我们建议您切换到我们支持的浏览器 Microsoft Edge 或 Google Chrome",
+  "validation:emailRequired": "需要邮件地址",
+  "validation:emailRequired_ldap": "需要电子邮件地址或用户名",
+  "validation:emailInvalid": "请输入有效的电子邮件地址",
+  "validation:passwordRequired": "需要密码",
+  "placeholder.email": "输入用户名",
+  "placeholder.email_ldap": "请输入电子邮件地址或用户名",
+  "alert.notAllowedToChangePassword": "You can't change your login details because it's owned and managed by your organization. Contact your administrator for assistance."
+}

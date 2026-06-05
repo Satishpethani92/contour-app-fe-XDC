@@ -1,0 +1,99 @@
+.contour {
+  &-table {
+    width: 100%;
+    background-color: white;
+    font-size: 14px;
+
+    & > tbody {
+      border-top: 1px solid #e0e0e0;
+
+      tr {
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      & > tr:hover {
+        background-color: #f4f4f4 !important;
+      }
+
+      & > tr.is-hoverable:hover {
+        cursor: pointer;
+      }
+    }
+
+    & > thead {
+      td {
+        padding: 8px 16px 8px 0px;
+        font-size: 12px;
+        line-height: 1.33;
+        color: #858585;
+      }
+    }
+
+    tr {
+      &.is-active {
+        background-color: #eef6fc;
+        td {
+          color: #444;
+        }
+      }
+
+      &.double-height-row {
+        height: 67px;
+      }
+    }
+
+    td {
+      padding: 16px 16px 16px 0;
+      vertical-align: middle;
+      text-align: left;
+      color: #757575;
+
+      & > div + div {
+        margin-top: 4px;
+      }
+
+      &.has-text-right {
+        text-align: right;
+      }
+
+      &.flag-column {
+        width: 34px;
+        padding: 20px 12px 0 12px;
+        vertical-align: top;
+
+        .flag {
+          width: 10px;
+          height: 10px;
+          border-radius: 5px;
+          background-color: #f26363;
+        }
+      }
+
+      &.cell-main-text,
+      .cell-main-text {
+        height: 16px;
+        font-size: 14px;
+        color: #4a4a4a;
+      }
+
+      .cell-sub-text {
+        height: 14px;
+        font-size: 12px;
+        color: #4a4a4a;
+      }
+    }
+
+    &.is-striped {
+      & > tbody {
+        & > tr:nth-of-type(even) {
+          background-color: #fafafa;
+        }
+      }
+    }
+
+    &.is-bordered {
+      border-top: 1px solid #dde3e8;
+      border-bottom: 1px solid #dde3e8;
+    }
+  }
+}

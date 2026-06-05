@@ -1,0 +1,11 @@
+/**
+	override _common.scss effect on input
+*/
+.react-select__input,
+.creatable-select__input {
+  input {
+    &:focus {
+      box-shadow: none !important;
+    }
+  }
+}

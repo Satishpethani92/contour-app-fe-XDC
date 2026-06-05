@@ -1,0 +1,25 @@
+.error-container {
+  width: 100%;
+  padding: 50px;
+
+  .error-title {
+    font-size: 6rem;
+    font-weight: 700;
+    color: #99abac;
+  }
+  .error-description {
+    width: 75%;
+    font-size: 20px;
+    color: #999;
+    margin: 15px 0px;
+    padding-left: 10px;
+  }
+  .error-code {
+    pre {
+      background: #333;
+      color: #efefef;
+      padding: 20px;
+      white-space: pre-wrap;
+    }
+  }
+}

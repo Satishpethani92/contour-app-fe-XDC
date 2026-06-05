@@ -1,0 +1,63 @@
+export const ESS_DOCS_FORM_STATUS = {
+  essDocs_view: 'essDocs_view',
+  essDocs_select: 'essDocs_select',
+  essDocs_transfer: 'essDocs_forward_transfer',
+  essDocs_transfer_draft_view_with_select:
+    'essDocs_transfer_draft_view_with_select',
+  essDocs_return: 'essDocs_return',
+  essDocs_surrender_actionView: 'essDocs_surrender_actionView',
+  essDocs_surrender_input: 'essDocs_surrender'
+};
+
+export const ESS_DOCS_TRANSFER_TYPE = {
+  BLANK_ENDORSEMENT: 'blankEndorse',
+  TO_ORDER: 'toOrder',
+  CONSIGNED: 'CONSIGNED',
+  RETURNED: 'RETURNED'
+};
+
+export const ESS_DOCS_FINANCE_TYPE = {
+  NO_FINANCE: 'noFinance',
+  EUCP: 'eUCP'
+};
+
+export const ESS_DOCS_STATUS = {
+  ALL: 'ALL',
+  ACTIVE: 'ACTIVE',
+  FILED: 'FILED',
+  AMENDMENT_CANCELLED: 'AMENDMENT_CANCELLED',
+  AMENDMENT_ISSUED: 'AMENDMENT_ISSUED',
+  AMENDMENT_REJECTED: 'AMENDMENT_REJECTED',
+  AMENDMENT_REQUESTED: 'AMENDMENT_REQUESTED',
+  CONVERT_SENT: 'CONVERT_SENT',
+  CONVERTED: 'CONVERTED',
+  CORRECTING_DOCUMENT: 'CORRECTING_DOCUMENT',
+  DOCUMENTS_REJECTED: 'DOCUMENTS_REJECTED',
+  DOCUMENTS_RETURNED: 'DOCUMENTS_RETURNED',
+  ENDORSEMENT_DRAFTED: 'ENDORSEMENT_DRAFTED',
+  ENDORSEMENT_SIGNED: 'ENDORSEMENT_SIGNED',
+  ENDORSEMENT_SENT: 'ENDORSEMENT_SENT',
+  ENDORSEMENT_RETURNED: 'ENDORSEMENT_RETURNED',
+  ENDORSEMENT_REQUESTED: 'ENDORSEMENT_REQUESTED',
+  PRODUCED: 'PRODUCED',
+  TITLE_HELD: 'TITLE_HELD',
+  VOIDED: 'VOIDED',
+  VOID_REQUESTED: 'VOID_REQUESTED',
+  SEND_PRESENT_ORIGINAL: 'SEND_PRESENT_ORIGINAL',
+  SEND_ORIGINAL: 'SEND_ORIGINAL',
+  CONTOUR_DRAFTED: 'CONTOUR_DRAFTED'
+};
+
+export const ESS_DOCS_DRAFT_FLOW = {
+  BLANK_ENDORSE: 'forward/blankEndorse',
+  TO_ORDER: 'forward/toOrder',
+  SEND_ORIGINAL: 'forward/sendOriginal',
+  RETURN: 'return',
+  REVERT_ENDORSEMENT: 'crossEndorse',
+  SURRENDER: 'surrender'
+};
+
+export const NON_DP_ESS_DOCS_DRAFT_FLOW_LIST = [
+  ESS_DOCS_DRAFT_FLOW.REVERT_ENDORSEMENT,
+  ESS_DOCS_DRAFT_FLOW.SURRENDER
+];

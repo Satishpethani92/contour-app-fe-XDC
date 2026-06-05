@@ -1,0 +1,21 @@
+@font-face {
+  font-family: 'App Font';
+  src: url('/assets/fonts/App/Light.ttf') format('truetype'),
+    url('/assets/fonts/App/Light.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'App Font';
+  src: url('/assets/fonts/App/Regular.ttf') format('truetype'),
+    url('/assets/fonts/App/Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'App Font';
+  src: url('/assets/fonts/App/Bold.ttf') format('truetype'),
+    url('/assets/fonts/App/Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+}

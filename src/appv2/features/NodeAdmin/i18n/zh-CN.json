@@ -1,0 +1,17 @@
+{
+  "administration": "ADMINISTRATION",
+  "admins": "Admins",
+  "identities": "Identities",
+  "adminRoles": "Admin roles",
+  "securityAndLogin": "SECURITY & LOGIN",
+  "systemSupport": "SYSTEM SUPPORT",
+  "auditLog": "Audit log",
+  "nodeInfo": "Node Information",
+  "mfa": "Multi-factor authentication (MFA)",
+  "sso": "Single sign-on (SSO)",
+  "cancel": "取消",
+  "configure": "Configure",
+  "enable": "Enable",
+  "disable": "Disable",
+  "backToWorkSpace": "Back to workspace"
+}

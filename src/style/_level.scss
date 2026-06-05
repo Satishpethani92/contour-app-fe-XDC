@@ -1,0 +1,16 @@
+.level {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  &-left {
+    justify-content: flex-start;
+    margin-right: auto;
+  }
+
+  &-right {
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+}

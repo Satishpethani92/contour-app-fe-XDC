@@ -1,0 +1,93 @@
+@import '../variables';
+
+// remove flex: unset; if we need to stop the highlight in the middle of 2 steps
+.maker-checker-indicator {
+  display: flex;
+  .step {
+    @extend .is-flex-1;
+    display: inline-block;
+    text-align: center;
+    overflow: hidden;
+  }
+  .step:last-child {
+    flex: unset;
+    .indicator:after {
+      content: none;
+    }
+  }
+  .step:first-child {
+    flex: unset;
+    .indicator:before {
+      content: none;
+    }
+  }
+  .label {
+    @extend .xs-text;
+    font-weight: normal;
+  }
+  .indicator {
+    position: relative;
+    border-radius: 50%;
+    background: #efeeee;
+    border: 1px solid #efeeee;
+    width: 20px;
+    height: 20px;
+    margin-top: 5px;
+    margin-left: auto;
+    margin-right: auto;
+    &:after {
+      content: '';
+      width: 1000px;
+      background: #efeeee;
+      position: absolute;
+      height: 4px;
+      left: 19px;
+      top: 6px;
+    }
+    &:before {
+      content: '';
+      width: 1000px;
+      background: #efeeee;
+      position: absolute;
+      height: 4px;
+      left: -1000px;
+      top: 6px;
+    }
+  }
+  .step.todo {
+    .label {
+      color: $outer-space;
+    }
+    .indicator {
+      background: transparent;
+      border-color: $outer-space;
+      &:before {
+        background: $outer-space;
+      }
+    }
+  }
+  .step.checked {
+    .label {
+      color: $outer-space;
+    }
+    .indicator {
+      background-color: $outer-space;
+      border-color: $outer-space;
+      .icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #fff;
+        font-size: 12px;
+      }
+      &:before {
+        background: $outer-space;
+      }
+      &:after {
+        left: 18px;
+        background: $outer-space;
+      }
+    }
+  }
+}

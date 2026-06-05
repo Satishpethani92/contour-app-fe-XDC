@@ -1,0 +1,8 @@
+{
+  "login": "Login",
+  "update": "Update",
+  "cancel": "Cancel",
+  "password": "Password",
+  "passwordSuccessMessage": "Your password is updated",
+  "notAllowedToChangePassword": "You can't change your login details because it's owned and managed by your organization. Contact your administrator for assistance."
+}

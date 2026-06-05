@@ -1,0 +1,222 @@
+[
+  {
+    "_data": {
+      "amount": 1001,
+      "date": "30/09/2019 20:00:00",
+      "files": [
+        {
+          "date": "30/09/2019 20:00:00",
+          "hash": "string",
+          "name": "string",
+          "type": "GUARANTEE_TEXT"
+        }
+      ],
+      "guaranteeLinearId": {
+        "id": "002"
+      },
+      "paymentDueDate": null,
+      "linearId": {
+        "id": "c001"
+      },
+      "participants": [],
+      "presentTo": "CN=Asia Best Bank, OU=atom dev Testing, O=Asia Best Bank, L=Hong Kong, C=HK",
+      "status": "REQUESTED_CLAIM",
+      "comments": [
+        {
+          "author": "CN=Apex Fabric, OU=atom dev Testing, O=Apex Fabric, L=Hong Kong, C=HK",
+          "date": "30/09/2019 20:00",
+          "private": true,
+          "role": "string",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        },
+        {
+          "author": "CN=Apex Fabric, OU=atom dev Testing, O=Apex Fabric, L=Hong Kong, C=HK",
+          "date": "30/09/2019 20:00",
+          "private": true,
+          "role": "string",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        }
+      ],
+      "history": [
+        {
+          "date": "30/09/2019 20:00",
+          "status": "REQUESTED_CLAIM"
+        }
+      ]
+    },
+    "_type": "SampleContractState",
+    "ref": "ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789(0)"
+  },
+  {
+    "_data": {
+      "amount": 1002,
+      "date": "30/09/2019 20:00:00",
+      "files": [
+        {
+          "date": "30/09/2019 20:00:00",
+          "hash": "string",
+          "name": "string",
+          "type": "GUARANTEE_TEXT"
+        }
+      ],
+      "guaranteeLinearId": {
+        "id": "002"
+      },
+      "paymentDueDate": null,
+      "linearId": {
+        "id": "c002"
+      },
+      "participants": [],
+      "presentTo": "CN=Big Bank, OU=atom dev Testing, O=Big Bank, L=Hong Kong, C=HK",
+      "status": "PROPOSED_CLAIM"
+    },
+    "_type": "SampleContractState",
+    "ref": "ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789(0)"
+  },
+  {
+    "_data": {
+      "amount": 1003,
+      "date": "30/09/2019 20:00:00",
+      "files": [
+        {
+          "date": "30/09/2019 20:00:00",
+          "hash": "string",
+          "name": "string",
+          "type": "GUARANTEE_TEXT"
+        }
+      ],
+      "guaranteeLinearId": {
+        "id": "002"
+      },
+      "paymentDueDate": null,
+      "linearId": {
+        "id": "c003"
+      },
+      "participants": [],
+      "presentTo": "CN=Big Bank, OU=atom dev Testing, O=Big Bank, L=Hong Kong, C=HK",
+      "status": "ADVISED_BY_ADVISOR"
+    },
+    "_type": "SampleContractState",
+    "ref": "ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789(0)"
+  },
+  {
+    "_data": {
+      "amount": 1004,
+      "date": "30/09/2019 20:00:00",
+      "files": [
+        {
+          "date": "30/09/2019 20:00:00",
+          "hash": "string",
+          "name": "string",
+          "type": "GUARANTEE_TEXT"
+        }
+      ],
+      "guaranteeLinearId": {
+        "id": "002"
+      },
+      "paymentDueDate": null,
+      "linearId": {
+        "id": "c004"
+      },
+      "participants": [],
+      "presentTo": "CN=Big Bank, OU=atom dev Testing, O=Big Bank, L=Hong Kong, C=HK",
+      "status": "RETURNED_BY_ADVISOR"
+    },
+    "_type": "SampleContractState",
+    "ref": "ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789(0)"
+  },
+  {
+    "_data": {
+      "amount": 1005,
+      "date": "30/09/2019 20:00:00",
+      "files": [
+        {
+          "date": "30/09/2019 20:00:00",
+          "hash": "string",
+          "name": "string",
+          "type": "GUARANTEE_TEXT"
+        }
+      ],
+      "guaranteeLinearId": {
+        "id": "002"
+      },
+      "paymentDueDate": null,
+      "linearId": {
+        "id": "c005"
+      },
+      "participants": [],
+      "presentTo": "CN=Big Bank, OU=atom dev Testing, O=Big Bank, L=Hong Kong, C=HK",
+      "status": "SETTLED"
+    },
+    "_type": "SampleContractState",
+    "ref": "ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789(0)"
+  },
+  {
+    "_data": {
+      "amount": 1006,
+      "date": "30/09/2019 20:00:00",
+      "files": [
+        {
+          "date": "30/09/2019 20:00:00",
+          "hash": "string",
+          "name": "string",
+          "type": "GUARANTEE_TEXT"
+        }
+      ],
+      "guaranteeLinearId": {
+        "id": "002"
+      },
+      "paymentDueDate": null,
+      "linearId": {
+        "id": "c006"
+      },
+      "participants": [],
+      "presentTo": "CN=Big Bank, OU=atom dev Testing, O=Big Bank, L=Hong Kong, C=HK",
+      "status": "RETURNED_BY_ISSUER_TO_ADVISOR"
+    },
+    "_type": "SampleContractState",
+    "ref": "ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789(0)"
+  },
+  {
+    "_data": {
+      "amount": 1007,
+      "date": "30/09/2019 20:00:00",
+      "files": [
+        {
+          "date": "30/09/2019 20:00:00",
+          "hash": "string",
+          "name": "string",
+          "type": "GUARANTEE_TEXT"
+        }
+      ],
+      "guaranteeLinearId": {
+        "id": "002"
+      },
+      "paymentDueDate": null,
+      "linearId": {
+        "id": "c007"
+      },
+      "participants": [],
+      "presentTo": "CN=Big Bank, OU=atom dev Testing, O=Big Bank, L=Hong Kong, C=HK",
+      "status": "RETURNED_BY_ISSUER_TO_BENEFICIARY",
+      "comments": [
+        {
+          "author": "CN=Apex Fabric, OU=atom dev Testing, O=Apex Fabric, L=Hong Kong, C=HK",
+          "date": "30/09/2019 20:00",
+          "private": true,
+          "role": "string",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        },
+        {
+          "author": "CN=Apex Fabric, OU=atom dev Testing, O=Apex Fabric, L=Hong Kong, C=HK",
+          "date": "30/09/2019 20:00",
+          "private": true,
+          "role": "string",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        }
+      ]
+    },
+    "_type": "SampleContractState",
+    "ref": "ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789(0)"
+  }
+]

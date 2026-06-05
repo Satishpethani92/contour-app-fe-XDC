@@ -1,0 +1,52 @@
+@import '../variables';
+
+.arrow-down {
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 7px solid $pewter-blue;
+}
+.arrow-up {
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 7px solid $pewter-blue;
+}
+.btn-seamless {
+  background: none;
+  border: none;
+  display: flex;
+  cursor: pointer;
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+  &.expandable {
+    padding: 0px;
+    color: $pewter-blue;
+    font-size: 14px;
+    font-weight: 600;
+    align-items: center;
+    > .arrow-down,
+    > .arrow-up {
+      margin-left: 5px;
+    }
+    + * {
+      padding-top: 10px;
+    }
+  }
+}
+// some cleanup is going to be necessary at some point
+// we really need to get rid of those margin positioning
+// and use flex. overwriting previously set custom margin/width
+.lc-form-history .lc-form-row {
+  .lc-form-label,
+  .lc-form-divider {
+    margin-top: 0px;
+    margin-bottom: 0px;
+  }
+  .lc-form-divider {
+    width: auto;
+    flex: 1;
+  }
+}

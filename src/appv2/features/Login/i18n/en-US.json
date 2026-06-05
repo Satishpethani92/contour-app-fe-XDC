@@ -1,0 +1,19 @@
+{
+  "cannotLogin": "Can’t Log in?",
+  "loginViaSSO": "Log in via Single Sign-On (SSO)",
+  "error.unregisteredUser": "The user has not been registered, please contact your administrator",
+  "error.accountLocked": "Incorrect username or password. The account is locked due to too many failed login attempts. An email has been sent to reset your password.",
+  "error.invalidUsernameOrPassword": "Incorrect username or password.",
+  "error.otpVerificationError": "Verification denied. Your action cannot be completed.",
+  "error.ssoFail": "Single sign-on fails, please contact your company admin",
+  "error.missingNodeAdminPermission": "You do not have permission to log in. If you think this is incorrect, please contact your administrator for support.",
+  "error.unknownError": "Unknown error, please contact your administrator for further information.",
+  "warning.IEWarning": "Contour no longer supports IE. We recommend you switch to one of our supported browsers Microsoft Edge or Google Chrome",
+  "validation:emailRequired": "Email required",
+  "validation:emailRequired_ldap": "Email or username required",
+  "validation:emailInvalid": "Please enter a valid email address",
+  "validation:passwordRequired": "Password required",
+  "placeholder.email": "Enter email",
+  "placeholder.email_ldap": "Enter email or username",
+  "alert.notAllowedToChangePassword": "You can't change your login details because it's owned and managed by your organization. Contact your administrator for assistance."
+}

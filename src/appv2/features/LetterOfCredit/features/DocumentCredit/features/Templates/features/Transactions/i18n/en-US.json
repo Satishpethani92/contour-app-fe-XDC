@@ -1,0 +1,12 @@
+{
+  "importDC": "Import DC",
+  "recentTransactions": "Recent Transactions",
+  "transactions": "Transactions",
+  "transactions_subTitle": "Select a recent transaction to clone the DC Application",
+  "referenceNumber": "Reference no.",
+  "beneficiary": "Beneficiary",
+  "issuingBank": "Issuing Bank",
+  "amount": "Amount",
+  "createdAt": "Created At",
+  "noTransactions": "No Transactions"
+}

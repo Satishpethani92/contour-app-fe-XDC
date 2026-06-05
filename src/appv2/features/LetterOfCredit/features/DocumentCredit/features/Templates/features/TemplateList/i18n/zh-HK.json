@@ -1,0 +1,20 @@
+{
+  "template": "範本",
+  "templates": "範本",
+  "template_deleteSuccessfully": "已刪除範本",
+  "template_deleteFailed": "刪除範本失敗",
+  "template_deleteHeader": "刪除範本{{templateName}}",
+  "template_deleteContentBox": "此舉不會影響任何交易",
+  "template_deleteBtn": "刪除",
+  "template_create": "創建範本",
+  "template_search": "搜索範本",
+  "template_empty": "沒有範本",
+  "template_items": "{{templateNumber}}個項目",
+  "importDC": "進口信用狀",
+  "template:column_name": "範本名稱",
+  "template:column_createdBy": "創建者：",
+  "template:column_createdAt": "創建日期：",
+  "template:column_updatedBy": "更新者：",
+  "template:column_updatedAt": "更新日期：",
+  "noTemplates": "沒有範本"
+}

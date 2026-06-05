@@ -1,0 +1,12 @@
+{
+  "importDC": "進口信用狀",
+  "recentTransactions": "近期交易",
+  "transactions": "交易",
+  "transactions_subTitle": "选择一个近期交易以复制跟单信用证申请",
+  "referenceNumber": "参考编号",
+  "beneficiary": "受益人",
+  "issuingBank": "開狀銀行",
+  "amount": "金額",
+  "createdAt": "创建于：",
+  "noTransactions": "没有交易"
+}

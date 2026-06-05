@@ -1,0 +1,49 @@
+@import '../variables';
+
+.trail {
+  &-internal-comment {
+    padding: 12px 0px;
+    & + .trail-internal-comment {
+      border-top: 1px solid #cccccc;
+    }
+    &-head {
+      display: flex;
+      line-height: 16px;
+      justify-content: space-between;
+      & > .time {
+        color: #bbbbbb;
+        font-size: 12px;
+      }
+    }
+    &-body {
+      margin: 4px 0px;
+      color: #4a4a4a;
+      line-height: 16px;
+    }
+  }
+
+  &-container {
+    width: 100%;
+    padding: 10px 16px 10px 0px;
+    position: relative;
+    font-size: 14px;
+    font-weight: normal;
+    font-style: normal;
+    font-stretch: normal;
+    line-height: 1.14;
+    letter-spacing: normal;
+    color: $outer-space;
+
+    .trail-status {
+      font-weight: 600;
+    }
+
+    label {
+      margin-right: 10px;
+    }
+
+    p {
+      display: inline;
+    }
+  }
+}

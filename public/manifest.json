@@ -1,0 +1,15 @@
+{
+  "name": "Contour",
+  "short_name": "Contour",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fff",
+  "description": "A DLT platform for trade finance",
+  "icons": [
+    {
+      "src": "assets/images/icons/favicon.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

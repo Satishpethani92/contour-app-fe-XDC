@@ -1,0 +1,302 @@
+@import '../variables';
+
+.p2p-header,
+.p2p-row,
+.p2p-row-overview {
+  border-bottom: 1px solid $border-color;
+}
+
+.p2p-content-item {
+  flex: 0 0 calc(100% - 400px);
+  max-width: calc(100% - 400px);
+  background-color: white;
+  padding: 48px 32px 32px 72px;
+}
+
+.p2p-header {
+  display: flex;
+  color: #bbbbbb;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 0 16px 10px;
+}
+
+.p2p-col {
+  padding: 0 10px;
+
+  &.reply-no {
+    text-align: center;
+  }
+}
+
+.p2p-list-container {
+  width: 360px;
+  flex-grow: 280px;
+}
+
+.ion-flag {
+  transform: translateY(3px);
+  margin-right: 5px;
+}
+
+.action {
+  font-size: 12px;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.general-message {
+  background: #ffffff;
+}
+
+.p2p-list {
+  width: 100%;
+  height: calc(100% - 78px);
+  overflow-y: scroll;
+  overflow-x: hidden;
+  &.chat-list {
+    min-width: 360px;
+  }
+
+  &.overview,
+  &.chat-list {
+    // height: 100%;
+    // min-height: calc(100vh - 170px);
+  }
+
+  .p2p-list-item {
+    cursor: pointer;
+
+    &.focused {
+      background: $cyan-blue-light;
+    }
+
+    .p2p-row-overview {
+      display: flex;
+      padding: 9px 0 9px 10px;
+      align-items: center;
+      .is-5 {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .p2p-col {
+        margin-top: auto;
+        margin-bottom: auto;
+
+        .ion-pin {
+          padding-top: 5px;
+        }
+      }
+    }
+
+    .p2p-row {
+      padding: 10px 24px 10px 0;
+
+      .bold {
+        font-weight: bold;
+      }
+
+      .draft {
+        color: $gray;
+        font-style: italic;
+      }
+
+      .message-status-icons {
+        text-align: right;
+        font-size: 10px;
+
+        svg {
+          vertical-align: middle;
+        }
+      }
+    }
+  }
+}
+
+.can-execute,
+.is-editable {
+  border-left: 3px solid $green;
+
+  .strong {
+    font-weight: bold;
+  }
+
+  .action {
+    color: $green;
+  }
+}
+
+.is-wip {
+  color: $gray;
+  font-style: italic;
+}
+
+.general-message,
+.p2p-list-item {
+  font-size: 14px;
+}
+
+.close-btn {
+  position: absolute;
+  right: 40px;
+  top: 50px;
+  z-index: 9;
+  cursor: pointer;
+
+  .ion-close {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.general-message {
+  .p2p-row:not(.can-execute):not(.is-draft) {
+    background: $cyan-blue-light;
+  }
+
+  .message-divider {
+    height: 2px;
+    background-color: $border-color;
+  }
+
+  .message-form-indent {
+    margin: 15px 0 0 25px;
+  }
+}
+
+.message-form {
+}
+
+.lc-cancellation-form {
+  padding: 20px 20px 0 20px;
+
+  .lc-cancellation-author {
+    min-height: 20px;
+  }
+}
+
+.lc-cancellation-result {
+  .cancel-lc {
+    color: $blue-dark;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  &.rejected {
+    background-color: $cyan-blue-light;
+    color: $ferrari-red;
+  }
+}
+
+.message-form,
+.lc-cancellation-form {
+  &.header,
+  .lc-cancellation {
+    .lc-form-input:not(.last) {
+      margin-bottom: 10px;
+    }
+  }
+
+  .lc-form-input {
+    width: 100%;
+
+    .react-select.is-disabled .react-select__control {
+      border: none;
+    }
+  }
+
+  input[disabled].lc-form-checkbox {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin: 0 9.7px 0 4px;
+    padding: 0 !important;
+    vertical-align: middle;
+
+    &:not(:checked) {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      -o-appearance: none;
+      appearance: none;
+    }
+  }
+
+  .message-option {
+    line-height: 20px;
+  }
+}
+.lc-form-radio.is-error {
+  &::after {
+    content: '';
+    display: flex;
+    border: 1px solid #f26363;
+    border-radius: 50%;
+    height: 13px;
+    width: 13px;
+  }
+}
+.message-form input[disabled],
+.message-form textarea[disabled],
+.message-review.cancellation-title {
+  background-color: #eeeeee !important;
+  border: solid 1px $border-color !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+.p2p-buttons {
+  font-size: 12px;
+  text-align: right;
+
+  .save-changes {
+    width: 100%;
+    height: 30px;
+    font-size: 18px;
+    background: $platinum;
+    color: $blue-dark;
+    font-weight: bold;
+    margin: 20px 0;
+  }
+}
+
+.dp-buttons {
+  margin: 30px 0;
+}
+
+.p2p-row {
+  padding: 20px 40px 20px 20px;
+  line-height: 1.43;
+  .justify-content-space-between {
+    .align-right {
+      position: static;
+    }
+  }
+  .align-right {
+    position: absolute;
+    right: 20px;
+  }
+
+  .message-review {
+    width: 100%;
+    border: none;
+    padding: 0;
+    resize: none;
+    &[readonly] {
+      background: transparent;
+      outline: 0;
+      box-shadow: none;
+      overflow: auto;
+    }
+    &.cancellation-title {
+      padding-top: 10px;
+      padding-bottom: 10px;
+      margin: 5px 0 10px 0;
+    }
+  }
+
+  .cancellation-title-disabled {
+    margin: 10px 0;
+  }
+}

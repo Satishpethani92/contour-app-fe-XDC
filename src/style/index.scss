@@ -1,0 +1,23 @@
+@import './fonts';
+@import './colors';
+@import './common';
+@import './layout';
+@import './helper';
+@import './form';
+@import './toast';
+@import './react-select';
+@import './react-toastify';
+@import './react-avatar';
+@import './spinner';
+@import './level';
+@import './spacing';
+
+@import './components/index';
+@import './containers/index';
+@import './print';
+
+@page {
+  size: auto;
+  margin: 2cm 20px;
+  box-sizing: border-box;
+}

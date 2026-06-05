@@ -1,0 +1,18 @@
+.Toastify__toast-container {
+  padding: 0;
+  width: 560px;
+}
+
+.Toastify__toast-container--bottom-left {
+  bottom: 32px;
+  left: 32px;
+}
+
+.Toastify__toast {
+  padding: 30px;
+  margin-bottom: 0;
+}
+
+.Toastify__progress-bar--default {
+  background: #546e7a;
+}

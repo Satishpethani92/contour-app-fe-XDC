@@ -1,0 +1,20 @@
+{
+  "template": "范本",
+  "templates": "范本",
+  "template_deleteSuccessfully": "范本已删除",
+  "template_deleteFailed": "范本删除失败",
+  "template_deleteHeader": "删除范本 {{templateName}}",
+  "template_deleteContentBox": "这不会影响任何交易",
+  "template_deleteBtn": "删除",
+  "template_create": "创建范本",
+  "template_search": "搜索范本",
+  "template_empty": "没有范本",
+  "template_items": "{{templateNumber}} 个项目",
+  "importDC": "进口信用证",
+  "template:column_name": "范本名称",
+  "template:column_createdBy": "创建者：",
+  "template:column_createdAt": "创建于：",
+  "template:column_updatedBy": "更新者：",
+  "template:column_updatedAt": "更新于：",
+  "noTemplates": "没有范本"
+}

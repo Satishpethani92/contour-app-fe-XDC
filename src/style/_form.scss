@@ -1,0 +1,335 @@
+@import './variables';
+
+.vt {
+  &-btn {
+    cursor: pointer;
+
+    display: inline-block;
+    background-color: white;
+    color: $btn-color;
+    box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.2);
+
+    border: 2px solid $btn-color;
+    padding: 15px 21px;
+    border-radius: 6px;
+
+    font-weight: bold;
+    font-size: 16px;
+    line-height: normal;
+    letter-spacing: normal;
+    text-align: center;
+
+    &:not([disabled]):hover {
+      color: $btn-color-dark;
+      border-color: $btn-color-dark;
+    }
+
+    &.is-primary:not([disabled]) {
+      background-color: $blue-dark;
+      color: white;
+      &:hover {
+        background-color: $btn-color-dark;
+      }
+    }
+
+    &.is-danger:not([disabled]) {
+      border: none;
+      background-color: #c71515;
+      color: white;
+      &:hover {
+        background-color: #c71515;
+      }
+    }
+
+    &.is-success:not([disabled]) {
+      border-color: $success;
+      background-color: $success;
+      color: white;
+      &:hover {
+        border-color: $success-dark;
+        background-color: $success-dark;
+      }
+    }
+
+    &.is-pure {
+      border: none;
+      box-shadow: 0 1px 4px 0 #ababab;
+      padding: 12px 15px;
+      &.is-small {
+        padding: 8px 12px;
+      }
+    }
+
+    &.is-small {
+      font-size: 14px;
+      padding: 11px 16px;
+    }
+
+    &.is-extra-small {
+      font-size: 12px;
+      padding: 13px 12px;
+    }
+
+    &.is-secondary {
+      background-color: white;
+      color: $blue-dark;
+    }
+
+    &.is-link:not([disabled]) {
+      padding-left: 0px;
+      padding-right: 0px;
+      font-weight: bold;
+      background-color: transparent;
+      border-color: transparent;
+      color: $btn-color;
+      box-shadow: none;
+      &:active {
+        box-shadow: none;
+      }
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    // no recommendation for hover so let's do the same as focused
+    &:focus,
+    &:active,
+    &.focus,
+    &:hover {
+      outline: none;
+    }
+    &:active {
+      box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    &[disabled] {
+      background-color: $pastel-gray;
+      color: #9b9b9b;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    & + .has-btn-notice,
+    & + .vt-link,
+    & + .vt-btn {
+      margin-left: 15px;
+    }
+
+    &-icon {
+      margin: 0px 5px;
+      font-size: 18px;
+      line-height: 17px;
+    }
+
+    &-notice {
+      font-size: 12px;
+      color: $small-text-color;
+      line-height: 1.17;
+      position: absolute;
+      font-weight: 500;
+      top: 55px;
+      left: 0px;
+      text-align: left;
+      cursor: initial;
+    }
+  }
+
+  &-input {
+    display: block;
+    width: 100%;
+    border: 1px solid $border-color;
+    border-radius: 3px;
+
+    line-height: normal;
+    font-size: 16px;
+
+    padding: 10px;
+    box-sizing: border-box;
+
+    &[type='password'] {
+      letter-spacing: 7px;
+    }
+    &.login-input[disabled] {
+      padding: 10px;
+      border: 1px solid $border-color;
+    }
+  }
+
+  &-checkbox {
+    display: block;
+    & + .vt-checkbox {
+      margin-top: 4px;
+    }
+    & > span {
+      font-size: 14px;
+      margin-left: 8px;
+    }
+  }
+
+  &-link {
+    cursor: pointer;
+    color: $btn-color;
+    font-weight: bold;
+    font-size: 16px;
+    background-color: transparent;
+    box-shadow: none;
+
+    &:hover {
+      color: $btn-color-dark;
+    }
+
+    & + .vt-btn,
+    & + .vt-link {
+      margin-left: 15px;
+    }
+
+    &.is-small {
+      font-size: 12px;
+    }
+  }
+
+  &-switch {
+    + label {
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+      border-radius: 12px;
+      position: relative;
+      background-color: #ccc;
+
+      &:before {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 23px;
+        background-color: white;
+        top: 2px;
+        left: 2px;
+        transition: left 0.2s ease-in-out;
+      }
+    }
+
+    &:checked {
+      + label {
+        background-color: $blue;
+
+        &:before {
+          left: 28px;
+        }
+      }
+    }
+  }
+
+  &-input-group {
+    display: flex;
+    flex-wrap: no-wrap;
+    align-items: stretch;
+    width: 100%;
+
+    &:focus {
+      outline: initial;
+    }
+
+    & > &-prepend {
+      border: 1px solid #dde3e8;
+      border-right: none;
+      text-align: center;
+      padding: 10px 15px;
+      border-top-left-radius: 3px;
+      border-bottom-left-radius: 3px;
+      background-color: #fff;
+    }
+
+    &-icon,
+    &-text {
+      line-height: 24px;
+      color: #98abbb;
+    }
+
+    &-icon {
+      font-size: 20px;
+    }
+
+    & > input.vt-input {
+      border-left: none;
+      border-top-left-radius: 0px;
+      border-bottom-left-radius: 0px;
+
+      &:focus {
+        outline: none;
+        box-shadow: none;
+        border-top-left-radius: 0px;
+        border-bottom-left-radius: 0px;
+      }
+    }
+  }
+
+  &-tabs {
+    padding: 0px 12px;
+
+    .vt-tab {
+      display: inline-block;
+      width: 200px;
+      padding: 12px;
+      text-align: center;
+      border: 1px solid #e8e8e8;
+      border-bottom: 3px solid #e8e8e8;
+      background-color: #fafafa;
+      cursor: pointer;
+
+      &.is-active {
+        color: $blue-dark;
+        font-weight: bold;
+        border-bottom-color: transparent;
+        background-color: white;
+      }
+    }
+  }
+}
+
+.long-input {
+  min-width: 400px;
+}
+
+textarea.vt-input {
+  resize: none;
+  min-height: 100px;
+  &.is-condense {
+    min-height: 44px;
+  }
+  &.max-10 {
+    max-height: 200px;
+  }
+}
+
+label.vt-radio {
+  vertical-align: middle;
+
+  & + .vt-radio {
+    margin-top: 10px;
+  }
+
+  & > input[type='radio'] {
+    margin-right: 10px;
+  }
+}
+
+.page {
+  &-options {
+    display: inline-block;
+  }
+  &-option {
+    display: inline-block;
+    font-weight: bold;
+    cursor: pointer;
+
+    &:hover {
+      color: $blue-dark;
+    }
+
+    + .page-option {
+      margin-left: 25px;
+    }
+  }
+}

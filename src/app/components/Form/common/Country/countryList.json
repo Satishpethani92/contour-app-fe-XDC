@@ -1,0 +1,1217 @@
+[
+  {
+    "name": "Afghanistan",
+    "phoneCountryCode": 93,
+    "countryCode": "AF"
+  },
+  {
+    "name": "Albania",
+    "phoneCountryCode": 355,
+    "countryCode": "AL"
+  },
+  {
+    "name": "Algeria",
+    "phoneCountryCode": 213,
+    "countryCode": "DZ"
+  },
+  {
+    "name": "AmericanSamoa",
+    "phoneCountryCode": 1684,
+    "countryCode": "AS"
+  },
+  {
+    "name": "Andorra",
+    "phoneCountryCode": 376,
+    "countryCode": "AD"
+  },
+  {
+    "name": "Angola",
+    "phoneCountryCode": 244,
+    "countryCode": "AO"
+  },
+  {
+    "name": "Anguilla",
+    "phoneCountryCode": 1264,
+    "countryCode": "AI"
+  },
+  {
+    "name": "Antarctica",
+    "phoneCountryCode": 672,
+    "countryCode": "AQ"
+  },
+  {
+    "name": "Antigua and Barbuda",
+    "phoneCountryCode": 1268,
+    "countryCode": "AG"
+  },
+  {
+    "name": "Argentina",
+    "phoneCountryCode": 54,
+    "countryCode": "AR"
+  },
+  {
+    "name": "Armenia",
+    "phoneCountryCode": 374,
+    "countryCode": "AM"
+  },
+  {
+    "name": "Aruba",
+    "phoneCountryCode": 297,
+    "countryCode": "AW"
+  },
+  {
+    "name": "Australia",
+    "phoneCountryCode": 61,
+    "countryCode": "AU"
+  },
+  {
+    "name": "Austria",
+    "phoneCountryCode": 43,
+    "countryCode": "AT"
+  },
+  {
+    "name": "Azerbaijan",
+    "phoneCountryCode": 994,
+    "countryCode": "AZ"
+  },
+  {
+    "name": "Bahamas",
+    "phoneCountryCode": 1242,
+    "countryCode": "BS"
+  },
+  {
+    "name": "Bahrain",
+    "phoneCountryCode": 973,
+    "countryCode": "BH"
+  },
+  {
+    "name": "Bangladesh",
+    "phoneCountryCode": 880,
+    "countryCode": "BD"
+  },
+  {
+    "name": "Barbados",
+    "phoneCountryCode": 1246,
+    "countryCode": "BB"
+  },
+  {
+    "name": "Belarus",
+    "phoneCountryCode": 375,
+    "countryCode": "BY"
+  },
+  {
+    "name": "Belgium",
+    "phoneCountryCode": 32,
+    "countryCode": "BE"
+  },
+  {
+    "name": "Belize",
+    "phoneCountryCode": 501,
+    "countryCode": "BZ"
+  },
+  {
+    "name": "Benin",
+    "phoneCountryCode": 229,
+    "countryCode": "BJ"
+  },
+  {
+    "name": "Bermuda",
+    "phoneCountryCode": 1441,
+    "countryCode": "BM"
+  },
+  {
+    "name": "Bhutan",
+    "phoneCountryCode": 975,
+    "countryCode": "BT"
+  },
+  {
+    "name": "Bolivia, Plurinational State of Bolivia",
+    "phoneCountryCode": 591,
+    "countryCode": "BO"
+  },
+  {
+    "name": "Bosnia and Herzegovina",
+    "phoneCountryCode": 387,
+    "countryCode": "BA"
+  },
+  {
+    "name": "Botswana",
+    "phoneCountryCode": 267,
+    "countryCode": "BW"
+  },
+  {
+    "name": "Bouvet Island",
+    "phoneCountryCode": 55,
+    "countryCode": "BV"
+  },
+  {
+    "name": "Brazil",
+    "phoneCountryCode": 55,
+    "countryCode": "BR"
+  },
+  {
+    "name": "British Indian Ocean Territory",
+    "phoneCountryCode": 246,
+    "countryCode": "IO"
+  },
+  {
+    "name": "Brunei Darussalam",
+    "phoneCountryCode": 673,
+    "countryCode": "BN"
+  },
+  {
+    "name": "Bulgaria",
+    "phoneCountryCode": 359,
+    "countryCode": "BG"
+  },
+  {
+    "name": "Burkina Faso",
+    "phoneCountryCode": 226,
+    "countryCode": "BF"
+  },
+  {
+    "name": "Burundi",
+    "phoneCountryCode": 257,
+    "countryCode": "BI"
+  },
+  {
+    "name": "Cambodia",
+    "phoneCountryCode": 855,
+    "countryCode": "KH"
+  },
+  {
+    "name": "Cameroon",
+    "phoneCountryCode": 237,
+    "countryCode": "CM"
+  },
+  {
+    "name": "Canada",
+    "phoneCountryCode": 1,
+    "countryCode": "CA"
+  },
+  {
+    "name": "Cape Verde",
+    "phoneCountryCode": 238,
+    "countryCode": "CV"
+  },
+  {
+    "name": "Cayman Islands",
+    "phoneCountryCode": 1345,
+    "countryCode": "KY"
+  },
+  {
+    "name": "Central African Republic",
+    "phoneCountryCode": 236,
+    "countryCode": "CF"
+  },
+  {
+    "name": "Chad",
+    "phoneCountryCode": 235,
+    "countryCode": "TD"
+  },
+  {
+    "name": "Chile",
+    "phoneCountryCode": 56,
+    "countryCode": "CL"
+  },
+  {
+    "name": "China",
+    "phoneCountryCode": 86,
+    "countryCode": "CN"
+  },
+  {
+    "name": "Christmas Island",
+    "phoneCountryCode": 61,
+    "countryCode": "CX"
+  },
+  {
+    "name": "Cocos (Keeling) Islands",
+    "phoneCountryCode": 61,
+    "countryCode": "CC"
+  },
+  {
+    "name": "Colombia",
+    "phoneCountryCode": 57,
+    "countryCode": "CO"
+  },
+  {
+    "name": "Comoros",
+    "phoneCountryCode": 269,
+    "countryCode": "KM"
+  },
+  {
+    "name": "Congo",
+    "phoneCountryCode": 242,
+    "countryCode": "CG"
+  },
+  {
+    "name": "Congo, The Democratic Republic of the",
+    "phoneCountryCode": 243,
+    "countryCode": "CD"
+  },
+  {
+    "name": "Cook Islands",
+    "phoneCountryCode": 682,
+    "countryCode": "CK"
+  },
+  {
+    "name": "Costa Rica",
+    "phoneCountryCode": 506,
+    "countryCode": "CR"
+  },
+  {
+    "name": "Cote d'Ivoire",
+    "phoneCountryCode": 225,
+    "countryCode": "CI"
+  },
+  {
+    "name": "Croatia",
+    "phoneCountryCode": 385,
+    "countryCode": "HR"
+  },
+  {
+    "name": "Cuba",
+    "phoneCountryCode": 53,
+    "countryCode": "CU"
+  },
+  {
+    "name": "Cyprus",
+    "phoneCountryCode": 357,
+    "countryCode": "CY"
+  },
+  {
+    "name": "Czech Republic",
+    "phoneCountryCode": 420,
+    "countryCode": "CZ"
+  },
+  {
+    "name": "Denmark",
+    "phoneCountryCode": 45,
+    "countryCode": "DK"
+  },
+  {
+    "name": "Djibouti",
+    "phoneCountryCode": 253,
+    "countryCode": "DJ"
+  },
+  {
+    "name": "Dominica",
+    "phoneCountryCode": 1767,
+    "countryCode": "DM"
+  },
+  {
+    "name": "Dominican Republic",
+    "phoneCountryCode": 1849,
+    "countryCode": "DO"
+  },
+  {
+    "name": "Ecuador",
+    "phoneCountryCode": 593,
+    "countryCode": "EC"
+  },
+  {
+    "name": "Egypt",
+    "phoneCountryCode": 20,
+    "countryCode": "EG"
+  },
+  {
+    "name": "El Salvador",
+    "phoneCountryCode": 503,
+    "countryCode": "SV"
+  },
+  {
+    "name": "Equatorial Guinea",
+    "phoneCountryCode": 240,
+    "countryCode": "GQ"
+  },
+  {
+    "name": "Eritrea",
+    "phoneCountryCode": 291,
+    "countryCode": "ER"
+  },
+  {
+    "name": "Estonia",
+    "phoneCountryCode": 372,
+    "countryCode": "EE"
+  },
+  {
+    "name": "Ethiopia",
+    "phoneCountryCode": 251,
+    "countryCode": "ET"
+  },
+  {
+    "name": "Falkland Islands (Malvinas)",
+    "phoneCountryCode": 500,
+    "countryCode": "FK"
+  },
+  {
+    "name": "Faroe Islands",
+    "phoneCountryCode": 298,
+    "countryCode": "FO"
+  },
+  {
+    "name": "Fiji",
+    "phoneCountryCode": 679,
+    "countryCode": "FJ"
+  },
+  {
+    "name": "Finland",
+    "phoneCountryCode": 358,
+    "countryCode": "FI"
+  },
+  {
+    "name": "France",
+    "phoneCountryCode": 33,
+    "countryCode": "FR"
+  },
+  {
+    "name": "French Guiana",
+    "phoneCountryCode": 594,
+    "countryCode": "GF"
+  },
+  {
+    "name": "French Polynesia",
+    "phoneCountryCode": 689,
+    "countryCode": "PF"
+  },
+  {
+    "name": "French Southern and Antarctic Lands",
+    "phoneCountryCode": 262,
+    "countryCode": "TF"
+  },
+  {
+    "name": "Gabon",
+    "phoneCountryCode": 241,
+    "countryCode": "GA"
+  },
+  {
+    "name": "Gambia",
+    "phoneCountryCode": 220,
+    "countryCode": "GM"
+  },
+  {
+    "name": "Georgia",
+    "phoneCountryCode": 995,
+    "countryCode": "GE"
+  },
+  {
+    "name": "Germany",
+    "phoneCountryCode": 49,
+    "countryCode": "DE"
+  },
+  {
+    "name": "Ghana",
+    "phoneCountryCode": 233,
+    "countryCode": "GH"
+  },
+  {
+    "name": "Gibraltar",
+    "phoneCountryCode": 350,
+    "countryCode": "GI"
+  },
+  {
+    "name": "Greece",
+    "phoneCountryCode": 30,
+    "countryCode": "GR"
+  },
+  {
+    "name": "Greenland",
+    "phoneCountryCode": 299,
+    "countryCode": "GL"
+  },
+  {
+    "name": "Grenada",
+    "phoneCountryCode": 1473,
+    "countryCode": "GD"
+  },
+  {
+    "name": "Guadeloupe",
+    "phoneCountryCode": 590,
+    "countryCode": "GP"
+  },
+  {
+    "name": "Guam",
+    "phoneCountryCode": 1671,
+    "countryCode": "GU"
+  },
+  {
+    "name": "Guatemala",
+    "phoneCountryCode": 502,
+    "countryCode": "GT"
+  },
+  {
+    "name": "Guernsey",
+    "phoneCountryCode": 44,
+    "countryCode": "GG"
+  },
+  {
+    "name": "Guinea",
+    "phoneCountryCode": 224,
+    "countryCode": "GN"
+  },
+  {
+    "name": "Guinea-Bissau",
+    "phoneCountryCode": 245,
+    "countryCode": "GW"
+  },
+  {
+    "name": "Guyana",
+    "phoneCountryCode": 592,
+    "countryCode": "GY"
+  },
+  {
+    "name": "Haiti",
+    "phoneCountryCode": 509,
+    "countryCode": "HT"
+  },
+  {
+    "name": "Heard Island and McDonald Islands",
+    "phoneCountryCode": 672,
+    "countryCode": "HM"
+  },
+  {
+    "name": "Holy See (Vatican City State)",
+    "phoneCountryCode": 379,
+    "countryCode": "VA"
+  },
+  {
+    "name": "Honduras",
+    "phoneCountryCode": 504,
+    "countryCode": "HN"
+  },
+  {
+    "name": "Hong Kong",
+    "phoneCountryCode": 852,
+    "countryCode": "HK"
+  },
+  {
+    "name": "Hungary",
+    "phoneCountryCode": 36,
+    "countryCode": "HU"
+  },
+  {
+    "name": "Iceland",
+    "phoneCountryCode": 354,
+    "countryCode": "IS"
+  },
+  {
+    "name": "India",
+    "phoneCountryCode": 91,
+    "countryCode": "IN"
+  },
+  {
+    "name": "Indonesia",
+    "phoneCountryCode": 62,
+    "countryCode": "ID"
+  },
+  {
+    "name": "Iran, Islamic Republic of",
+    "phoneCountryCode": 98,
+    "countryCode": "IR"
+  },
+  {
+    "name": "Iraq",
+    "phoneCountryCode": 964,
+    "countryCode": "IQ"
+  },
+  {
+    "name": "Ireland",
+    "phoneCountryCode": 353,
+    "countryCode": "IE"
+  },
+  {
+    "name": "Isle of Man",
+    "phoneCountryCode": 44,
+    "countryCode": "IM"
+  },
+  {
+    "name": "Israel",
+    "phoneCountryCode": 972,
+    "countryCode": "IL"
+  },
+  {
+    "name": "Italy",
+    "phoneCountryCode": 39,
+    "countryCode": "IT"
+  },
+  {
+    "name": "Jamaica",
+    "phoneCountryCode": 1876,
+    "countryCode": "JM"
+  },
+  {
+    "name": "Japan",
+    "phoneCountryCode": 81,
+    "countryCode": "JP"
+  },
+  {
+    "name": "Jersey",
+    "phoneCountryCode": 44,
+    "countryCode": "JE"
+  },
+  {
+    "name": "Jordan",
+    "phoneCountryCode": 962,
+    "countryCode": "JO"
+  },
+  {
+    "name": "Kazakhstan",
+    "phoneCountryCode": 7,
+    "countryCode": "KZ"
+  },
+  {
+    "name": "Kenya",
+    "phoneCountryCode": 254,
+    "countryCode": "KE"
+  },
+  {
+    "name": "Kiribati",
+    "phoneCountryCode": 686,
+    "countryCode": "KI"
+  },
+  {
+    "name": "Korea, Democratic People's Republic of",
+    "phoneCountryCode": 850,
+    "countryCode": "KP"
+  },
+  {
+    "name": "Korea, Republic of",
+    "phoneCountryCode": 82,
+    "countryCode": "KR"
+  },
+  {
+    "name": "Kuwait",
+    "phoneCountryCode": 965,
+    "countryCode": "KW"
+  },
+  {
+    "name": "Kyrgyzstan",
+    "phoneCountryCode": 996,
+    "countryCode": "KG"
+  },
+  {
+    "name": "Lao People's Democratic Republic",
+    "phoneCountryCode": 856,
+    "countryCode": "LA"
+  },
+  {
+    "name": "Latvia",
+    "phoneCountryCode": 371,
+    "countryCode": "LV"
+  },
+  {
+    "name": "Lebanon",
+    "phoneCountryCode": 961,
+    "countryCode": "LB"
+  },
+  {
+    "name": "Lesotho",
+    "phoneCountryCode": 266,
+    "countryCode": "LS"
+  },
+  {
+    "name": "Liberia",
+    "phoneCountryCode": 231,
+    "countryCode": "LR"
+  },
+  {
+    "name": "Libyan Arab Jamahiriya",
+    "phoneCountryCode": 218,
+    "countryCode": "LY"
+  },
+  {
+    "name": "Liechtenstein",
+    "phoneCountryCode": 423,
+    "countryCode": "LI"
+  },
+  {
+    "name": "Lithuania",
+    "phoneCountryCode": 370,
+    "countryCode": "LT"
+  },
+  {
+    "name": "Luxembourg",
+    "phoneCountryCode": 352,
+    "countryCode": "LU"
+  },
+  {
+    "name": "Macao",
+    "phoneCountryCode": 853,
+    "countryCode": "MO"
+  },
+  {
+    "name": "Macedonia, The Former Yugoslav Republic of",
+    "phoneCountryCode": 389,
+    "countryCode": "MK"
+  },
+  {
+    "name": "Madagascar",
+    "phoneCountryCode": 261,
+    "countryCode": "MG"
+  },
+  {
+    "name": "Malawi",
+    "phoneCountryCode": 265,
+    "countryCode": "MW"
+  },
+  {
+    "name": "Malaysia",
+    "phoneCountryCode": 60,
+    "countryCode": "MY"
+  },
+  {
+    "name": "Maldives",
+    "phoneCountryCode": 960,
+    "countryCode": "MV"
+  },
+  {
+    "name": "Mali",
+    "phoneCountryCode": 223,
+    "countryCode": "ML"
+  },
+  {
+    "name": "Malta",
+    "phoneCountryCode": 356,
+    "countryCode": "MT"
+  },
+  {
+    "name": "Marshall Islands",
+    "phoneCountryCode": 692,
+    "countryCode": "MH"
+  },
+  {
+    "name": "Martinique",
+    "phoneCountryCode": 596,
+    "countryCode": "MQ"
+  },
+  {
+    "name": "Mauritania",
+    "phoneCountryCode": 222,
+    "countryCode": "MR"
+  },
+  {
+    "name": "Mauritius",
+    "phoneCountryCode": 230,
+    "countryCode": "MU"
+  },
+  {
+    "name": "Mayotte",
+    "phoneCountryCode": 262,
+    "countryCode": "YT"
+  },
+  {
+    "name": "Mexico",
+    "phoneCountryCode": 52,
+    "countryCode": "MX"
+  },
+  {
+    "name": "Micronesia, Federated States of",
+    "phoneCountryCode": 691,
+    "countryCode": "FM"
+  },
+  {
+    "name": "Moldova, Republic of",
+    "phoneCountryCode": 373,
+    "countryCode": "MD"
+  },
+  {
+    "name": "Monaco",
+    "phoneCountryCode": 377,
+    "countryCode": "MC"
+  },
+  {
+    "name": "Mongolia",
+    "phoneCountryCode": 976,
+    "countryCode": "MN"
+  },
+  {
+    "name": "Montenegro",
+    "phoneCountryCode": 382,
+    "countryCode": "ME"
+  },
+  {
+    "name": "Montserrat",
+    "phoneCountryCode": 1664,
+    "countryCode": "MS"
+  },
+  {
+    "name": "Morocco",
+    "phoneCountryCode": 212,
+    "countryCode": "MA"
+  },
+  {
+    "name": "Mozambique",
+    "phoneCountryCode": 258,
+    "countryCode": "MZ"
+  },
+  {
+    "name": "Myanmar",
+    "phoneCountryCode": 95,
+    "countryCode": "MM"
+  },
+  {
+    "name": "Namibia",
+    "phoneCountryCode": 264,
+    "countryCode": "NA"
+  },
+  {
+    "name": "Nauru",
+    "phoneCountryCode": 674,
+    "countryCode": "NR"
+  },
+  {
+    "name": "Nepal",
+    "phoneCountryCode": 977,
+    "countryCode": "NP"
+  },
+  {
+    "name": "Netherlands",
+    "phoneCountryCode": 31,
+    "countryCode": "NL"
+  },
+  {
+    "name": "Netherlands Antilles",
+    "phoneCountryCode": 599,
+    "countryCode": "AN"
+  },
+  {
+    "name": "New Caledonia",
+    "phoneCountryCode": 687,
+    "countryCode": "NC"
+  },
+  {
+    "name": "New Zealand",
+    "phoneCountryCode": 64,
+    "countryCode": "NZ"
+  },
+  {
+    "name": "Nicaragua",
+    "phoneCountryCode": 505,
+    "countryCode": "NI"
+  },
+  {
+    "name": "Niger",
+    "phoneCountryCode": 227,
+    "countryCode": "NE"
+  },
+  {
+    "name": "Nigeria",
+    "phoneCountryCode": 234,
+    "countryCode": "NG"
+  },
+  {
+    "name": "Niue",
+    "phoneCountryCode": 683,
+    "countryCode": "NU"
+  },
+  {
+    "name": "Norfolk Island",
+    "phoneCountryCode": 672,
+    "countryCode": "NF"
+  },
+  {
+    "name": "Northern Mariana Islands",
+    "phoneCountryCode": 1670,
+    "countryCode": "MP"
+  },
+  {
+    "name": "Norway",
+    "phoneCountryCode": 47,
+    "countryCode": "NO"
+  },
+  {
+    "name": "Oman",
+    "phoneCountryCode": 968,
+    "countryCode": "OM"
+  },
+  {
+    "name": "Pakistan",
+    "phoneCountryCode": 92,
+    "countryCode": "PK"
+  },
+  {
+    "name": "Palau",
+    "phoneCountryCode": 680,
+    "countryCode": "PW"
+  },
+  {
+    "name": "Palestinian Territory, Occupied",
+    "phoneCountryCode": 970,
+    "countryCode": "PS"
+  },
+  {
+    "name": "Panama",
+    "phoneCountryCode": 507,
+    "countryCode": "PA"
+  },
+  {
+    "name": "Papua New Guinea",
+    "phoneCountryCode": 675,
+    "countryCode": "PG"
+  },
+  {
+    "name": "Paraguay",
+    "phoneCountryCode": 595,
+    "countryCode": "PY"
+  },
+  {
+    "name": "Peru",
+    "phoneCountryCode": 51,
+    "countryCode": "PE"
+  },
+  {
+    "name": "Philippines",
+    "phoneCountryCode": 63,
+    "countryCode": "PH"
+  },
+  {
+    "name": "Pitcairn",
+    "phoneCountryCode": 870,
+    "countryCode": "PN"
+  },
+  {
+    "name": "Poland",
+    "phoneCountryCode": 48,
+    "countryCode": "PL"
+  },
+  {
+    "name": "Portugal",
+    "phoneCountryCode": 351,
+    "countryCode": "PT"
+  },
+  {
+    "name": "Puerto Rico",
+    "phoneCountryCode": 1939,
+    "countryCode": "PR"
+  },
+  {
+    "name": "Qatar",
+    "phoneCountryCode": 974,
+    "countryCode": "QA"
+  },
+  {
+    "name": "Réunion",
+    "phoneCountryCode": 262,
+    "countryCode": "RE"
+  },
+  {
+    "name": "Romania",
+    "phoneCountryCode": 40,
+    "countryCode": "RO"
+  },
+  {
+    "name": "Russia",
+    "phoneCountryCode": 7,
+    "countryCode": "RU"
+  },
+  {
+    "name": "Rwanda",
+    "phoneCountryCode": 250,
+    "countryCode": "RW"
+  },
+  {
+    "name": "Saint Helena, Ascension and Tristan Da Cunha",
+    "phoneCountryCode": 290,
+    "countryCode": "SH"
+  },
+  {
+    "name": "Saint Kitts and Nevis",
+    "phoneCountryCode": 1869,
+    "countryCode": "KN"
+  },
+  {
+    "name": "Saint Lucia",
+    "phoneCountryCode": 1758,
+    "countryCode": "LC"
+  },
+  {
+    "name": "Saint Pierre and Miquelon",
+    "phoneCountryCode": 508,
+    "countryCode": "PM"
+  },
+  {
+    "name": "Saint Vincent and the Grenadines",
+    "phoneCountryCode": 1784,
+    "countryCode": "VC"
+  },
+  {
+    "name": "Samoa",
+    "phoneCountryCode": 685,
+    "countryCode": "WS"
+  },
+  {
+    "name": "San Marino",
+    "phoneCountryCode": 378,
+    "countryCode": "SM"
+  },
+  {
+    "name": "Sao Tome and Principe",
+    "phoneCountryCode": 239,
+    "countryCode": "ST"
+  },
+  {
+    "name": "Saudi Arabia",
+    "phoneCountryCode": 966,
+    "countryCode": "SA"
+  },
+  {
+    "name": "Senegal",
+    "phoneCountryCode": 221,
+    "countryCode": "SN"
+  },
+  {
+    "name": "Serbia",
+    "phoneCountryCode": 381,
+    "countryCode": "RS"
+  },
+  {
+    "name": "Seychelles",
+    "phoneCountryCode": 248,
+    "countryCode": "SC"
+  },
+  {
+    "name": "Sierra Leone",
+    "phoneCountryCode": 232,
+    "countryCode": "SL"
+  },
+  {
+    "name": "Singapore",
+    "phoneCountryCode": 65,
+    "countryCode": "SG"
+  },
+  {
+    "name": "Slovakia",
+    "phoneCountryCode": 421,
+    "countryCode": "SK"
+  },
+  {
+    "name": "Slovenia",
+    "phoneCountryCode": 386,
+    "countryCode": "SI"
+  },
+  {
+    "name": "Solomon Islands",
+    "phoneCountryCode": 677,
+    "countryCode": "SB"
+  },
+  {
+    "name": "Somalia",
+    "phoneCountryCode": 252,
+    "countryCode": "SO"
+  },
+  {
+    "name": "South Africa",
+    "phoneCountryCode": 27,
+    "countryCode": "ZA"
+  },
+  {
+    "name": "South Georgia and the South Sandwich Islands",
+    "phoneCountryCode": 500,
+    "countryCode": "GS"
+  },
+  {
+    "name": "Spain",
+    "phoneCountryCode": 34,
+    "countryCode": "ES"
+  },
+  {
+    "name": "Sri Lanka",
+    "phoneCountryCode": 94,
+    "countryCode": "LK"
+  },
+  {
+    "name": "Sudan",
+    "phoneCountryCode": 249,
+    "countryCode": "SD"
+  },
+  {
+    "name": "Suriname",
+    "phoneCountryCode": 597,
+    "countryCode": "SR"
+  },
+  {
+    "name": "Svalbard and Jan Mayen",
+    "phoneCountryCode": 47,
+    "countryCode": "SJ"
+  },
+  {
+    "name": "Swaziland",
+    "phoneCountryCode": 268,
+    "countryCode": "SZ"
+  },
+  {
+    "name": "Sweden",
+    "phoneCountryCode": 46,
+    "countryCode": "SE"
+  },
+  {
+    "name": "Switzerland",
+    "phoneCountryCode": 41,
+    "countryCode": "CH"
+  },
+  {
+    "name": "Syrian Arab Republic",
+    "phoneCountryCode": 963,
+    "countryCode": "SY"
+  },
+  {
+    "name": "Taiwan",
+    "phoneCountryCode": 886,
+    "countryCode": "TW"
+  },
+  {
+    "name": "Tajikistan",
+    "phoneCountryCode": 992,
+    "countryCode": "TJ"
+  },
+  {
+    "name": "Tanzania, United Republic of",
+    "phoneCountryCode": 255,
+    "countryCode": "TZ"
+  },
+  {
+    "name": "Thailand",
+    "phoneCountryCode": 66,
+    "countryCode": "TH"
+  },
+  {
+    "name": "Timor-Leste",
+    "phoneCountryCode": 670,
+    "countryCode": "TL"
+  },
+  {
+    "name": "Togo",
+    "phoneCountryCode": 228,
+    "countryCode": "TG"
+  },
+  {
+    "name": "Tokelau",
+    "phoneCountryCode": 690,
+    "countryCode": "TK"
+  },
+  {
+    "name": "Tonga",
+    "phoneCountryCode": 676,
+    "countryCode": "TO"
+  },
+  {
+    "name": "Trinidad and Tobago",
+    "phoneCountryCode": 1868,
+    "countryCode": "TT"
+  },
+  {
+    "name": "Tunisia",
+    "phoneCountryCode": 216,
+    "countryCode": "TN"
+  },
+  {
+    "name": "Turkey",
+    "phoneCountryCode": 90,
+    "countryCode": "TR"
+  },
+  {
+    "name": "Turkmenistan",
+    "phoneCountryCode": 993,
+    "countryCode": "TM"
+  },
+  {
+    "name": "Turks and Caicos Islands",
+    "phoneCountryCode": 1649,
+    "countryCode": "TC"
+  },
+  {
+    "name": "Tuvalu",
+    "phoneCountryCode": 688,
+    "countryCode": "TV"
+  },
+  {
+    "name": "Uganda",
+    "phoneCountryCode": 256,
+    "countryCode": "UG"
+  },
+  {
+    "name": "Ukraine",
+    "phoneCountryCode": 380,
+    "countryCode": "UA"
+  },
+  {
+    "name": "United Arab Emirates",
+    "phoneCountryCode": 971,
+    "countryCode": "AE"
+  },
+  {
+    "name": "United Kingdom",
+    "phoneCountryCode": 44,
+    "countryCode": "GB"
+  },
+  {
+    "name": "United States",
+    "phoneCountryCode": 1,
+    "countryCode": "US"
+  },
+  {
+    "name": "United States Minor Outlying Islands",
+    "phoneCountryCode": 1581,
+    "countryCode": "UM"
+  },
+  {
+    "name": "Uruguay",
+    "phoneCountryCode": 598,
+    "countryCode": "UY"
+  },
+  {
+    "name": "Uzbekistan",
+    "phoneCountryCode": 998,
+    "countryCode": "UZ"
+  },
+  {
+    "name": "Vanuatu",
+    "phoneCountryCode": 678,
+    "countryCode": "VU"
+  },
+  {
+    "name": "Venezuela, Bolivarian Republic of",
+    "phoneCountryCode": 58,
+    "countryCode": "VE"
+  },
+  {
+    "name": "Viet Nam",
+    "phoneCountryCode": 84,
+    "countryCode": "VN"
+  },
+  {
+    "name": "Virgin Islands, British",
+    "phoneCountryCode": 1284,
+    "countryCode": "VG"
+  },
+  {
+    "name": "Virgin Islands, U.S.",
+    "phoneCountryCode": 1340,
+    "countryCode": "VI"
+  },
+  {
+    "name": "Wallis and Futuna",
+    "phoneCountryCode": 681,
+    "countryCode": "WF"
+  },
+  {
+    "name": "Western Sahara",
+    "phoneCountryCode": 732,
+    "countryCode": "EH"
+  },
+  {
+    "name": "Yemen",
+    "phoneCountryCode": 967,
+    "countryCode": "YE"
+  },
+  {
+    "name": "Zambia",
+    "phoneCountryCode": 260,
+    "countryCode": "ZM"
+  },
+  {
+    "name": "Zimbabwe",
+    "phoneCountryCode": 263,
+    "countryCode": "ZW"
+  }
+]

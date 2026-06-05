@@ -1,0 +1,156 @@
+@import '../variables';
+@import '../fonts';
+
+.cm-tab-container {
+  display: flex;
+  align-items: center;
+  height: 57px;
+  border-bottom: 2px solid $border-color;
+
+  .cm-tab {
+    display: inline-block;
+    height: 100%;
+
+    font-size: 18px;
+    font-weight: 600;
+    appearance: none;
+    margin: 0;
+    margin-right: 30px;
+    margin-bottom: -4px;
+    padding: 0;
+    color: $pewter-blue;
+    border: none;
+    border-bottom: 3px solid transparent;
+    outline: none;
+    cursor: pointer;
+
+    &.active,
+    &:hover {
+      color: $outer-space;
+      .requestNumber {
+        background-color: $outer-space;
+      }
+    }
+    &.active {
+      border-bottom: 3px solid $primary-color;
+    }
+
+    .requestNumber {
+      background-color: $pewter-blue;
+      margin-left: 10px;
+      color: #fff;
+      border-radius: 15px;
+      padding: 3px 5px;
+      display: inline-block;
+      min-width: 21px;
+      font-size: 12px;
+    }
+  }
+
+  .buyer-req-create-btn {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    color: #fff;
+    background-color: $pewter-blue;
+    text-transform: uppercase;
+    padding: 5px 25px;
+    .icon {
+      font-size: 28px;
+      margin-right: 10px;
+    }
+  }
+
+  .request-lists-action {
+    @extend .is-ml-auto;
+    @extend .is-flex;
+    height: calc(100% - 5px);
+    align-items: center;
+  }
+
+  .filter-container {
+    position: relative;
+    width: 400px;
+    height: calc(100% - 4px);
+    margin-left: 20px;
+    border: 1px solid $platinum;
+    border-radius: 3px;
+    background: #fff;
+
+    .icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      color: $pewter-blue;
+    }
+
+    input[type='search'] {
+      height: 100%;
+      width: calc(100% - 64px);
+      font-size: 14px;
+      border: none;
+      padding: 0px 14px 2px 30px;
+      background: #fff;
+      &::placeholder {
+        /* Chrome, Firefox, Opera, Safari 10.1+ */
+        font-size: 0.85em;
+      }
+      &:-ms-input-placeholder {
+        /* Internet Explorer 10-11 */
+        font-size: 0.85em;
+      }
+      &::-ms-input-placeholder {
+        /* Microsoft Edge */
+        font-size: 0.85em;
+      }
+    }
+
+    // feel bad doing this but it needs to match design
+    // and I don't wanrt a new dependency
+    .react-select {
+      position: absolute;
+      height: calc(100% - 12px);
+      top: 6px;
+      right: 0px;
+      width: 64px;
+      .react-select__control {
+        // its height is wrong on IE10/11. It is displaying as a table
+        // changing display fix the height issue but make the right arrow disappear.
+        // it is good enough
+        @media screen and (-ms-high-contrast: active),
+          screen and (-ms-high-contrast: none) {
+          display: block;
+        }
+        padding: 0;
+        height: 100%;
+        border: none;
+        border-left: 1px solid $platinum;
+        border-radius: 0;
+        box-shadow: none;
+        &:hover {
+          box-shadow: none;
+        }
+        &:before {
+          margin-left: 8px;
+          font-size: 14px;
+          line-height: 32px;
+          color: $pewter-blue;
+          content: 'Filter';
+        }
+      }
+      .react-select__menu {
+        width: 200px;
+        // margin instead of transform cause IE
+        margin-left: -136px;
+        margin-top: 6px;
+        border-radius: 3px;
+        border: 1px solid $platinum !important;
+        box-shadow: none !important;
+      }
+    }
+  }
+}

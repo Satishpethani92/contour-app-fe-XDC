@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "es5",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "experimentalDecorators": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "baseUrl": "./",
+    "paths": {
+      "src/*": ["src/*"],
+      "Voltron/*": ["src/app/*"],
+      "Assets/*": ["src/assets/*"],
+      "Pipes": ["src/app/pipes/index"],
+      "Pipes/*": ["src/app/pipes/*"],
+      "Services": ["src/app/services/index"],
+      "Services/*": ["src/app/services/*"],
+      "Components/*": ["src/app/components/*"],
+      "Containers/*": ["src/app/containers/*"],
+      "Convert": ["src/app/convert/index"],
+      "Convert/*": ["src/app/convert/*"],
+      "Layouts": ["src/app/layouts/index"],
+      "Layouts/*": ["src/app/layouts/*"],
+      "Wrappers/*": ["src/app/wrappers/*"],
+      "Tools": ["src/app/tools/index"],
+      "Tools/*": ["src/app/tools/*"],
+      "Enum/*": ["src/app/enum/*"],
+      "Decorators": ["src/app/decorators/index"],
+      "Decorators/*": ["src/app/decorators/*"]
+    }
+  },
+  "include": ["src"]
+}

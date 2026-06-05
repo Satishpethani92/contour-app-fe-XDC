@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="12px" height="12px" viewBox="0 0 12 12" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 62 (91390) - https://sketch.com -->
+    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g transform="translate(-536.000000, -346.000000)" fill="#AFAFAF" fill-rule="nonzero">
+            <g transform="translate(356.000000, 187.000000)">
+                <g id="Group-5">
+                    <g transform="translate(172.000000, 0.000000)">
+                        <g id="Group-2">
+                            <g transform="translate(8.000000, 157.000000)">
+                                <g transform="translate(0.000000, 2.000000)">
+                                    <path d="M10.3985308,10.3985308 L1.60024487,10.3985308 L1.60024487,1.60024487 L8,1.60024487 L8,0 L0.400367309,0 C0.17875727,0 0,0.17875727 0,0.400367309 L0,11.5996327 C0,11.8200184 0.17875727,12 0.400367309,12 L11.5996327,12 C11.8200184,12 12,11.8212427 12,11.5996327 L12,4 L10.3985308,4 L10.3985308,10.3985308 Z" id="Path"></path>
+                                    <path d="M11.8835423,0.676910635 L11.3230894,0.116457744 C11.1678124,-0.0388192479 10.9179135,-0.0388192479 10.7626365,0.116457744 L6,4.87909422 L7.12090578,6 L11.8835423,1.23736353 C12.0388192,1.08208653 12.0388192,0.830974525 11.8835423,0.676910635 Z" id="Path"></path>
+                                    <polygon points="5.14285714 6.85714286 6.85714286 6.50084034 5.49803922 5.14285714"></polygon>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,346 @@
+@import '../variables';
+
+$active-background: #f8fafb;
+
+.dp-side {
+  position: fixed;
+  width: inherit;
+  max-height: 100vh;
+  overflow-y: auto;
+  &-container {
+    position: fixed;
+    z-index: 2;
+    left: 80px;
+    width: 190px;
+    height: 100vh;
+    // display: flex;
+    // flex-flow: column;
+    // background-image: linear-gradient(to bottom, #056298, #04466e);
+    background-color: #d5d5d5;
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    border-right: 1px solid #e8e8e8;
+
+    &.is-primary {
+      background-color: #046ead;
+    }
+  }
+
+  &-appid {
+    border: none;
+    color: #bbb;
+    width: 100%;
+    background-color: white;
+    &:focus {
+      border: none;
+      box-shadow: none;
+    }
+
+    &-container {
+      padding: 8px;
+      margin: 0px 10px;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      border: 1px solid rgba($platinum, 0.6);
+      border-bottom: 0px;
+      font-size: 14px;
+      color: #bbb;
+      line-height: 1.14;
+      position: relative;
+    }
+
+    &-icon {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      color: #666666;
+      font-size: 32px;
+      padding: 0px 8px;
+      cursor: pointer;
+      &:hover {
+        color: black;
+      }
+    }
+  }
+
+  & .dp-side-row {
+    & + .dp-side-row {
+      margin-top: 20px;
+    }
+  }
+
+  & .dp-side-label {
+    display: block;
+    text-transform: uppercase;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    color: $pastel-gray;
+    margin: 0px;
+  }
+
+  & .dp-side-options {
+    padding: 0px;
+    margin: 5px 0px 15px 0px;
+    border-radius: 2px;
+
+    .dp-side-option {
+      display: flex;
+      box-sizing: border-box;
+
+      cursor: pointer;
+      &:hover {
+        border-left-color: #c8c8c8;
+      }
+
+      &-body {
+        flex: 1;
+      }
+
+      &-item {
+        padding: 15px 35px 15px 15px;
+        border-left: 4px solid transparent;
+        position: relative;
+        color: #ffffff;
+        font-weight: 600;
+
+        small {
+          font-size: 14px;
+        }
+
+        &:after {
+          content: '';
+          display: inline-block;
+          width: 9px;
+          height: 9px;
+          top: 50%;
+          right: 25px;
+          position: absolute;
+          transform: translateY(-50%) rotate(-45deg);
+          border-right: 3px solid #ffffff;
+          border-bottom: 3px solid #ffffff;
+        }
+        &.is-active {
+          padding: 15px 15px 15px 12px;
+          border-left-color: white;
+          font-weight: 900;
+          background-color: transparent;
+          color: white;
+          small {
+            color: #9b9b9b;
+          }
+
+          &:after {
+            content: none;
+          }
+        }
+      }
+
+      &-subitem {
+        padding: 15px;
+        padding-left: 28px;
+        padding-right: 15px;
+        font-size: 14px;
+        position: relative;
+        display: flex;
+        border-left: 4px solid transparent;
+
+        &.is-active {
+          border-left-color: #ffffff;
+        }
+        & + .is-subitem {
+          border-top: 1px solid #eee;
+        }
+
+        & + .dp-side-option-subitem {
+          margin-top: 4px;
+        }
+      }
+
+      &-label {
+        flex: 1;
+        max-width: 100px;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        & div {
+          max-width: 100px;
+          text-overflow: ellipsis;
+          overflow: hidden;
+        }
+        & div:not(:first-of-type) {
+          font-size: 10px;
+        }
+      }
+    }
+  }
+
+  &-icon {
+    justify-self: right;
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    margin: 0px 5px;
+
+    &.is-success {
+      color: $success;
+    }
+    &.is-warning {
+      color: $warning;
+    }
+    &.is-danger {
+      color: $danger;
+    }
+  }
+
+  &-extra-suboption,
+  &-suboption {
+    position: relative;
+    padding: 0px;
+    list-style: none;
+    margin: 0px;
+    color: #ffffff;
+    &.is-primary {
+      border-color: #cccccc;
+    }
+  }
+}
+
+.dp-action {
+  z-index: 1;
+  padding-bottom: 40px;
+  padding-left: 15px;
+  padding-right: 15px;
+
+  &-row {
+    & + .dp-action-row {
+      margin-top: 20px;
+    }
+    &.dp-buttons {
+      display: flex;
+      justify-content: flex-end;
+
+      > .vt-btn {
+        align-self: start;
+      }
+    }
+  }
+}
+
+.dp-border {
+  border-radius: 6px;
+  box-shadow: inset 0px 0px 0px 1px $border-color;
+}
+
+.dp-box {
+  display: block;
+  background-color: white;
+  padding: 30px 20px 30px 20px;
+  margin: 20px 0px;
+  border-radius: 9px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+.dp-notification-container {
+  padding: 15px 0;
+  z-index: 2;
+}
+.dp-notification-basic {
+  margin-bottom: 8px;
+  position: relative;
+}
+.dp-notification {
+  width: 100%;
+  background-color: white;
+  color: #666666;
+  box-sizing: border-box;
+  top: 0px;
+  position: sticky;
+  border-radius: 8px;
+  white-space: pre-wrap;
+
+  &.is-info {
+    border-left: 8px solid $info;
+    background-color: $info-light !important;
+    color: #666;
+    & .title {
+      color: $info;
+    }
+  }
+
+  &.is-success {
+    background-color: $success-light !important;
+    color: white;
+  }
+
+  &.is-warning {
+    border-left: 8px solid $warning;
+    background-color: $warning-light !important;
+    color: #666;
+    & .title {
+      color: $warning;
+    }
+  }
+
+  &.is-danger {
+    border-left: 8px solid $danger;
+    background-color: $danger-light !important;
+    color: #333333;
+    & .title {
+      color: $danger;
+    }
+  }
+
+  &.is-reference {
+    border-left: 8px solid #eeeeee;
+    background-color: #f5f5f5;
+    color: #4a4a4a;
+  }
+
+  .icon {
+    margin-right: 10px;
+  }
+  .title {
+    font-weight: bolder;
+    line-height: 1.33;
+  }
+
+  & > button.delete {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: none;
+    padding: 0px;
+    outline: none;
+    &::after {
+      content: '×';
+      font-size: 24px;
+      font-weight: bolder;
+      line-height: 16px;
+      color: white;
+      cursor: pointer;
+    }
+  }
+}
+
+// obvious name to point out a non normal solution
+.fix-boxshadow-cta {
+  align-self: center;
+  padding-right: 10px;
+  padding-left: 10px;
+  max-width: 1940px !important;
+}
+.dp-container {
+  margin: 20px auto 10px auto;
+}
+.dp-confirmation {
+  display: flex;
+  margin-bottom: 20px;
+  .lc-form-checkbox {
+    margin-right: 10px;
+  }
+}
+.dp-button-info {
+  margin-top: 10px;
+  i,
+  .isvg {
+    margin-right: 4px;
+  }
+}

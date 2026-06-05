@@ -1,0 +1,28 @@
+@import '../variables';
+
+textarea.lc-form-input.lc-form-textarea {
+  max-height: 100px;
+  width: 100%;
+}
+
+.lc-form-comment-container {
+  margin-top: 30px;
+  border-top: 1px solid $pastel-gray;
+}
+
+.lc-form-comment {
+  padding-left: 15px;
+  margin-top: 15px;
+  box-sizing: border-box;
+  border-left: 3px solid $pastel-gray;
+
+  & .lc-form-comment-content {
+    white-space: pre-wrap;
+    padding: 8px 0px;
+  }
+
+  .lc-form-small-txt {
+    margin-right: 15px;
+    text-decoration: underline;
+  }
+}

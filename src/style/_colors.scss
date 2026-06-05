@@ -1,0 +1,21 @@
+$light-border-color: #eff4f7;
+$border-color: #dde3e8;
+$default-bg-colour: #f3f6f9;
+$outer-space: #4a4a4a;
+$small-text-color: #bbb;
+$pastel-gray: #ccc;
+$pewter-blue: #98abbb;
+$platinum: #dde3e8;
+$spring: #00dc7f;
+$blue: #0087dd;
+$yellow: #ffb900;
+$ferrari-red: #ff2c00;
+
+$danger: $ferrari-red;
+$warning: $yellow;
+$success: $spring;
+$info: $blue;
+
+// 'primary-color' will be overwritten later on by the user
+// chosen colour
+$primary-color: $outer-space;

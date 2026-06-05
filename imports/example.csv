@@ -1,0 +1,5 @@
+col1,col2,imports/example.json
+"some.overwrite","overwrite value"
+"some.new.key","new val"
+"comma.value","""Hello World"", they said"
+"complex.value","someFunc({ title: ""value"" })"

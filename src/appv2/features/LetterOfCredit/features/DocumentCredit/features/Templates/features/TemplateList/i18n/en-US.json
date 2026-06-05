@@ -1,0 +1,20 @@
+{
+  "template": "Template",
+  "templates": "Templates",
+  "template_deleteSuccessfully": "Template deleted",
+  "template_deleteFailed": "Template Deletion failed",
+  "template_deleteHeader": "Delete Template {{templateName}}",
+  "template_deleteContentBox": "This will not affect any transaction",
+  "template_deleteBtn": "Delete",
+  "template_create": "Create Template",
+  "template_search": "Search templates",
+  "template_empty": "no template",
+  "template_items": "{{templateNumber}} items",
+  "importDC": "Import DC",
+  "template:column_name": "Template Name",
+  "template:column_createdBy": "Created By",
+  "template:column_createdAt": "Created At",
+  "template:column_updatedBy": "Updated By",
+  "template:column_updatedAt": "Updated At",
+  "noTemplates": "No Templates"
+}

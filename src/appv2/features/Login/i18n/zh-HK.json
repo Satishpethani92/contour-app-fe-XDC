@@ -1,0 +1,19 @@
+{
+  "cannotLogin": "無法登錄？",
+  "loginViaSSO": "請通過單一登入 (SSO) 方式登入",
+  "error.unregisteredUser": "使用者尚未註冊，請聯繫管理員",
+  "error.accountLocked": "使用者名稱或密碼無效。由於嘗試登錄失敗次數過多，該帳戶已被鎖定。已發送一封電子郵件以重置您的密碼。",
+  "error.invalidUsernameOrPassword": "使用者名稱或密碼無效。",
+  "error.otpVerificationError": "驗證被拒絕。您的操作無法完成。",
+  "error.unknownError": "發生錯誤，請與您的管理員聯繫。",
+  "error.ssoFail": "單一登入失敗，請與您公司的管理員聯繫",
+  "error.missingNodeAdminPermission": "您沒有登錄權限。如果您認為並非如此，請聯繫您的管理員以獲得支持。",
+  "warning.IEWarning": "Contour不再支持IE。我們建議您使用我們支持的瀏覽器之一Microsoft Edge或Google Chrome",
+  "validation:emailRequired": "需要電子郵件地址",
+  "validation:emailRequired_ldap": "需要電子郵件地址或使用者名稱",
+  "validation:emailInvalid": "請輸入有效的電子郵件地址",
+  "validation:passwordRequired": "請輸入密碼",
+  "placeholder.email": "輸入使用者名稱",
+  "placeholder.email_ldap": "請輸入電子郵件地址或使用者名稱",
+  "alert.notAllowedToChangePassword": "因登錄詳細信息由您所在機構擁有和管理，您無法對其進行更改。請聯繫管理員獲取幫助。"
+}

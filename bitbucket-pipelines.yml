@@ -1,0 +1,267 @@
+image: openjdk:8
+definitions:
+  services:
+    docker:
+      memory: 1024
+  steps:
+    build-artifacts: &build-artifacts
+      name: Build
+      image: node:22-alpine
+      max-time: 15
+      caches:
+        - node
+      services:
+        - docker
+      size: 2x
+      script:
+        - printf "@contour:registry=https://pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/\nalways-auth=true\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:username=${NPM_USERNAME}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:_password=\"${NPM_READ_WRITE_PASSWORD}\"\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:email=${NPM_EMAIL}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:username=${NPM_USERNAME}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:_password=\"${NPM_READ_WRITE_PASSWORD}\"\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:email=${NPM_EMAIL}\n" >> ~/.npmrc
+        - npm install
+        - CONTOUR_DEBUG_MODE=${DebugMode:=true} npm run build -- --profile=${ReactProfiling:=true}
+        - echo $CONTOUR_DEBUG_MODE
+        - |
+          PACKAGE_VERSION=$(cat package.json \
+            | grep version \
+            | head -1 \
+            | awk -F: '{ print $2 }' \
+            | sed 's/[",]//g' \
+            | tr -d '[[:space:]]')
+        - echo $PACKAGE_VERSION > version.txt
+      artifacts:
+        - dist/**
+        - version.txt
+    deploy-artifacts: &deploy-artifacts
+      name: Publish Build
+      image: maven:3.6.3-openjdk-8
+      max-time: 5
+      script:
+        - bash configure-maven.sh
+        - BASE_VERSION=$(cat ./version.txt)
+        # Determine version suffix based on branch and release type
+        - |
+          if [[ "$ReleaseType" == "Production" ]]; then
+            VERSION="$BASE_VERSION"
+          elif [[ "$BITBUCKET_BRANCH" == "develop" ]]; then
+            VERSION="${BASE_VERSION}-SNAPSHOT"
+          elif [[ "$BITBUCKET_BRANCH" =~ ^release/.* ]]; then
+            VERSION="${BASE_VERSION}-RC${BITBUCKET_BUILD_NUMBER}"
+          else
+            VERSION="$BASE_VERSION"
+          fi
+          echo "Deploying Maven artifact version: $VERSION"
+        - tar -zcvf frontend-${VERSION}.tgz -C dist .
+        - |
+          URL=https://pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/maven-private/maven/v1
+          mvn deploy:deploy-file \
+            -DgroupId=network.contour.app \
+            -DartifactId=frontend \
+            -Dversion=$VERSION \
+            -Dpackaging=tgz \
+            -Dfile=./frontend-${VERSION}.tgz \
+            -DrepositoryId=azure-artifacts \
+            -Durl=$URL
+    tag-release: &tag-release
+      name: Tag Release
+      image: alpine/git:latest
+      max-time: 5
+      script:
+        - BASE_VERSION=$(cat ./version.txt)
+        # Determine tag based on branch and release type
+        - |
+          if [[ "$ReleaseType" == "Production" ]]; then
+            TAG_VERSION="$BASE_VERSION"
+            FORCE_TAG="false"
+          elif [[ "$BITBUCKET_BRANCH" == "develop" ]]; then
+            TAG_VERSION="${BASE_VERSION}-SNAPSHOT"
+            FORCE_TAG="true"
+          elif [[ "$BITBUCKET_BRANCH" =~ ^release/.* ]]; then
+            TAG_VERSION="${BASE_VERSION}-RC${BITBUCKET_BUILD_NUMBER}"
+            FORCE_TAG="false"
+          else
+            TAG_VERSION="$BASE_VERSION"
+            FORCE_TAG="false"
+          fi
+        - echo "Creating git tag $TAG_VERSION on branch $BITBUCKET_BRANCH with force=$FORCE_TAG"
+        # Check if tag exists (unless forcing SNAPSHOT)
+        - |
+          if [[ "$FORCE_TAG" == "false" ]]; then
+            if git ls-remote --tags origin | grep -q "refs/tags/$TAG_VERSION"; then
+              echo "Tag $TAG_VERSION already exists. Skipping tag creation."
+              exit 0
+            fi
+          else
+            echo "Deleting old SNAPSHOT tag if exists..."
+            git push origin :refs/tags/$TAG_VERSION 2>/dev/null || true
+          fi
+        # Configure git
+        - git config user.email "pipeline@contournetwork.com"
+        - git config user.name "Bitbucket Pipeline"
+        # Create and push tag
+        - |
+          if [[ "$FORCE_TAG" == "true" ]]; then
+            git tag -f -a "$TAG_VERSION" -m "Release $TAG_VERSION from $BITBUCKET_BRANCH (commit $BITBUCKET_COMMIT)"
+            git push -f origin "$TAG_VERSION"
+          else
+            git tag -a "$TAG_VERSION" -m "Release $TAG_VERSION from $BITBUCKET_BRANCH (commit $BITBUCKET_COMMIT)"
+            git push origin "$TAG_VERSION"
+          fi
+          echo "Successfully created and pushed tag: $TAG_VERSION"
+    snyk-reports: &snyk-reports
+      name: Snyk HTML Reports
+      max-time: 60
+      script:
+        - curl https://static.snyk.io/cli/latest/snyk-linux -o snyk --retry 3
+        - chmod +x ./snyk
+        - mv ./snyk /usr/local/bin/
+        - snyk auth ${SNYK_TOKEN}
+        - curl -fsSL https://deb.nodesource.com/setup_16.x | bash - &&\
+        - apt-get install -y nodejs
+        - npm install snyk-to-html -g
+        - mkdir snyk_reports
+        - snyk test --json | snyk-to-html -o "snyk_reports/contour-app-fe-$BITBUCKET_COMMIT.html"
+        - curl -sL https://aka.ms/InstallAzureCLIDeb | bash
+        - az storage blob upload-batch --destination snyk-reports --account-name $SNYK_STORAGE_ACCOUNT_NAME --account-key $SNYK_STORAGE_ACCOUNT_KEY --source snyk_reports --overwrite "true" --destination-path $BITBUCKET_BRANCH
+      artifacts:
+        - snyk_reports/**
+  custom:
+    email-notify-config: &email-notify-config
+      USERNAME: $SENDGRID_USER
+      PASSWORD: $SENDGRID_PW
+      HOST: smtp.sendgrid.net
+      FROM: build_alerts@contournetwork.email
+      TO: pipeline_alerts@contour.network
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          name: Build for PR
+          image: node:22-alpine
+          max-time: 30
+          caches:
+            - node
+          script:
+            - printf "@contour:registry=https://pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/\nalways-auth=true\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:username=${NPM_USERNAME}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:_password=\"${NPM_READ_WRITE_PASSWORD}\"\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:email=${NPM_EMAIL}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:username=${NPM_USERNAME}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:_password=\"${NPM_READ_WRITE_PASSWORD}\"\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:email=${NPM_EMAIL}\n" >> ~/.npmrc
+            - npm install
+            - npm run lint
+            - npm run test:coverage
+          artifacts:
+            - coverage/lcov-report/**
+  branches:
+    develop:
+      - step: *build-artifacts
+      - step: *deploy-artifacts
+      - step: *tag-release
+    release/*:
+      - step: *build-artifacts
+  custom:
+    build-snapshot:
+      - variables:
+          - name: DebugMode
+            default: 'False'
+            allowed-values:
+              - 'True'
+              - 'False'
+          - name: ReactProfiling
+            default: 'False'
+            allowed-values:
+              - 'True'
+              - 'False'
+      - step: *build-artifacts
+      - step:
+          name: Publish SNAPSHOT Build
+          image: maven:3.6.3-openjdk-8
+          max-time: 5
+          script:
+            - bash configure-maven.sh
+            - BASE_VERSION=$(cat ./version.txt)
+            - VERSION="${BASE_VERSION}-SNAPSHOT"
+            - echo "Deploying SNAPSHOT artifact version from any branch $VERSION"
+            - tar -zcvf frontend-${VERSION}.tgz -C dist .
+            - URL=https://pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/maven-private/maven/v1
+            - mvn deploy:deploy-file -DgroupId=network.contour.app -DartifactId=frontend -Dversion=$VERSION -Dpackaging=tgz -Dfile=./frontend-${VERSION}.tgz -DrepositoryId=azure-artifacts -Durl=$URL
+      - step:
+          name: Tag SNAPSHOT Release
+          image: alpine/git:latest
+          max-time: 5
+          script:
+            - BASE_VERSION=$(cat ./version.txt)
+            - TAG_VERSION="${BASE_VERSION}-SNAPSHOT"
+            - echo "Creating SNAPSHOT tag $TAG_VERSION from branch $BITBUCKET_BRANCH"
+            - git push origin :refs/tags/$TAG_VERSION 2>/dev/null || true
+            - git config user.email "pipeline@contournetwork.com"
+            - git config user.name "Bitbucket Pipeline"
+            - git tag -f -a "$TAG_VERSION" -m "SNAPSHOT from $BITBUCKET_BRANCH"
+            - git push -f origin "$TAG_VERSION"
+            - echo "Successfully tagged $TAG_VERSION"
+    publish-artifacts:
+      - variables:
+          - name: DebugMode
+            default: 'False'
+            allowed-values:
+              - 'True'
+              - 'False'
+          - name: ReactProfiling
+            default: 'False'
+            allowed-values:
+              - 'True'
+              - 'False'
+          - name: ReleaseType
+            default: 'RC'
+            allowed-values:
+              - 'Production'
+              - 'RC'
+      - step: *build-artifacts
+      - step: *deploy-artifacts
+      - step: *tag-release
+      # - step: *snyk-reports
+
+      # - step:
+      #     name: Publish Build
+      #     image: cntr/azure-cli-devops:latest
+      #     max-time: 5
+      #     clone:
+      #       enabled: false
+      #     script:
+      #       - az extension add --name azure-devops
+      #       - export APP_VERSION=$(cat ./version.txt)
+      #       - export AZURE_DEVOPS_EXT_PAT=$AZURE_ARTIFACTS_PASSWORD
+      #       - UTC_NOW=$(TZ=GMT date +"%Y%m%d%H%M%S")
+      #       - PACKAGE_VERSION=${APP_VERSION}-${UTC_NOW}
+      #       - echo $version
+      #       - |
+      #         az artifacts universal publish \
+      #           --organization https://dev.azure.com/ContourNetwork/ \
+      #           --project="Contour" \
+      #           --scope project \
+      #           --feed static-assets \
+      #           --name contour-app-fe \
+      #           --version $PACKAGE_VERSION \
+      #           --description "Contour App FE" \
+      #           --path dist \
+      #           --verbose
+    full-build:
+      - step:
+          name: FE (Contour App) Full Report
+          image: node:22-alpine
+          max-time: 30
+          caches:
+            - node
+          script:
+            - printf "@contour:registry=https://pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/\nalways-auth=true\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:username=${NPM_USERNAME}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:_password=\"${NPM_READ_WRITE_PASSWORD}\"\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:email=${NPM_EMAIL}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:username=${NPM_USERNAME}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:_password=\"${NPM_READ_WRITE_PASSWORD}\"\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:email=${NPM_EMAIL}\n" >> ~/.npmrc
+            - npm install
+            - npm run lint
+            - npm run test:coverage
+            - npm run licenses
+            - grep 'licenses:' licenses.txt | wc -l
+            - grep 'licenses:' licenses.txt | sort -u
+          artifacts:
+            - coverage/lcov-report/**
+            - licenses.txt
+          after-script:
+            - ALERT_TYPE="SUCCESS"
+            - if [[ $BITBUCKET_EXIT_CODE -ne 0 ]]; then ALERT_TYPE="FAILED" ; fi
+            - pipe: atlassian/email-notify:0.4.2
+              variables:
+                <<: *email-notify-config
+                SUBJECT: ($ALERT_TYPE) FE - Contour App Daily Build - please also review build artifacts manually
+    Snyk-Reports:
+      - step: *snyk-reports

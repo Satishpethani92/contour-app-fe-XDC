@@ -1,0 +1,39 @@
+.lc-form-submit {
+  margin-top: 20px;
+  padding: 15px 0px;
+  display: flex;
+  justify-content: flex-end;
+
+  input {
+    width: 250px;
+    min-height: 50px;
+  }
+
+  .btn:not(:first-child) {
+    margin-left: 20px;
+  }
+
+  .cm-submit-loading {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  button {
+    display: inline-block;
+  }
+
+  img {
+    width: 30px;
+    height: 30px;
+    margin-right: 15px;
+    font-weight: bold;
+  }
+
+  .cm-hint {
+    align-self: center;
+    text-align: left;
+    width: 100%;
+    font-size: 12px;
+    line-height: 16px;
+  }
+}

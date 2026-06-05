@@ -1,0 +1,14 @@
+@contour:registry=https://pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/
+
+always-auth=true
+
+loglevel=verbose
+
+; begin auth token
+//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:username=ContourNetwork
+//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:_password=YOUR_ENCODED_PASSWORD_HERE
+//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:email=npm requires email to be set but doesn't use the value
+//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:username=ContourNetwork
+//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:_password=YOUR_ENCODED_PASSWORD_HERE
+//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:email=npm requires email to be set but doesn't use the value
+; end auth token

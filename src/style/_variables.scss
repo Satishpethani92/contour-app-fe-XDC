@@ -1,0 +1,78 @@
+// COLOR
+$light-border-color: #eff4f7;
+$border-color: #dde3e8;
+$default-bg-colour: #f5f6f7;
+$outer-space: #4a4a4a;
+$small-text-color: #bbb;
+$pastel-gray: #ccc;
+$pewter-blue: #98abbb;
+$cyan-blue-light: #f7f8f9;
+$platinum: #dde3e8;
+$spring: #5de8ae;
+$green: #97ce91;
+$yellow: #f39c12;
+$ferrari-red: #f25d40;
+$gray: #909191;
+$fog-gray: #fafbfb;
+$cloud-gray: #eceff1;
+
+$ice-blue: #ebf5fa;
+$blue-lighter: #dcf5ff;
+$blue-normal: #209cee;
+$blue: #dcf5ff;
+$blue-dark: #3878a9;
+$blue-focus: #0087dd;
+
+$gray-light: #999;
+
+$danger: $ferrari-red;
+$warning: $yellow;
+$success: $spring;
+$info: #63c2f2;
+$danger-light: #f5b3a6;
+$warning-light: #f5e8c2;
+$success-light: #a1f8d4;
+$info-light: #dcf5ff;
+$danger-dark: #8e2f1c;
+$warning-dark: #c17504;
+$success-dark: #2ec486;
+$info-dark: #235264;
+$white: #ffffff;
+$slate-gray: #263238;
+
+$fog-gray: #fafbfb;
+$steel-gray: #546e7a;
+$iron-gray: #455a64;
+$cloud-gray: #eceff1;
+$granite-gray: #cfd8dc;
+$link-color: #0043a3;
+
+$primary-color: $outer-space;
+
+// BORDER
+$border-width: 1px;
+$border-style: solid;
+$border: $border-width $border-style $border-color !important;
+
+// SPACE
+$space-larger: 40px !important;
+$space-large: 32px !important;
+$space: 16px !important;
+$space-small: 8px !important;
+$space-smaller: 4px !important;
+
+// BUTTON
+$btn-color: #3878a9;
+$btn-color-dark: #235264;
+
+//Screen Sizes
+$screen-sm: 480px;
+$screen-md: 768px;
+$screen-lg: 1024px;
+$screen-xl: 1224px;
+$screen-xxl: 1440px;
+
+// font weights
+$regular-weight: 400;
+$semi-bold-weight: 600;
+$bold-weight: 700;

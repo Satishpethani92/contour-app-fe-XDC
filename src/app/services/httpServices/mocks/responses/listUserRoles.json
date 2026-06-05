@@ -1,0 +1,26 @@
+[
+  {
+    "id": "sample-maker-id",
+    "name": "maker",
+    "ldapGroup": "makers",
+    "businessAccess": ["CREATE", "READ"]
+  },
+  {
+    "id": "sample-checker-id",
+    "name": "checker",
+    "ldapGroup": "checkers",
+    "businessAccess": ["READ", "CHECK"]
+  },
+  {
+    "id": "sample-approver-id",
+    "name": "approver",
+    "ldapGroup": "approvers",
+    "businessAccess": ["READ", "APPROVE"]
+  },
+  {
+    "id": "sample-all-id",
+    "name": "admin",
+    "ldapGroup": "admins",
+    "businessAccess": ["CREATE", "READ", "CHECK", "APPROVE"]
+  }
+]

@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  contour_app_fe:
+    container_name: contour-app-fe
+    build:
+      context: ..
+      dockerfile: ./docker/Dockerfile
+    volumes:
+      - ../:/app
+      - /app/node_modules
+    ports:
+      - '${PORT:-8081}:${PORT:-8081}'
+    environment:
+      - NODE_ENV=development
+      - PORT=${PORT:-8081}
+      - CONTOUR_PROXY_SERVER=${CONTOUR_PROXY_SERVER:-local}
+      - LOCAL_PROXY_HOST=host.docker.internal
+      - CONTOUR_NODE=${CONTOUR_NODE:-}
+      - HTTPS=${HTTPS:-}
+    stdin_open: true
+    tty: true
+    restart: unless-stopped

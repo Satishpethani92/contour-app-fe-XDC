@@ -1,0 +1,228 @@
+@media print {
+  table {
+    page-break-inside: avoid;
+  }
+  .lc-form {
+    &-section {
+      box-shadow: none;
+    }
+
+    &-group-label {
+      top: 0px;
+      transform: translate(0, -20%);
+    }
+
+    &-label {
+      color: #858585;
+    }
+
+    &-header {
+      margin-bottom: 0;
+      .title {
+        font-weight: 700;
+        color: #4a4a4a;
+        margin-left: 10px;
+        font-size: 18px;
+      }
+      &-content-item {
+        & > a,
+        & > div {
+          display: none;
+        }
+      }
+    }
+
+    &-row {
+      page-break-inside: avoid;
+      .lc-form-tolerance {
+        border: none;
+        .lc-form-tolerance-input {
+          width: auto;
+          max-width: none;
+          min-width: 40px;
+          padding: 0;
+          text-align: left;
+          flex: 0;
+        }
+        .lc-form-tolerance-icon:last-child {
+          flex: 2;
+          text-align: left;
+        }
+      }
+      .lc-form-amount {
+        text-align: left;
+        width: auto;
+      }
+      input,
+      textarea {
+        font-weight: 700;
+      }
+    }
+  }
+  .is-print {
+    &-lc-form-input {
+      word-break: break-all;
+      min-height: auto;
+      display: block;
+    }
+
+    &-format {
+      font-weight: 700;
+    }
+
+    &-lc-form-input {
+      border-color: #ebedf0;
+    }
+  }
+
+  .react-select {
+    &__control {
+      border: none;
+
+      .react-select__indicators {
+        display: none;
+      }
+    }
+
+    &--is-disabled {
+      & > .react-select__control {
+        &:hover {
+          border: none;
+        }
+        border: none;
+      }
+    }
+  }
+
+  // To overwrite the react "select" drop down property to not to hide content on print
+
+  .react-select__single-value--is-disabled {
+    text-overflow: unset !important;
+    white-space: normal !important;
+    height: auto !important;
+  }
+
+  .react-select__value-container--has-value {
+    overflow: visible !important;
+  }
+
+  .contour {
+    &-main {
+      margin-left: 0;
+    }
+
+    &-sidemenu,
+    &-navbar {
+      display: none;
+    }
+  }
+
+  div[data-testid='DocumentRow_TRANSPORT_DOCUMENT'] {
+    input.lc-form-input,
+    div.lc-form-input,
+    .lc-form-tolerance {
+      height: auto;
+    }
+    .react-select__single-select .react-select__single-value {
+      line-height: 1.3;
+    }
+    .react-select__control {
+      height: auto;
+      border: none;
+    }
+    .react-select__single-value {
+      text-overflow: clip !important;
+      white-space: normal !important;
+      overflow: auto !important;
+      & + .react-select__input {
+        display: none !important;
+      }
+    }
+
+    .react-select--is-disabled {
+      & > .react-select__control {
+        height: auto;
+        border: none;
+        .react-select__single-value,
+        .react-select__placeholder {
+          line-height: 1.4;
+          font-size: 12px;
+        }
+        .react-select__single-value {
+          border-bottom: 1px solid #ebedf0;
+          height: auto;
+        }
+      }
+    }
+  }
+
+  body input:not([role='combobox'])[disabled],
+  body textarea[disabled] {
+    border-color: #ebedf0;
+  }
+
+  .vt-radio span,
+  .vt-checkbox span,
+  .lc-form-amount {
+    font-weight: 700;
+  }
+  .date-picker-enabled {
+    border: none;
+  }
+
+  .date-picker-disabled {
+    border: none;
+  }
+
+  #lcform {
+    padding: 0 20px;
+
+    .lc-form-row {
+      border-bottom: 1px solid #ebedf0;
+      &:empty {
+        border: none;
+      }
+    }
+
+    input,
+    input + div,
+    textarea,
+    textarea + div {
+      font-weight: 700;
+      font-size: 14px;
+      color: #4a4a4a;
+      border: none;
+    }
+
+    .lc-form-xxs-input {
+      border-bottom: 1px solid #ebedf0;
+    }
+
+    .react-select__single-value,
+    .date-picker-date {
+      font-weight: 700;
+    }
+
+    & > div {
+      box-shadow: none;
+      & > div:nth-child(1) {
+        font-size: 18px;
+      }
+    }
+  }
+  .dp-notification-container {
+    padding: 15px 0;
+
+    & > div {
+      background-color: #dcf5ff;
+    }
+  }
+
+  .is-changed + .is-print-lc-form-input.is-print-format {
+    color: #f39c12 !important;
+  }
+
+  .vt-col {
+    margin-right: auto;
+  }
+}

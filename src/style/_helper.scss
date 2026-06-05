@@ -1,0 +1,483 @@
+// The idea came from Buldma.css
+// One of the best CSS frameworks in the world (I think LOL)
+
+// COLORS
+@import './variables';
+
+.d-block {
+  display: block !important;
+}
+.limit-text {
+  height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.break-into-lines {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+.justify-content-space-between {
+  justify-content: space-between;
+}
+.text-small-colour {
+  color: #858585;
+  padding: 0 12px;
+}
+
+.has {
+  &-border {
+    border: $border;
+
+    &-left {
+      border-left: $border;
+    }
+    &-right {
+      border-right: $border;
+    }
+    &-top {
+      border-top: $border;
+    }
+    &-bottom {
+      border-bottom: $border;
+    }
+    &-horizontal {
+      border-left: $border;
+      border-right: $border;
+    }
+    &-vertical {
+      border-top: $border;
+      border-bottom: $border;
+    }
+    &-none {
+      border: none !important;
+    }
+  }
+
+  &-padding {
+    padding: $space;
+    &-large {
+      padding: $space-large;
+    }
+
+    &-left {
+      padding-left: $space;
+      &-large {
+        padding-left: $space-large;
+      }
+    }
+    &-right {
+      padding-right: $space;
+      &-large {
+        padding-right: $space-large;
+      }
+    }
+    &-top {
+      padding-top: $space;
+      &-large {
+        padding-top: $space-large;
+      }
+    }
+    &-bottom {
+      padding-bottom: $space;
+      &-large {
+        padding-bottom: $space-large;
+      }
+    }
+    &-horizontal {
+      padding-left: $space;
+      padding-right: $space;
+      &-large {
+        padding-left: $space-large;
+        padding-right: $space-large;
+      }
+    }
+    &-vertical {
+      padding-top: $space;
+      padding-bottom: $space;
+      &-large {
+        padding-top: $space-large;
+        padding-bottom: $space-large;
+      }
+    }
+    &-none {
+      padding: 0 !important;
+    }
+  }
+
+  &-margin {
+    margin: $space;
+    &-large {
+      margin: $space-large;
+    }
+
+    &-left {
+      margin-left: $space;
+      &-large {
+        margin-left: $space-large;
+      }
+    }
+    &-right {
+      margin-right: $space;
+      &-large {
+        margin-right: $space-large;
+      }
+    }
+    &-top {
+      margin-top: $space;
+      &-large {
+        margin-top: $space-large;
+      }
+      &-small {
+        margin-top: $space-small;
+      }
+    }
+    &-bottom {
+      margin-bottom: $space;
+      &-large {
+        margin-bottom: $space-large;
+      }
+      &-small {
+        margin-bottom: $space-small;
+      }
+    }
+    &-horizontal {
+      margin-left: $space;
+      margin-right: $space;
+      &-large {
+        margin-left: $space-large;
+        margin-right: $space-large;
+      }
+    }
+    &-vertical {
+      margin-top: $space;
+      margin-bottom: $space;
+      &-large {
+        margin-top: $space-large;
+        margin-bottom: $space-large;
+      }
+      &-small {
+        margin-top: $space-small;
+        margin-bottom: $space-small;
+      }
+    }
+  }
+
+  &-text {
+    &-green {
+      color: $spring !important;
+    }
+  }
+
+  &-gap {
+    & + .has-gap {
+      margin-left: 15px;
+    }
+    &-lighter {
+      & + .has-gap-lighter {
+        margin-left: 7.5px;
+      }
+    }
+  }
+
+  &-btn-notice {
+    position: relative;
+    margin-bottom: 40px;
+
+    & + .has-btn-notice {
+      margin-left: 30px;
+    }
+  }
+
+  &-navbar-fixed-top {
+    padding-top: 70px;
+  }
+}
+
+.remove {
+  &-padding {
+    padding: 0px !important;
+
+    &-left {
+      padding-left: 0px !important;
+    }
+    &-right {
+      padding-right: 0px !important;
+    }
+    &-top {
+      padding-top: 0px !important;
+    }
+    &-bottom {
+      padding-bottom: 0px !important;
+    }
+    &-horizontal {
+      padding-left: 0px !important;
+      padding-right: 0px !important;
+    }
+    &-vertical {
+      padding-top: 0px !important;
+      padding-bottom: 0px !important;
+    }
+  }
+
+  &-margin {
+    margin: 0px !important;
+
+    &-left {
+      margin-left: 0px !important;
+    }
+    &-right {
+      margin-right: 0px !important;
+    }
+    &-top {
+      margin-top: 0px !important;
+    }
+    &-bottom {
+      margin-bottom: 0px !important;
+    }
+    &-horizontal {
+      margin-left: 0px !important;
+      margin-right: 0px !important;
+    }
+    &-vertical {
+      margin-top: 0px !important;
+      margin-bottom: 0px !important;
+    }
+  }
+}
+
+.is {
+  &-strong {
+    font-weight: bold;
+  }
+  &-stronger {
+    font-weight: bolder;
+  }
+  &-normal {
+    font-weight: normal;
+  }
+
+  &-default-background {
+    background-color: $default-bg-colour;
+  }
+  &-background-white {
+    background-color: white;
+  }
+
+  &-block {
+    display: block;
+  }
+
+  &-inline-block {
+    display: inline-block;
+  }
+
+  &-flex {
+    display: flex;
+  }
+
+  &-flex-column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &-flex-1 {
+    flex: 1;
+  }
+
+  &-vertical-flex {
+    flex-flow: column;
+  }
+
+  &-self-centered {
+    align-self: center;
+  }
+
+  &-self-start {
+    align-self: flex-start;
+  }
+
+  &-ml-auto {
+    margin-left: auto;
+  }
+
+  &-mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &-a-flex {
+    &-start {
+      align-items: flex-start !important;
+    }
+    &-end {
+      align-items: flex-end !important;
+    }
+  }
+
+  &-flex-align-item-center {
+    align-items: center;
+  }
+
+  &-flex-align-self {
+    &-start {
+      align-self: flex-start;
+    }
+
+    &-end {
+      align-self: flex-end;
+    }
+  }
+
+  &-fullwidth {
+    width: 100%;
+  }
+
+  &-text {
+    &-danger {
+      color: $danger !important;
+    }
+    &-warn {
+      color: $warning !important;
+    }
+    &-success {
+      color: $success !important;
+    }
+    &-info {
+      color: $info !important;
+    }
+    &-xxl {
+      font-size: 30px;
+    }
+    &-xl {
+      font-size: 24px;
+    }
+    &-lg {
+      font-size: 22px;
+    }
+    &-md {
+      font-size: 26px;
+    }
+    &-fs18 {
+      font-size: 18px !important;
+    }
+    &-fs16 {
+      font-size: 16px !important;
+    }
+    &-sm {
+      font-size: 14px;
+    }
+    &-xs {
+      font-size: 12px;
+    }
+    &-xxs {
+      font-size: 10px;
+    }
+    &-fs18 {
+      font-size: 18px !important;
+    }
+    &-fs16 {
+      font-size: 16px !important;
+    }
+    &-italic {
+      font-style: italic;
+      color: #999999;
+    }
+  }
+
+  &-pulled {
+    &-left {
+      float: left;
+    }
+    &-right {
+      float: right;
+    }
+  }
+
+  &-word-break {
+    word-break: break-all;
+  }
+
+  &-clickable {
+    cursor: pointer;
+  }
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.light-bold {
+  font-weight: 600;
+}
+
+.sm-text {
+  font-size: 14px;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.14;
+  letter-spacing: normal;
+  color: $small-text-color;
+}
+
+.xs-text {
+  font-size: 12px;
+  color: $small-text-color;
+  line-height: 1.17;
+}
+.self-center {
+  align-self: center;
+}
+.text-right {
+  text-align: right;
+}
+
+.mt-5 {
+  margin-top: 5px !important;
+}
+
+.mt-10 {
+  margin-top: 10px !important;
+}
+.mt-20 {
+  margin-top: 20px !important;
+}
+.mb-20 {
+  margin-bottom: 20px !important;
+}
+.flex {
+  display: flex;
+}
+
+.pr-4 {
+  padding-right: 10px !important;
+}
+.pr-8 {
+  padding-right: 20px !important;
+}
+.pt-8 {
+  padding-top: 8px !important;
+}
+.ml-auto {
+  margin-left: auto;
+}
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.my-auto {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.wrapper-link-button {
+  display: flex;
+  flex-wrap: wrap;
+  & :first-child {
+    margin-right: 32px;
+  }
+}

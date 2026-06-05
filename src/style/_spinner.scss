@@ -1,0 +1,147 @@
+.overlap {
+  padding: 24px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0px 0px 23px #666;
+
+  &-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    &.is-warning {
+      background-color: #f7af53;
+      color: white;
+    }
+  }
+  .has-padding {
+    color: #000000;
+  }
+  &.is-large {
+    width: 800px;
+  }
+
+  &.is-loading {
+    font-size: 50px;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &-shield {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0px;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+  }
+
+  &-text {
+    font-size: 16px;
+    color: black;
+    position: absolute;
+    line-height: 18px;
+    top: 75px;
+    width: 100%;
+    display: inline-block;
+    text-align: center;
+    left: 0px;
+    margin-top: 11px;
+  }
+
+  &-loading {
+    animation: spin 1s linear infinite;
+  }
+
+  &-header {
+    padding-bottom: 8px;
+    border-bottom: solid 1px #dde3e8;
+
+    &-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+
+      &.is-warning {
+        background-color: #f7af53;
+        color: white;
+      }
+    }
+
+    &-text {
+      font-size: 20px;
+      font-weight: 300;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    &-icon + &-text {
+      margin-left: 8px;
+    }
+  }
+
+  &-content {
+    padding-top: 16px;
+    padding-bottom: 60px;
+    font-size: 14px;
+    line-height: 1.43;
+  }
+
+  &-footer {
+    padding-top: 24px;
+  }
+}
+
+.modal {
+  &-title {
+    color: $outer-space;
+    font-size: 18px;
+    font-weight: 700;
+    span {
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+  }
+  &-text-content {
+    line-height: 1.67;
+    font-size: 12px;
+    color: $outer-space;
+  }
+  &-label {
+    font-size: 12px;
+    color: #757575;
+    margin-bottom: 4px;
+    display: block;
+    line-height: 1.33;
+  }
+  &-input {
+    border: 1px solid #858585;
+    border-radius: 3px;
+    padding: 12px;
+    &.is-error {
+      border: solid 1px #f26363;
+    }
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

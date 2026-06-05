@@ -1,0 +1,4 @@
+{
+  "some.existing": "existingvalue",
+  "some.overwrite": "value"
+}
