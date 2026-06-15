@@ -9,10 +9,11 @@ function localDevEnvModule() {
     getProxyTarget(entity) {
       let port = config.PORTS[entity];
       if (!port) {
+        const fallbackEntity = getFallbackEntity();
         print(
-          `Unable to determine the port for ${entity}. Defaulting to ${config.ENTITY.Corp.A}`
+          `Unable to determine the port for ${entity}. Defaulting to ${fallbackEntity}`
         );
-        port = config.PORTS[config.ENTITY.Corp.A];
+        port = config.PORTS[fallbackEntity];
       }
       const host = replace(config.HOST, {
         port
@@ -20,6 +21,14 @@ function localDevEnvModule() {
       return `http://${host}`;
     }
   };
+}
+
+function getFallbackEntity() {
+  const configuredEntity = process.env.CONTOUR_NODE;
+  if (configuredEntity && config.PORTS[configuredEntity]) {
+    return configuredEntity;
+  }
+  return config.ENTITY.Corp.A;
 }
 
 /** @type {(text: string, params?: { [key: string]: any }) => string} */

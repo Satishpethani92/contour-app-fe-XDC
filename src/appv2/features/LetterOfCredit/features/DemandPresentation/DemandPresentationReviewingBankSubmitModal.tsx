@@ -21,7 +21,7 @@ const ReviewingBankSubmitModal = () => {
   const t = useAppI18nContext();
   const [dispatch, pending] = useAppDispatch();
   const recipient = useRecipientName();
-  const { myRoles } = useSelector(getDPInfoSelector) || {};
+  const { myRoles } = useSelector(getDPInfoSelector);
   const userAction = useSelector(userActionSelector);
   const textParams = useMemo(
     () => ({
@@ -36,7 +36,7 @@ const ReviewingBankSubmitModal = () => {
     [recipient, t, userAction]
   );
   const showModal = useSelector(confirmationModalSelector);
-  const { approver, checker } = useSelector(userBusinessActionSelector) || {};
+  const { approver, checker } = useSelector(userBusinessActionSelector);
   const isMCA = approver && checker;
   const context = isMCA
     ? userAction?.action === DemandPresentationBankAction.returnPresentation

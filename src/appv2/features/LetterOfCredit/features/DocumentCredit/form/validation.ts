@@ -1,4 +1,4 @@
-import { TFunction } from 'i18next';
+import { TFunction } from 'react-i18next';
 import { validator } from 'src/appv2/components/Form';
 import { isEmpty as isEmptyFn, isMatch } from 'src/appv2/utils/validation';
 import { DocumentDetailRequired, DocumentDetails } from './static';

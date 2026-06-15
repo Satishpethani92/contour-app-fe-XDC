@@ -29,4 +29,8 @@ const AnchorLink = (props: PropsWithChildren<AnchorLinkProps>) => (
   <Link {...props} component={Anchor} />
 );
 
+AnchorLink.defaultProps = {
+  underline: undefined
+};
+
 export default AnchorLink;

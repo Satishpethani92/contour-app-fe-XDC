@@ -13,14 +13,14 @@ type DcListPaginationState = {
 };
 
 const DcListPagination = () => {
-  const { currentPage, isLoading } =
-    useSelector((state: DcListPaginationState) => state.dcList) || {};
+  const { currentPage, isLoading } = useSelector(
+    (state: DcListPaginationState) => state.dcList
+  );
   const dispatch = useDispatch();
 
-  const { dcTotalCount } =
-    useSelector((state: DcListPaginationState) => ({
-      dcTotalCount: state.dcList.totalCount
-    })) || {};
+  const { dcTotalCount } = useSelector((state: DcListPaginationState) => ({
+    dcTotalCount: state.dcList.totalCount
+  }));
   if (!isLoading)
     return (
       <Pagination

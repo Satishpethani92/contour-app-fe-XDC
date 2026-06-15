@@ -13,7 +13,7 @@ const withHomeLayout = (BaseComponent: React.FC<any>) => {
     [key: string]: any;
     homeMenuProps: HomeMenuProps;
   }) {
-    const { logo } = useSelector(appCustomizationSelector) || {};
+    const { logo } = useSelector(appCustomizationSelector);
     return (
       <div className="container-home" data-testid="lclist-container">
         <header className="container-home__header" data-testid="header">

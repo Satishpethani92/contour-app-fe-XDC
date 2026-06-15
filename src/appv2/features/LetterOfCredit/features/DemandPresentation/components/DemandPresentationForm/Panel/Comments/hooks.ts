@@ -20,7 +20,7 @@ import {
 import { useIsCreateDP } from '../../../../hooks';
 
 export const useFormCommentPermissions = () => {
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const isCreateDP = useIsCreateDP();
   const dp = useSelector(getDPEntitySelector);
   const { hasAction: hasDraftActions } = useDraftActions(dp);

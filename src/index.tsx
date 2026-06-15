@@ -8,9 +8,9 @@
  */
 import 'react-app-polyfill/stable';
 import React from 'react';
-import { createRoot } from 'react-dom/client';
+import ReactDOM from 'react-dom';
 import { DynamicModuleLoader } from 'redux-dynamic-modules';
-import { Provider } from 'react-redux';
+import { Provider as ReduxProvider } from 'react-redux';
 import store from 'src/store';
 import App from 'src/App';
 import BrowserRouter, { history } from 'src/router';
@@ -26,6 +26,11 @@ import {
   isPublicPath
 } from 'src/appv2/routes/utils';
 import { resetApplication } from 'src/appv2/modules/app/utils';
+
+const Provider = ReduxProvider as unknown as React.ComponentType<{
+  store: typeof store;
+  children: React.ReactNode;
+}>;
 
 http.callbacks = {
   error: (_, exception) => {
@@ -50,11 +55,7 @@ http.callbacks = {
   }
 };
 
-const container = document.getElementById('root');
-if (!container) throw new Error('Failed to find the root element');
-const root = createRoot(container);
-
-root.render(
+ReactDOM.render(
   <Provider store={store}>
     <DynamicModuleLoader
       modules={[
@@ -69,5 +70,6 @@ root.render(
         <App />
       </BrowserRouter>
     </DynamicModuleLoader>
-  </Provider>
+  </Provider>,
+  document.getElementById('root')
 );

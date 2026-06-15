@@ -14,7 +14,8 @@ import {
   entityToOriginalUI,
   entityToOverviewUI,
   amendmentsToAmendmentsUI,
-  presentationsToPresentationsUI
+  presentationsToPresentationsUI,
+  entityToLatestUI
 } from '../api/transformLoc';
 
 export const initialiseDashboardFromLoc = (): AppThunkAction<
@@ -22,9 +23,6 @@ export const initialiseDashboardFromLoc = (): AppThunkAction<
   LetterOfCreditSliceState
 > => {
   return async (dispatch, getState) => {
-    const locState = getState()[LocIdentifier];
-    console.log('[initialiseDashboardFromLoc] LetterOfCredit state:', locState);
-
     const {
       entity,
       originalLoc,
@@ -34,16 +32,7 @@ export const initialiseDashboardFromLoc = (): AppThunkAction<
       originalUI,
       amendmentsUI,
       presentationsUI
-    } = locState || {};
-
-    console.log('[initialiseDashboardFromLoc] Data:', {
-      hasEntity: !!entity,
-      hasOriginalLoc: !!originalLoc,
-      presentationsCount: presentations?.length || 0,
-      amendmentsCount: amendments?.length || 0,
-      hasLatestUI: !!latestUI,
-      hasOriginalUI: !!originalUI
-    });
+    } = getState()[LocIdentifier];
 
     dispatch(setOverview(entityToOverviewUI(entity)));
 
@@ -53,9 +42,8 @@ export const initialiseDashboardFromLoc = (): AppThunkAction<
       );
     }
 
-    // Fix: Only sync if latestUI exists in LetterOfCredit state
     if (latestUI) {
-      dispatch(setLatest(latestUI));
+      dispatch(setLatest(entityToLatestUI(entity, latestUI)));
     }
 
     dispatch(
@@ -66,7 +54,5 @@ export const initialiseDashboardFromLoc = (): AppThunkAction<
         presentationsToPresentationsUI(presentations, presentationsUI)
       )
     );
-
-    console.log('[initialiseDashboardFromLoc] Sync complete');
   };
 };

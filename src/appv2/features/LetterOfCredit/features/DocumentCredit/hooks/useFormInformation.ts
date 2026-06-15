@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
-import { TFunction } from 'i18next';
-import { getI18n, TransProps } from 'react-i18next';
+import { getI18n, TFunction, TransProps } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import useMatchRoute from 'src/appv2/hooks/useMatchRoute';
 import { FormTags } from '../../../enum';
@@ -48,12 +47,12 @@ export default ({ t, ns, preview }: UseFormTitle): UseFormTitleReturned => {
         ns,
         context: 'description'
       })
-        ? ({
+        ? {
             t,
             i18nKey: flowI18nKey,
             context: 'description',
             values: { name: flowReceiver?.name }
-          } as any)
+          }
         : undefined,
     [flowI18nKey, flowReceiver?.name, ns, preview, t]
   );

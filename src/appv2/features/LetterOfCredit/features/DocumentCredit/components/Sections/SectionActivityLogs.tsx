@@ -135,7 +135,7 @@ const SectionActivityLogs = () => {
                     : expandableItemKey &&
                       (item[expandableItemKey] ? (
                         <Text wordBreak="break-all">
-                          {String(item[expandableItemKey])}
+                          {item[expandableItemKey]}
                         </Text>
                       ) : (
                         <NoValue />

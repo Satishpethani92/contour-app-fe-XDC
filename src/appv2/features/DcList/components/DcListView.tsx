@@ -99,8 +99,9 @@ const DcListView: React.FC<DcListViewProps> = ({
   onReload
 }) => {
   const { t } = useTranslation();
-  const { allDcList, totalCount } =
-    useSelector((state: DcTableState) => state.dcList) || {};
+  const { allDcList, totalCount } = useSelector(
+    (state: DcTableState) => state.dcList
+  );
   const type = useDcListType();
   const dispatch = useDispatch();
 

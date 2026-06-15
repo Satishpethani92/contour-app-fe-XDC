@@ -45,7 +45,10 @@ const OverviewTable = ({ list, columns }: OverviewTableProps) => {
         ...columnProps,
         {
           cellProps: {
-            align: 'right'
+            plain: true,
+            style: {
+              textAlign: 'right'
+            }
           }
         }
       ];

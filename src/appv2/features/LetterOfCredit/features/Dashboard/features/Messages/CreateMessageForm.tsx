@@ -90,7 +90,7 @@ const CreateMessageForm = () => {
   );
 
   const submitMessage = useCallback(
-    async (finalAction: (args: any) => any) => {
+    async finalAction => {
       try {
         const { data, error } = await uploadAttachments();
         if (error) {

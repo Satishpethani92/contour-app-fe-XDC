@@ -12,10 +12,22 @@ export const isLoginPath = (pathname: string) =>
   );
 
 export const isNodeAdminPath = (pathname: string) =>
-  !!matchPath(pathname, {
-    path: MainRoutes.NODE_ADMIN,
-    exact: false
-  });
+  [
+    MainRoutes.NODE_ADMIN,
+    '/admins',
+    '/adminroles',
+    '/mfa',
+    '/sso',
+    '/nodeinfo',
+    '/auditlog',
+    '/userprofile'
+  ].some(
+    path =>
+      !!matchPath(pathname, {
+        path,
+        exact: false
+      })
+  );
 
 export const isPublicPath = (pathanme: string) => {
   const routesConfig = [...appRoutesConfig, ...DCRoutesConfig];

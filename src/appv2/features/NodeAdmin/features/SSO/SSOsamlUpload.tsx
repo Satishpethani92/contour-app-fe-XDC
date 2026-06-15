@@ -18,9 +18,9 @@ const SSOsamlUpload = ({ edit, disabled, onUpload }: SSOsamlUploadProps) => {
   const [pending, setPending] = useState(false);
 
   const upload = useCallback(
-    async (event: React.ChangeEvent<HTMLInputElement>) => {
+    async event => {
       try {
-        const file = event.target.files?.item(0);
+        const file: File = event.target.files.item(0);
 
         if (!file) {
           throw new Error(t('alert:fileUploadRetry'));

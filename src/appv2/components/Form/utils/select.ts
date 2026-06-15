@@ -1,5 +1,5 @@
 import { FormFieldOption, Option } from '../types';
-import { TFunction } from 'i18next';
+import { TFunction } from 'react-i18next';
 
 type ValuesObject = { [key: string]: any };
 

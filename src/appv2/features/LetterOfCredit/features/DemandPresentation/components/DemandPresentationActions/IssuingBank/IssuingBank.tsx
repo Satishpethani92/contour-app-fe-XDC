@@ -8,7 +8,7 @@ import ReviewPresentationActions from './ReviewPresentation';
 import ReleasePresentationActions from './ReleasePresentation';
 
 export default (props: { onReturn?: () => void }) => {
-  const { isCurrentHolder, myRoles } = useSelector(getDPInfoSelector) || {};
+  const { isCurrentHolder, myRoles } = useSelector(getDPInfoSelector);
   const dcType = useDcListType();
   const applicableCategory =
     useImportOrExportActionDisambiguation() === Product.DC_IMPORT;

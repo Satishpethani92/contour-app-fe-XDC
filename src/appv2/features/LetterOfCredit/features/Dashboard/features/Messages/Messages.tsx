@@ -2,12 +2,13 @@ import React from 'react';
 import { Box, BreadCrumb, Grid } from '@contour/ui-templates/components';
 import ChatWindow from './ChatWindow';
 import ThreadsList from './ThreadsList';
-import {
+import MessagesModule, {
   allThreadsSelector,
   IDENTIFIER,
   isChatWindowLoadingSelector
 } from './redux';
 import { translations, AppI18nProvider } from './i18n';
+import { DynamicModuleLoader } from 'redux-dynamic-modules';
 import { fetchAllTypesOfMessages } from './redux';
 import { useEffect, useMemo } from 'react';
 import { useAppDispatch } from 'src/store';
@@ -98,7 +99,9 @@ const Messages = () => {
 };
 
 export default () => (
-  <AppI18nProvider namespace={IDENTIFIER} resources={translations}>
-    <Messages />
-  </AppI18nProvider>
+  <DynamicModuleLoader modules={MessagesModule}>
+    <AppI18nProvider namespace={IDENTIFIER} resources={translations}>
+      <Messages />
+    </AppI18nProvider>
+  </DynamicModuleLoader>
 );

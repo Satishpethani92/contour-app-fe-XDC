@@ -119,7 +119,7 @@ checkBrowsers(paths.appPath)
     });
     ['SIGINT', 'SIGTERM'].forEach(function (sig) {
       process.on(sig, function () {
-        devServer.stop();
+        devServer.close();
         process.exit();
       });
     });
@@ -127,7 +127,7 @@ checkBrowsers(paths.appPath)
     if (process.env.CI !== 'true') {
       // Gracefully exit when stdin ends
       process.stdin.on('end', function () {
-        devServer.stop();
+        devServer.close();
         process.exit();
       });
     }

@@ -10,7 +10,7 @@ import useIsTransferredOutsideContour from './useIsTransferredOutsideContour';
 
 const useIsReviewingBankEditing = (document: Doc) => {
   const isTransferredOutsideContour = useIsTransferredOutsideContour(document);
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const {
     flowState: { underReview },
     myRoles,

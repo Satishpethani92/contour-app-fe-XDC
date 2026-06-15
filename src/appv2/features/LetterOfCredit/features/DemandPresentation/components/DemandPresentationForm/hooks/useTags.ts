@@ -10,8 +10,8 @@ export const useTags = (preview?: boolean, edit?: boolean) => {
   const terminated = StateUtils.isStateTerminated(
     useSelector(getDPEntitySelector)
   );
-  const { isDraft, flowState, reasonForReturn } =
-    useSelector(getDPInfoSelector) || {};
+  const { isDraft } = useSelector(getDPInfoSelector);
+  const { flowState, reasonForReturn } = useSelector(getDPInfoSelector);
 
   return useMemo(() => {
     const key = 'tag';

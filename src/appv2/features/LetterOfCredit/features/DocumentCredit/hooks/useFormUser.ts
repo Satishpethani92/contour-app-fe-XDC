@@ -20,9 +20,9 @@ type UseFormUserReturned = {
 
 export default (): UseFormUserReturned => {
   const userIdentity = useSelector(currentIdentitySelector);
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const formParty = useSelector(formPartiesSelector);
-  const { respondParty, createParties } = useSelector(flowDataSelector) || {};
+  const { respondParty, createParties } = useSelector(flowDataSelector);
   const { hasDraftAction: userHasDraftAction } = useFormDraftActions();
   const { isDraft } = useFormStatus();
   const dcType = useDcListType();

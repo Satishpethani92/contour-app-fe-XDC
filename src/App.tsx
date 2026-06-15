@@ -102,7 +102,7 @@ const App = () => {
   /** @todo for legacy customService compatibility only */
   useBackwardsCompatCustomization();
   return (
-    <OneContour theme={appTheme} {...({ children: undefined } as any)}>
+    <OneContour theme={appTheme}>
       <ToastBox />
       <AppRoutes />
       <PublicVersionSection />

@@ -32,7 +32,7 @@ const useInternalReturnAlert = (
 
 const useSendForInternalApprovalAlert = (hasAction: boolean) => {
   const t = useAppI18nContext();
-  const { approver, checker } = useSelector(userBusinessActionSelector) || {};
+  const { approver, checker } = useSelector(userBusinessActionSelector);
 
   return useMemo(() => {
     return (!hasAction && !checker) || (!hasAction && !approver)

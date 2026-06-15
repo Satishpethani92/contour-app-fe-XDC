@@ -45,9 +45,8 @@ const DateTimeDropContent = ({
         {...config?.calendarProps}
       />
       <Box flex={false} pad="medium" gap="medium">
-        {/* @ts-expect-error - Keyboard component from @contour/ui-templates doesn't have proper React 18 types */}
         <Keyboard
-          onEnter={(event: React.KeyboardEvent<HTMLElement>) => {
+          onEnter={event => {
             event.preventDefault(); // so drop doesn't re-open
             close();
           }}

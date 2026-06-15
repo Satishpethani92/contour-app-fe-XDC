@@ -114,7 +114,7 @@ const ActivityLog = () => {
                     ? formatExpandableItem(item, cIndex) || '--'
                     : expandableItemKey && (
                         <Text wordBreak="break-all">
-                          {String(item[expandableItemKey] ?? '--')}
+                          {item[expandableItemKey] || '--'}
                         </Text>
                       )}
                 </TableCell>

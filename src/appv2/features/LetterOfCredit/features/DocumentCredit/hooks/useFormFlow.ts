@@ -41,7 +41,6 @@ export default (): UseFormFlow => {
   const { formConfig, formFlowsEditable, formReceivers } =
     useDocumentCreditContext();
   const { userFormParty } = useFormUser();
-  const flowData = useSelector(flowDataSelector);
   const {
     flow: flowState,
     flowPrev,
@@ -51,7 +50,7 @@ export default (): UseFormFlow => {
     returnReason,
     respondParty,
     partyReturnReason
-  } = flowData || {};
+  } = useSelector(flowDataSelector);
   const parties = useSelector(formPartiesSelector);
   const formValue = useSelector(formdataSelector);
   const flowType = useSelector(formTypeSelector);

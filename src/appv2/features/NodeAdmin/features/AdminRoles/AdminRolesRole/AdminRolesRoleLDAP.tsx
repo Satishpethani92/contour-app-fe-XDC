@@ -39,14 +39,14 @@ const AdminRolesRoleLDAP = ({
   }, [ldapValue]);
 
   const submit = useCallback(
-    (nextValue: string) => {
+    nextValue => {
       dispatch(updateRoleLdap({ id, ldapGroup: nextValue }))
         .then(() => {
           toast.success({
             title: t('toast:requestEditLdap')
           });
         })
-        .catch((e: Error) => {
+        .catch(e => {
           setStaticValue(staticValue);
           toast.error({ title: e.message });
         });

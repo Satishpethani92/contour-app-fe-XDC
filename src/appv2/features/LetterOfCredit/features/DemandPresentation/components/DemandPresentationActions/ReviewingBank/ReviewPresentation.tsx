@@ -36,7 +36,7 @@ type CTAProps = {
 };
 
 const MakerReturnForwardCTA = () => {
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const dp = useSelector(getDPEntitySelector);
   const hasDraft = !!draft(dp);
   const userAction = useSelector(userActionSelector);
@@ -51,7 +51,7 @@ const MakerReturnForwardCTA = () => {
 };
 
 const MakerReturnForwardDraftCTA = ({ onForward, onReturn }: CTAProps) => {
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const userAction = useSelector(userActionSelector);
 
   if (!maker || !userAction) return null;
@@ -73,8 +73,7 @@ const MakerReturnForwardDraftCTA = ({ onForward, onReturn }: CTAProps) => {
 const useDiscardDraftTextParam = () => {
   const t = useAppI18nContext();
   const dp = useSelector(getDPEntitySelector);
-  const { nextParty, returnParty } =
-    useSelector(getPartyChainInfoSelector) || {};
+  const { nextParty, returnParty } = useSelector(getPartyChainInfoSelector);
   const draftFlow = draftActionFlow(dp);
   const isReturnFlow = draftFlow === FlowPresentation.BANK_RETURN;
   return useMemo(
@@ -120,7 +119,7 @@ const useUpdateDraftI18nContext = () => {
 };
 
 const MakerDiscardUpdateCTA = () => {
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const dp = useSelector(getDPEntitySelector);
   const { hasAction } = useDraftActions(dp);
   const userAction = useSelector(userActionSelector);
@@ -144,7 +143,7 @@ const MakerDiscardUpdateCTA = () => {
 };
 
 export default (props: CTAProps) => {
-  const { flowState } = useSelector(getDPInfoSelector) || {};
+  const { flowState } = useSelector(getDPInfoSelector);
 
   if (!flowState.underReview) return null;
   return (

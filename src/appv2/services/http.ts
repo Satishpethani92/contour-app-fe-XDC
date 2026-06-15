@@ -1,10 +1,5 @@
 /** @todo cache does not work. https://contour.atlassian.net/browse/FFE-115 */
-import Axios, {
-  AxiosInstance,
-  AxiosRequestConfig,
-  AxiosResponse,
-  InternalAxiosRequestConfig
-} from 'axios';
+import Axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { history } from 'src/router';
 import { contourException } from 'src/app/services/contourException';
 import { stitchUrl } from 'src/appv2/utils/url';
@@ -12,7 +7,7 @@ import { stitchUrl } from 'src/appv2/utils/url';
 const API_VERSION = '/api/v1';
 
 type AxiosRequestInterceptor<
-  T extends InternalAxiosRequestConfig = InternalAxiosRequestConfig
+  T extends AxiosRequestConfig = AxiosRequestConfig
 > = (config: T) => T;
 
 type AxiosResponseInterceptor<T extends AxiosResponse = AxiosResponse> = (
@@ -23,10 +18,6 @@ type ExtendedAxiosRequestConfig = AxiosRequestConfig & {
   pathParams?: { [key: string]: any };
 };
 
-type ExtendedInternalAxiosRequestConfig = InternalAxiosRequestConfig & {
-  pathParams?: { [key: string]: any };
-};
-
 type HttpBaseOptions = {
   baseUrl?: string;
   defaultHeaders?: { [key: string]: any };
@@ -34,7 +25,7 @@ type HttpBaseOptions = {
 };
 
 type HTTPRequestInterceptor =
-  AxiosRequestInterceptor<ExtendedInternalAxiosRequestConfig>;
+  AxiosRequestInterceptor<ExtendedAxiosRequestConfig>;
 type HTTPResponseInterceptor = AxiosResponseInterceptor<AxiosResponse>;
 type HTTPErrorInterceptor = (error: any, exception: any) => void;
 
@@ -153,7 +144,7 @@ export class HttpBase {
     const response = (await this.axios.options(URL, config)) || {
       headers: null
     };
-    return response.headers as T;
+    return response.headers;
   };
 
   public get = async <
@@ -293,7 +284,10 @@ export class HttpBase {
     };
 
     if (token && HttpBase.methodRequiresCSRF(method)) {
-      config.headers.set('x-csrf-token', token);
+      config.headers = {
+        ...config.headers,
+        'x-csrf-token': token
+      };
     }
 
     let localConfig = config;

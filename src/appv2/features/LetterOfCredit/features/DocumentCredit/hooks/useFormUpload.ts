@@ -63,7 +63,7 @@ export default (name: string): UseFormUpload => {
   }, [attachments, name, t]);
 
   const defaultOnChangeCallback = useCallback(
-    async (args: any) => {
+    async args => {
       const { added, removed, duplicated, oversized } = args as {
         added: FileAttachmentFile[];
         removed: FileAttachmentFile[];

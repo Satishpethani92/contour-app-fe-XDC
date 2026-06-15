@@ -325,19 +325,31 @@ const draftToPresentationDetailsForm = (draft: DemandPresentationDraftArgs) => {
 const draftToBeneficiaryCoverLetterForm = ({
   exportDCInstructions
 }: DemandPresentationDraftArgs) => {
+  const instructions = exportDCInstructions ?? {
+    ourInstructions: {
+      additionalInstructions: [],
+      instruction: CoverLetterInstruction.NONE
+    },
+    proceedsDisposalInstructions: {
+      debitAccount: null,
+      exchangeContract: null,
+      others: null,
+      proceedAccount: null
+    }
+  };
   const data: DemandPresentationFormData = {
     [BeneficiaryCoverLetter.instructions]:
-      exportDCInstructions.ourInstructions.instruction,
+      instructions.ourInstructions.instruction,
     [BeneficiaryCoverLetter.debitAccount]:
-      exportDCInstructions.proceedsDisposalInstructions.debitAccount,
+      instructions.proceedsDisposalInstructions.debitAccount,
     [BeneficiaryCoverLetter.exchangeContract]:
-      exportDCInstructions.proceedsDisposalInstructions.exchangeContract,
+      instructions.proceedsDisposalInstructions.exchangeContract,
     [BeneficiaryCoverLetter.otherProceeds]:
-      exportDCInstructions.proceedsDisposalInstructions.others,
+      instructions.proceedsDisposalInstructions.others,
     [BeneficiaryCoverLetter.proceedAccount]:
-      exportDCInstructions.proceedsDisposalInstructions.proceedAccount
+      instructions.proceedsDisposalInstructions.proceedAccount
   };
-  exportDCInstructions.ourInstructions.additionalInstructions.forEach(
+  instructions.ourInstructions.additionalInstructions.forEach(
     ({ content, type }) => {
       if (type === AdditionalInstructionType.ADDITIONAL_INSTRUCTIONS) {
         data[BeneficiaryCoverLetter.additionalInstructions] = content;

@@ -46,12 +46,8 @@ function readEnvFile(file, type) {
 // Get the https config
 // Return cert files if provided in env, otherwise just true or false
 function getHttpsConfig() {
-  const {
-    SSL_CRT_FILE = './.ssl/cert.pem',
-    SSL_KEY_FILE = './.ssl/key.pem',
-    HTTPS
-  } = process.env;
-  const isHttps = HTTPS === 'true';
+  const { SSL_CRT_FILE = "./.ssl/cert.pem", SSL_KEY_FILE = "./.ssl/key.pem", HTTPS } = process.env
+  const isHttps = HTTPS === 'true'
 
   if (isHttps && SSL_CRT_FILE && SSL_KEY_FILE) {
     const crtFile = path.resolve(paths.appPath, SSL_CRT_FILE);

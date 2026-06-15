@@ -9,38 +9,38 @@ export const stateSelector = (state: DashboardSliceState) => state[IDENTIFIER];
 
 export const dashboardBreadcrumsSelector = createSelector(
   stateSelector,
-  state => state?.breadcrumbs || []
+  state => state.breadcrumbs
 );
 
 export const overviewUISelector = createSelector(
   stateSelector,
-  state => state?.overview
+  state => state.overview
 );
 
 export const latestUISelector = createSelector(
   stateSelector,
-  state => state?.latest
+  state => state.latest
 );
 
 export const originalUISelector = createSelector(
   stateSelector,
-  state => state?.original
+  state => state.original
 );
 
 export const amendmentsUISelector = createSelector(
   stateSelector,
-  state => state?.amendments || []
+  state => state.amendments
 );
 
 export const presentationsUISelector = createSelector(
   stateSelector,
-  state => state?.presentations || []
+  state => state.presentations
 );
 
 export const getPresentationsIdsWithSequenceSelector = createSelector(
   presentationsUISelector,
   presentations =>
-    (presentations || []).map(presentation => {
+    presentations.map(presentation => {
       return { id: presentation.id, sequence: presentation.dpSequenceNumber! };
     })
 );
@@ -51,8 +51,8 @@ export const hasPendingWorkflowSelector = createSelector(
   presentationsUISelector,
   (originalDc, amendments, presentations) =>
     originalDc?.request?.pending ||
-    (amendments || []).some(amendment => amendment.request?.pending) ||
-    (presentations || []).some(presentation => presentation.request?.pending)
+    amendments.some(amendment => amendment.request?.pending) ||
+    presentations.some(presentation => presentation.request?.pending)
 );
 
 export const hasPendingLocWorkflowSelector = createSelector(

@@ -16,8 +16,7 @@ import { getDPInfoSelector, getFormDataSelector } from '../../../../redux';
 const Declaration = () => {
   const t = useAppI18nContext();
   const { readOnly } = useContext(FormContext);
-  const { beneficiaryDisplayName, myRoles } =
-    useSelector(getDPInfoSelector) || {};
+  const { beneficiaryDisplayName, myRoles } = useSelector(getDPInfoSelector);
   const data = useSelector(getFormDataSelector);
 
   return (

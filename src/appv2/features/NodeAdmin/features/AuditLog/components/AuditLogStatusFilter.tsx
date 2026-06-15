@@ -1,6 +1,6 @@
 import { OneFiltersSelect } from '@contour/ui-templates';
 import React from 'react';
-import { TFunction } from 'i18next';
+import { TFunction } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from 'src/store';
 import { objectEntries } from 'src/appv2/utils/object';

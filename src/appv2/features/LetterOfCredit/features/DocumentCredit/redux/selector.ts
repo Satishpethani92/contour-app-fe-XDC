@@ -29,74 +29,74 @@ export const locAppReferenceSelector = createSelector(
 
 export const formVersionSelector = createSelector(
   stateSelector,
-  state => state?.version
+  state => state.version
 );
 
 export const stateUISelector = createSelector(
   stateSelector,
-  state => state?.stateUI
+  state => state.stateUI
 );
 
 export const formdataSelector = createSelector(
   stateSelector,
-  state => state?.formdata
+  state => state.formdata
 );
 
 export const formdataDefaultSelector = createSelector(
   stateSelector,
-  state => state?.formdataDefault
+  state => state.formdataDefault
 );
 
 export const formdataSnapshotSelector = createSelector(
   stateSelector,
-  state => state?.formdataSnapshot
+  state => state.formdataSnapshot
 );
 
 export const optionsSelector = createSelector(
   stateSelector,
-  state => state?.options
+  state => state.options
 );
 
 export const templatedataSelector = createSelector(
   stateSelector,
-  state => state?.templatedata
+  state => state.templatedata
 );
 
 export const formPartiesSelector = createSelector(
   stateSelector,
-  state => state?.formparties
+  state => state.formparties
 );
 
 export const formStateSelector = createSelector(
   stateSelector,
-  state => state?.formstate
+  state => state.formstate
 );
 
 export const formCommentsSelector = createSelector(
   stateSelector,
-  state => state?.formcomment?.draftComments
+  state => state.formcomment.draftComments
 );
 
 export const formCommentsCancelSelector = createSelector(
   stateSelector,
-  state => state?.formcomment?.draftCommentsCancel
+  state => state.formcomment.draftCommentsCancel
 );
 
 export const draftCommentSelector = createSelector(
   stateSelector,
-  state => state?.formcomment?.draft
+  state => state.formcomment.draft
 );
 
 export const flowDataSelector = createSelector(
   stateSelector,
-  state => state?.flowdata
+  state => state.flowdata
 );
 
 export const formTypeSelector = createSelector(
   locAppSelector,
   stateSelector,
   (locApp, state) =>
-    locAppIsContourApply(locApp) ? DcFlowType.APPLY : state?.formType
+    locAppIsContourApply(locApp) ? DcFlowType.APPLY : state.formType
 );
 
 export const isApplyDCIssuedOffSelector = createSelector(
@@ -107,16 +107,16 @@ export const isApplyDCIssuedOffSelector = createSelector(
 
 export const formActivityLogsSelector = createSelector(
   stateSelector,
-  state => state?.formactivityLogs
+  state => state.formactivityLogs
 );
 
 export const formCompatibleFeaturesSelector = createSelector(
   stateSelector,
-  state => state?.formCompatibleFeatures
+  state => state.formCompatibleFeatures
 );
 export const bnoVersionSelector = createSelector(
   stateSelector,
-  state => state?.bnoVersions
+  state => state.bnoVersions
 );
 
 export const isStateTerminatedSelector = createSelector(

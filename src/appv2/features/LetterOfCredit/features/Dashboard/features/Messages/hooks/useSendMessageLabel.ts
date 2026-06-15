@@ -6,8 +6,7 @@ import { CreateMessageFields, CreateMessageTemplateType } from '../redux';
 const useSendMessageLabel = (
   formValue?: CreateMessageFields<CreateMessageTemplateType>
 ) => {
-  const { maker, checker, approver } =
-    useSelector(userBusinessActionSelector) || {};
+  const { maker, checker, approver } = useSelector(userBusinessActionSelector);
 
   const t = useAppI18nContext();
 

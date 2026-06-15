@@ -29,7 +29,7 @@ const AdminsUserApproverAlert = ({
   const { changes } = draft;
 
   const submit = useCallback(
-    (action: any, callback?: () => void) => {
+    (action, callback) => {
       dispatch(action())
         .then(() => {
           callback?.();

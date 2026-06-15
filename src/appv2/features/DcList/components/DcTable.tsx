@@ -35,8 +35,9 @@ const DcTable: React.FC<DcTableProps> = () => {
   const history = useHistory();
   const tableWidth = getTableContainerWidth(85);
   const type = useDcListType();
-  const { list, isLoading } =
-    useSelector((state: DcTableState) => state.dcList) || {};
+  const { list, isLoading } = useSelector(
+    (state: DcTableState) => state.dcList
+  );
   const { t } = useTranslation();
   const shouldShowApplicant = userService.isBank()
     ? type === PRODUCT.DC_IMPORT

@@ -46,8 +46,8 @@ const ApproveDraftAction = () => {
   const t = useAppI18nContext();
   const dp = useSelector(getDPEntitySelector);
   const draftFlow = draftActionFlow(dp);
-  const { myRoles } = useSelector(getDPInfoSelector) || {};
-  const { applicant } = useSelector(getDPParticipantDetailsSelector) || {};
+  const { myRoles } = useSelector(getDPInfoSelector);
+  const { applicant } = useSelector(getDPParticipantDetailsSelector);
   const recipient = useRecipientName();
   const draftComment = useSelector(formUserCommentSelector);
   const textParams = useMemo(() => {

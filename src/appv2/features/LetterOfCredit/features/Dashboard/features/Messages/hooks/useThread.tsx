@@ -33,7 +33,7 @@ export const useThread = (
 } => {
   const allThreads = useSelector(allThreadsSelector);
   const currentIdentity = useSelector(currentIdentitySelector);
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const draftMessage = useSelector(composeDraftMessageSelector);
   const isEditingFromReply = useSelector(
     isEditingDraftMessageFromReplySelector

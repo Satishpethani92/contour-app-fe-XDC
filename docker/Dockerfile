@@ -1,11 +1,11 @@
-FROM node:22-alpine
+FROM node:14-alpine
 
 WORKDIR /app
 
 COPY package*.json ./
 COPY ../.npmrc ./
 
-RUN npm install --legacy-peer-deps
+RUN npm ci
 
 COPY . .
 

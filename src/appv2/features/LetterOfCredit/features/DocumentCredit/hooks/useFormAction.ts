@@ -62,7 +62,7 @@ export default (): UseFormAction => {
     DocumentCreditContainer
   );
   const [submitting, setSubmitting] = useState(false);
-  const { flow } = useSelector(flowDataSelector) || {};
+  const { flow } = useSelector(flowDataSelector);
   const { isEditMode } = useFormStatus();
   const { formError, setFormValid, setFormValue } = useFormValue();
   const {
@@ -120,7 +120,7 @@ export default (): UseFormAction => {
   );
 
   const onFormChange = useCallback(
-    (nextValue: any, { touched }: any) => {
+    (nextValue, { touched }) => {
       if (nextValue[KeyTerms.amount]) {
         const [, code] = parseToValue(nextValue[KeyTerms.amount]);
         nextValue[KeyTerms.amountCode] = code;
@@ -141,7 +141,7 @@ export default (): UseFormAction => {
   );
 
   const onFormValidate = useCallback(
-    ({ valid }: any) => {
+    ({ valid }) => {
       if (submitting) {
         return;
       }

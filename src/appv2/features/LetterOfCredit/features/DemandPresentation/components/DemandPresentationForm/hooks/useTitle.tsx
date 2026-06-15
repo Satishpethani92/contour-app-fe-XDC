@@ -14,8 +14,7 @@ import {
 } from '../../../redux';
 
 const useForwardNextRoleI18N = () => {
-  const { nextParty, currentParty } =
-    useSelector(getPartyChainInfoSelector) || {};
+  const { nextParty, currentParty } = useSelector(getPartyChainInfoSelector);
   const dp = useSelector(getDPEntitySelector);
   return useMemo(() => {
     const i18nPartyContext = {
@@ -86,11 +85,7 @@ export const useTitle = ({ preview, readOnly, editing }: TitleOptions) => {
     FlowPresentation.ISSUING_BANK_SET_PAYMENT_DUE_DATE_AND_RELEASE_DOC;
 
   return useMemo(() => {
-    const options: {
-      context: string;
-      index?: number;
-      party?: string;
-    } = {
+    const options = {
       context: 'createPresentation',
       index,
       party: undefined

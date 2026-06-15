@@ -40,7 +40,7 @@ const ReasonForReturn = ({ preview }: { preview?: boolean }) => {
   const t = useAppI18nContext();
   const userAction = useSelector(userActionSelector);
   const dp = useSelector(getDPEntitySelector);
-  const { reasonForReturn } = useSelector(getDPInfoSelector) || {};
+  const { reasonForReturn } = useSelector(getDPInfoSelector);
   const reasonForReturnValue = useMemo(
     // default to undefined to avoid controlling the input unnecessarily
     () => {

@@ -62,7 +62,7 @@ const MainTwoColumnLayout = ({
   return (
     <Box fill overflow="auto">
       <Box flex={false} pad="large" gap="large">
-        <Box gap="small" {...({ children: undefined } as any)}>
+        <Box gap="small">
           {crumbs && <BreadCrumb list={crumbs} />}
           {header}
         </Box>
@@ -76,7 +76,7 @@ const MainTwoColumnLayout = ({
             )}
           </Box>
         ) : (
-          (children as React.ReactNode)
+          children
         )}
       </Box>
     </Box>

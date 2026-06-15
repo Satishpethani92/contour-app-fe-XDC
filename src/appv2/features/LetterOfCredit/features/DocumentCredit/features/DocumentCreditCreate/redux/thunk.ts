@@ -29,7 +29,7 @@ import {
   locAppToState,
   templateToState
 } from '../api/transform';
-import { TFunction } from 'i18next';
+import { TFunction } from 'react-i18next';
 
 export const initialiseCreateForm = createAsyncThunk<
   InitialiseAction['payload'],

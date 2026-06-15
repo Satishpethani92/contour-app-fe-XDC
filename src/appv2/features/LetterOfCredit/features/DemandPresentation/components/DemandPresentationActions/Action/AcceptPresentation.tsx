@@ -15,8 +15,8 @@ import { userBusinessActionSelector } from 'src/appv2/modules/user';
 export default () => {
   const [dispatch] = useAppDispatch();
   const t = useAppI18nContext();
-  const { checker, approver } = useSelector(userBusinessActionSelector) || {};
-  const { applicant } = useSelector(getDPParticipantDetailsSelector) || {};
+  const { checker, approver } = useSelector(userBusinessActionSelector);
+  const { applicant } = useSelector(getDPParticipantDetailsSelector);
   const actionContext = useMemo(() => {
     if (checker && approver) return 'acceptPresentation';
     return 'sendForInternalApproval:AcceptPresentation';

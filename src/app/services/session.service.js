@@ -1,9 +1,6 @@
 import { SessionExpire } from 'src/appv2/components/SessionExpire/SessionExpire';
 import React from 'react';
-import {
-  renderIntoContainer,
-  unmountRoot
-} from 'src/app/utils/react18RootManager';
+import ReactDOM from 'react-dom';
 import { httpService } from 'src/app/services/http';
 import { Logger } from 'src/app/services/log.service';
 import http from 'src/appv2/services/http';
@@ -44,7 +41,7 @@ class SessionService {
   };
 
   showAlert = () => {
-    renderIntoContainer(
+    ReactDOM.render(
       React.createElement(
         SessionExpire,
         {
@@ -61,7 +58,7 @@ class SessionService {
     try {
       await httpService.extendSession();
       this.setTimer();
-      unmountRoot(document.getElementById('overlap'));
+      ReactDOM.unmountComponentAtNode(document.getElementById('overlap'));
     } catch (e) {
       Logger.error(e);
       this.logout();
@@ -74,7 +71,7 @@ class SessionService {
   logout = () => {
     const logoutCallback = () => {
       resetApplication();
-      unmountRoot(document.getElementById('overlap'));
+      ReactDOM.unmountComponentAtNode(document.getElementById('overlap'));
       history.push({
         pathname: getLoginPath(history.location.pathname),
         search: '?msgId=session.expired'

@@ -77,7 +77,7 @@ export default ({ onPresent }: { onPresent: () => void }) => {
     flowState: { returnedToBeneficiary },
     myRoles
   } = useSelector(getDPInfoSelector);
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const userAction = useSelector(userActionSelector);
   const {
     actions: { deleteDraft, updateDraft }

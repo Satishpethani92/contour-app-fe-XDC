@@ -81,8 +81,8 @@ export const usePaymentDueDateField = () => {
 const SetPaymentDueDate = () => {
   const [dispatch] = useAppDispatch();
   const t = useAppI18nContext();
-  const { applicant } = useSelector(getDPParticipantDetailsSelector) || {};
-  const { checker, approver } = useSelector(userBusinessActionSelector) || {};
+  const { applicant } = useSelector(getDPParticipantDetailsSelector);
+  const { checker, approver } = useSelector(userBusinessActionSelector);
   const titleContext = 'setPaymentDueDate';
   const actionContext =
     checker && approver

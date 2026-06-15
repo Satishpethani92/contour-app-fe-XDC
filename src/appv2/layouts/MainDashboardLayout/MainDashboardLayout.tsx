@@ -11,7 +11,7 @@ import {
 import { Info } from '@contour/ui-templates/icons';
 
 type MainDashboardLayoutChildren = {
-  modalHeader?: string | React.ReactNode;
+  modalHeader?: string;
   modalBody?: React.ReactNode;
   content?: React.ReactNode;
 };
@@ -58,7 +58,7 @@ const MainDashboardLayout = ({
             <Box direction="row" align="center" justify="between">
               <Box direction="row" align="center">
                 <OneHeading level="1" margin={{ right: 'small' }}>
-                  {(left ?? title) as React.ReactNode}
+                  {left ?? title}
                 </OneHeading>
                 {showModal && (
                   <OneModal
@@ -86,11 +86,19 @@ const MainDashboardLayout = ({
             )}
           </Box>
         )}
-        {Alert && <Box margin={{ bottom: 'large' }}>{Alert as any}</Box>}
+        {Alert && <Box margin={{ bottom: 'large' }}>{Alert}</Box>}
         {content}
       </Box>
     </Box>
   );
+};
+
+MainDashboardLayout.defaultProps = {
+  title: undefined,
+  subtitle: undefined,
+  children: undefined,
+  crumbs: undefined,
+  message: undefined
 };
 
 export default MainDashboardLayout;

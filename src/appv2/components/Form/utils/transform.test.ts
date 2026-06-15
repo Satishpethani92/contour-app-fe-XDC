@@ -114,7 +114,7 @@ describe('partiesToX500', () => {
 });
 
 describe('partiesToUIStrings', () => {
-  const tFunc = ((k: string) => k.split('.').pop()) as any;
+  const tFunc = (k: string) => k.split('.').pop();
 
   it('should return an empty array if no party X.500 values are provided', () => {
     const partyX500s: string[] = [];

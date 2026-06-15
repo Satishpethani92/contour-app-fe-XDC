@@ -88,8 +88,7 @@ export default ({ onClick }: ForwardPresentationProps) => {
   const t = useAppI18nContext();
   const userAction = useSelector(userActionSelector);
   const recipients = useRecipientOptions();
-  const { maker, checker, approver } =
-    useSelector(userBusinessActionSelector) || {};
+  const { maker, checker, approver } = useSelector(userBusinessActionSelector);
 
   if (userAction?.action === DemandPresentationBankAction.forwardPresentation)
     return (

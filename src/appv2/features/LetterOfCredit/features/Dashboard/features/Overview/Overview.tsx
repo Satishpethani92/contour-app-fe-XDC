@@ -23,13 +23,6 @@ const OverviewConnected = () => {
   const [start, stop] = usePolling(pollTiming.AsyncPendingStatus);
   const productAccess = useDcListType();
 
-  // Sync Dashboard state when Overview becomes visible
-  useEffect(() => {
-    console.log('[Overview] Syncing Dashboard state from LetterOfCredit');
-    const result = dispatch(initialiseDashboardFromLoc());
-    console.log('[Overview] Sync result:', result);
-  }, [dispatch]);
-
   useEffect(() => {
     hasPendingWorkflow && id
       ? start(() => {

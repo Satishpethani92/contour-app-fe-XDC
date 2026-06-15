@@ -26,7 +26,7 @@ export const DCTYPE_TRANSLATION_MAP = {
 const OverviewMain = () => {
   const [dispatch] = useAppDispatch();
 
-  const { reference } = useSelector(overviewUISelector) || {};
+  const { reference } = useSelector(overviewUISelector);
   const breadcrumbs = useNavigationalBreadcrumbs(
     useSelector(dashboardBreadcrumsSelector)
   );

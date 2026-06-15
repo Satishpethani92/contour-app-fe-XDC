@@ -93,7 +93,7 @@ const Panel = ({
           {right}
         </Box>
       ) : (
-        <Box {...contentProps}>{children as React.ReactNode}</Box>
+        <Box {...contentProps}>{children}</Box>
       )}
     </StyledPanel>
   );

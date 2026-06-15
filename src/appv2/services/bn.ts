@@ -27,7 +27,7 @@ export const getActiveMemberships = () => {
 export const getActiveBanks = (): Promise<Membership[]> => {
   return getActiveMemberships().then(({ others }) => {
     return others.filter(
-      membership => membership.membershipMetadata.role === MembershipRole.BANK
+      membership => membership.membershipMetadata?.role === MembershipRole.BANK
     );
   });
 };

@@ -118,11 +118,9 @@ export const AuditLogTable = () => {
             }
           ]}
           data={list}
-          rowDetails={
-            ((item: AuditLogContent) => (
-              <Text margin={{ left: 'xlarge' }}>{item.description}</Text>
-            )) as any
-          }
+          rowDetails={(item: AuditLogContent) => (
+            <Text margin={{ left: 'xlarge' }}>{item.description}</Text>
+          )}
         />
         {!list?.length && <AuditLogNoResults />}
       </Panel>

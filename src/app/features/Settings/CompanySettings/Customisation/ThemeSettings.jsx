@@ -1,5 +1,5 @@
 import React from 'react';
-import { HexColorPicker } from 'react-colorful';
+import { SketchPicker } from 'react-color';
 import { useTranslation, Trans } from 'react-i18next';
 import SVG from 'react-inlinesvg';
 import styled from 'styled-components';
@@ -20,10 +20,6 @@ const ThemeSettings = ({
   isColorPickerExpanded
 }) => {
   const { t } = useTranslation();
-
-  const handleColorChange = color => {
-    onPrimaryColorChange({ hex: color });
-  };
 
   return (
     <>
@@ -84,12 +80,11 @@ const ThemeSettings = ({
           ></div>
           {isColorPickerExpanded && (
             <div className="csic-picker">
-              <ColorPickerWrapper>
-                <HexColorPicker
-                  color={primaryColor}
-                  onChange={handleColorChange}
-                />
-              </ColorPickerWrapper>
+              <SketchPicker
+                width="400"
+                onChangeComplete={onPrimaryColorChange}
+                color={primaryColor}
+              ></SketchPicker>
               <div className="has-padding-vertical">
                 <CompanySettingsButton
                   data-testid="close"
@@ -138,12 +133,6 @@ const ThemeSettings = ({
 
 const Row = styled.div`
   margin: 24px 0;
-`;
-
-const ColorPickerWrapper = styled.div`
-  .react-colorful {
-    width: 400px;
-  }
 `;
 
 const ColorRadioForm = styled.form`

@@ -33,7 +33,7 @@ function remoteDevEnvModule() {
       if (devEnv === 'staging') {
         return `https://${config.STAGING_HOST}`;
       }
-
+      
       const unexpectedEntityFormat = !devEnvUtils.entity.valid(entity);
       if (unexpectedEntityFormat) {
         print(`Unexpected ${entity}. Default to ${FALLBACK_ENTITY}`);

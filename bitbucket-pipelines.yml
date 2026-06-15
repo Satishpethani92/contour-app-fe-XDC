@@ -6,7 +6,7 @@ definitions:
   steps:
     build-artifacts: &build-artifacts
       name: Build
-      image: node:22-alpine
+      image: node:14.15.4
       max-time: 15
       caches:
         - node
@@ -15,7 +15,7 @@ definitions:
       size: 2x
       script:
         - printf "@contour:registry=https://pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/\nalways-auth=true\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:username=${NPM_USERNAME}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:_password=\"${NPM_READ_WRITE_PASSWORD}\"\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:email=${NPM_EMAIL}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:username=${NPM_USERNAME}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:_password=\"${NPM_READ_WRITE_PASSWORD}\"\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:email=${NPM_EMAIL}\n" >> ~/.npmrc
-        - npm install
+        - npm ci
         - CONTOUR_DEBUG_MODE=${DebugMode:=true} npm run build -- --profile=${ReactProfiling:=true}
         - echo $CONTOUR_DEBUG_MODE
         - |
@@ -134,13 +134,13 @@ pipelines:
     '**':
       - step:
           name: Build for PR
-          image: node:22-alpine
+          image: node:14.15.4
           max-time: 30
           caches:
             - node
           script:
             - printf "@contour:registry=https://pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/\nalways-auth=true\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:username=${NPM_USERNAME}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:_password=\"${NPM_READ_WRITE_PASSWORD}\"\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:email=${NPM_EMAIL}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:username=${NPM_USERNAME}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:_password=\"${NPM_READ_WRITE_PASSWORD}\"\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:email=${NPM_EMAIL}\n" >> ~/.npmrc
-            - npm install
+            - npm ci
             - npm run lint
             - npm run test:coverage
           artifacts:
@@ -153,62 +153,23 @@ pipelines:
     release/*:
       - step: *build-artifacts
   custom:
-    build-snapshot:
-      - variables:
-          - name: DebugMode
-            default: 'False'
-            allowed-values:
-              - 'True'
-              - 'False'
-          - name: ReactProfiling
-            default: 'False'
-            allowed-values:
-              - 'True'
-              - 'False'
-      - step: *build-artifacts
-      - step:
-          name: Publish SNAPSHOT Build
-          image: maven:3.6.3-openjdk-8
-          max-time: 5
-          script:
-            - bash configure-maven.sh
-            - BASE_VERSION=$(cat ./version.txt)
-            - VERSION="${BASE_VERSION}-SNAPSHOT"
-            - echo "Deploying SNAPSHOT artifact version from any branch $VERSION"
-            - tar -zcvf frontend-${VERSION}.tgz -C dist .
-            - URL=https://pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/maven-private/maven/v1
-            - mvn deploy:deploy-file -DgroupId=network.contour.app -DartifactId=frontend -Dversion=$VERSION -Dpackaging=tgz -Dfile=./frontend-${VERSION}.tgz -DrepositoryId=azure-artifacts -Durl=$URL
-      - step:
-          name: Tag SNAPSHOT Release
-          image: alpine/git:latest
-          max-time: 5
-          script:
-            - BASE_VERSION=$(cat ./version.txt)
-            - TAG_VERSION="${BASE_VERSION}-SNAPSHOT"
-            - echo "Creating SNAPSHOT tag $TAG_VERSION from branch $BITBUCKET_BRANCH"
-            - git push origin :refs/tags/$TAG_VERSION 2>/dev/null || true
-            - git config user.email "pipeline@contournetwork.com"
-            - git config user.name "Bitbucket Pipeline"
-            - git tag -f -a "$TAG_VERSION" -m "SNAPSHOT from $BITBUCKET_BRANCH"
-            - git push -f origin "$TAG_VERSION"
-            - echo "Successfully tagged $TAG_VERSION"
     publish-artifacts:
       - variables:
           - name: DebugMode
-            default: 'False'
+            default: "False"
             allowed-values:
-              - 'True'
-              - 'False'
+              - "True"
+              - "False"
           - name: ReactProfiling
-            default: 'False'
+            default: "False"
             allowed-values:
-              - 'True'
-              - 'False'
+              - "True"
+              - "False"
           - name: ReleaseType
-            default: 'RC'
+            default: "RC"
             allowed-values:
-              - 'Production'
-              - 'RC'
+              - "Production"
+              - "RC"
       - step: *build-artifacts
       - step: *deploy-artifacts
       - step: *tag-release
@@ -241,13 +202,13 @@ pipelines:
     full-build:
       - step:
           name: FE (Contour App) Full Report
-          image: node:22-alpine
+          image: node:14.15.4
           max-time: 30
           caches:
             - node
           script:
             - printf "@contour:registry=https://pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/\nalways-auth=true\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:username=${NPM_USERNAME}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:_password=\"${NPM_READ_WRITE_PASSWORD}\"\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/registry/:email=${NPM_EMAIL}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:username=${NPM_USERNAME}\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:_password=\"${NPM_READ_WRITE_PASSWORD}\"\n//pkgs.dev.azure.com/ContourNetwork/Contour/_packaging/npm-private/npm/:email=${NPM_EMAIL}\n" >> ~/.npmrc
-            - npm install
+            - npm ci
             - npm run lint
             - npm run test:coverage
             - npm run licenses

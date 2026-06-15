@@ -1,7 +1,7 @@
 import React from 'react';
 import { toast } from '@contour/ui-templates/components';
 import { useCallback, useEffect, useMemo } from 'react';
-import { TFunction } from 'i18next';
+import { TFunction } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import {
   generatePath,
@@ -63,7 +63,7 @@ export const useIsCreateDP = () =>
 
 export const useRecipientName = () => {
   const dp = useSelector(getDPEntitySelector);
-  const { applicant } = useSelector(getDPParticipantDetailsSelector) || {};
+  const { applicant } = useSelector(getDPParticipantDetailsSelector);
   const dpDraftFlow = draftActionFlow(dp);
   const userAction = useSelector(userActionSelector);
   const { currentParty, nextParty, returnParty } = useSelector(
@@ -210,8 +210,8 @@ export const useImportOrExportActionDisambiguation = (): Exclude<
   const { issuerIdentity, availableWithBankIdentity } = useSelector(
     getDPParticipantDetailsSelector
   );
-  const { myRoles } = useSelector(getDPInfoSelector) || {};
-  const { currentParty } = useSelector(getPartyChainInfoSelector) || {};
+  const { myRoles } = useSelector(getDPInfoSelector);
+  const { currentParty } = useSelector(getPartyChainInfoSelector);
   const dp = useSelector(getDPEntitySelector);
   const presentationChain = presentationStateParticipantChain(dp);
 

@@ -15,8 +15,6 @@ const sockPort = process.env.WDS_SOCKET_PORT;
 
 module.exports = function (allowedHost) {
   const disableFirewall = process.env.DANGEROUSLY_DISABLE_HOST_CHECK === 'true';
-  const httpsConfig = getHttpsConfig();
-
   return {
     // WebpackDevServer 2.4.3 introduced a security fix that prevents remote
     // websites from potentially accessing local content through DNS rebinding:
@@ -91,15 +89,7 @@ module.exports = function (allowedHost) {
       // remove last slash so user can land on `/test` instead of `/test/`
       publicPath: paths.publicUrlOrPath.slice(0, -1)
     },
-    // Use webpack-dev-server 4.x+ server configuration format
-    ...(httpsConfig
-      ? {
-          server: {
-            type: 'https',
-            options: httpsConfig
-          }
-        }
-      : {}),
+    https: getHttpsConfig(),
     host,
     historyApiFallback: {
       // Paths with dots should still use the history fallback.

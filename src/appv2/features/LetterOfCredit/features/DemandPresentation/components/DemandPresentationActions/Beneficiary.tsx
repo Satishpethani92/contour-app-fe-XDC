@@ -28,7 +28,7 @@ const CreatePresentationActions = ({
   const [dispatch] = useAppDispatch();
   const data = useSelector(getFormDataSelector);
   const currentIdentity = useSelector(currentIdentitySelector);
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const loc = useSelector(getLocEntitySelector);
   const parties = useMemo(() => locStateParties(loc), [loc]);
   const isBeneficiary =

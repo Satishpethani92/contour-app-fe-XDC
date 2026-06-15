@@ -1,8 +1,5 @@
 import React, { useCallback, useContext } from 'react';
-import {
-  renderIntoContainer,
-  unmountRoot
-} from 'src/app/utils/react18RootManager';
+import ReactDOM from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
 import FormLink from '../../../../../components/Form/common/FormLink';
@@ -17,9 +14,10 @@ const BoleroManagementLink = props => {
   const { saveDraft, discardDraft } = useContext(BoleroFormContext);
 
   const createModal = useCallback(() => {
-    const onClose = () => unmountRoot(document.getElementById('overlap'));
+    const onClose = () =>
+      ReactDOM.unmountComponentAtNode(document.getElementById('overlap'));
 
-    renderIntoContainer(
+    ReactDOM.render(
       <BoleroSaveDraftModal
         onClose={onClose}
         onSave={saveDraft}

@@ -18,7 +18,7 @@ import { BnoProducts } from '../../../enum';
 
 export default (): AlertProps | undefined => {
   const t = useAppI18nContext();
-  const { pending } = useSelector(flowDataSelector) || {};
+  const { pending } = useSelector(flowDataSelector);
   const { returnReason, partyReturnReason, flowI18nKey, flowResponder } =
     useFormFlow();
   const { isDraftReturn, isReturn, isDraft, isCoDrafting } = useFormStatus();

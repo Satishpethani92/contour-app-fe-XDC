@@ -16,7 +16,7 @@ import {
 } from './hooks';
 
 const Comments = () => {
-  const { myRoles } = useSelector(getDPInfoSelector) || {};
+  const { myRoles } = useSelector(getDPInfoSelector);
   const canComment = useFormCommentPermissions();
   const { deleteComment, editComment } = useFormCommentActions();
   const { comments, draft } = useFormComments();

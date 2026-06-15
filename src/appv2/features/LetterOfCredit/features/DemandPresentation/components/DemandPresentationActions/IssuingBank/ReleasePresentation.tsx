@@ -21,7 +21,7 @@ import { presentationStateStatus } from 'src/appv2/utils/api/presentationState';
 import { locEntitySelector } from 'src/appv2/features/LetterOfCredit/redux';
 
 const MakerSetPaymentReleaseCTA = () => {
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const dp = useSelector(getDPEntitySelector);
   const dpStatus = presentationStateStatus(dp);
   const hasDraft = !!draft(dp);
@@ -37,7 +37,7 @@ const MakerSetPaymentReleaseCTA = () => {
 };
 
 const MakerSetPaymentReturnedCTA = () => {
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const dp = useSelector(getDPEntitySelector);
   const dpStatus = presentationStateStatus(dp);
   const {
@@ -63,7 +63,7 @@ const MakerSetPaymentReturnedCTA = () => {
 };
 
 const MakerReleaseOrSetPaymentAndReleaseReturnedCTA = () => {
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const dp = useSelector(getDPEntitySelector);
   const entity = useSelector(locEntitySelector);
   const dpDraftFlow = draftActionFlow(dp);
@@ -108,7 +108,7 @@ const MakerReleaseOrSetPaymentAndReleaseReturnedCTA = () => {
 };
 
 export default () => {
-  const { flowState } = useSelector(getDPInfoSelector) || {};
+  const { flowState } = useSelector(getDPInfoSelector);
 
   if (!flowState.accepted) return null;
   return (

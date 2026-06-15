@@ -9,7 +9,7 @@ function devEnvSourceStateModule() {
     Custom: 'custom'
   };
   let envSource = SOURCES.Remote;
-  switch (process.env.CONTOUR_PROXY_SERVER?.toLowerCase()) {
+  switch ("local") {
     case 'local':
       envSource = SOURCES.Local;
       break;

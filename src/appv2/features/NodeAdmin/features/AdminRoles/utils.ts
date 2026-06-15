@@ -1,4 +1,4 @@
-import { TFunction } from 'i18next';
+import { TFunction } from 'react-i18next';
 import { generatePath } from 'react-router-dom';
 import { UserPrivileges } from 'src/appv2/utils/status/userPrivileges';
 import { UserPrivilegeType } from 'src/types';

@@ -95,9 +95,7 @@ const ExpandableNestedTable = <T, E>({
                     {format
                       ? format(item, index) || '--'
                       : key && (
-                          <Text wordBreak="break-all">
-                            {String(item[key] ?? '--')}
-                          </Text>
+                          <Text wordBreak="break-all">{item[key] || '--'}</Text>
                         )}
                   </TableCell>
                 ))}

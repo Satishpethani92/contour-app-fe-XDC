@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { appCustomizationSelector } from 'src/appv2/modules/app';
 
 const Logo = () => {
-  const { logo } = useSelector(appCustomizationSelector) || {};
+  const { logo } = useSelector(appCustomizationSelector);
   return (
     <Box
       width={{ max: 'xsmall' }}

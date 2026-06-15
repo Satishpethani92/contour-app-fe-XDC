@@ -10,8 +10,9 @@ import { DraftWorkflowStatus, DraftConsumeType } from 'src/types';
 import { Optional } from 'src/appv2/utils/optional';
 
 const computeDraftWorkflowStatus = (message: Message<GeneralMessageState>) => {
-  return Optional.ofNullable(message.message.drafts)
-    .map(it => it[0])
+  const drafts = message.message.drafts;
+  if (!Array.isArray(drafts) || drafts.length === 0) return null;
+  return Optional.ofNullable(drafts[0])
     .map(it => {
       if (!it.canNowExecute) {
         return DraftWorkflowStatus.InProgress;

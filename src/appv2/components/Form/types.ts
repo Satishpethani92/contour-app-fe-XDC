@@ -1,5 +1,5 @@
 import React from 'react';
-import { TFunction } from 'i18next';
+import { TFunction, TFunctionResult } from 'i18next';
 import { FormFieldProps } from '@contour/ui-templates/components';
 import { Values } from 'src/types';
 
@@ -104,7 +104,7 @@ export type FormFieldMetadata = {
   checked?: boolean;
 
   // Field label to display
-  label?: string | boolean | React.ReactNode;
+  label?: TFunctionResult | string | boolean;
 
   // If true, field will render as text instead of field
   readOnly?: boolean;
@@ -124,10 +124,10 @@ export type FormFieldMetadata = {
   validation?: FormFieldValidation[];
 
   // Info text for FormField component.
-  help?: string | boolean | React.ReactNode;
+  help?: TFunctionResult | string | boolean;
 
   // Input placeholder text.
-  placeholder?: string | boolean | React.ReactNode;
+  placeholder?: TFunctionResult | string | boolean;
 
   // Provides input level change handler.
   // DEVNOTE: explicitly list out all supported args types.

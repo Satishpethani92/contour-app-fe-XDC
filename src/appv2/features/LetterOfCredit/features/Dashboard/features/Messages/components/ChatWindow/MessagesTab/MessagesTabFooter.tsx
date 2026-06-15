@@ -75,9 +75,9 @@ const MessagesTabFooter = ({
   }, [message, messageIncompleteError]);
 
   const handleAttach = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
+    event => {
       try {
-        const files: File[] = Array.from(event.target.files || []);
+        const files: File[] = Array.from(event.target.files);
 
         if (!files.length) {
           throw new Error(t('alert:fileUploadRetry'));

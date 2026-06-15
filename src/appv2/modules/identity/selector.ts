@@ -69,7 +69,7 @@ export const isCurrentIdentityBankSelector = createSelector(
 
 export const currentIdentityDisplayNameSelector = createSelector(
   currentIdentitySelector,
-  currentIdentity => currentIdentity?.membershipMetadata.displayName || ''
+  currentIdentity => currentIdentity?.membershipMetadata?.displayName || ''
 );
 
 export const cordaVersionMapSelector = createSelector(

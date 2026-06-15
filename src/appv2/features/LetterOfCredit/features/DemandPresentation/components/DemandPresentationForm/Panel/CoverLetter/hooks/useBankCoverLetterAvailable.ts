@@ -8,7 +8,7 @@ import { getDPEntitySelector, getDPInfoSelector } from '../../../../../redux';
 export default (bank: UserPartyType) => {
   const dp = useSelector(getDPEntitySelector);
   const dpDraft = draft(dp);
-  const { myRoles } = useSelector(getDPInfoSelector) || {};
+  const { myRoles } = useSelector(getDPInfoSelector);
   return useMemo(() => {
     const coverLetters = presentationStateBankCoverLetterByRole(dp);
     const draftFlow = draftActionFlow(dp);

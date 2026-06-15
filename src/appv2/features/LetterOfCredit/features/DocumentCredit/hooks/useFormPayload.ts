@@ -158,7 +158,7 @@ type UseFormPayloadReturned = {
 };
 
 export default (): UseFormPayloadReturned => {
-  const { flow, respondParty } = useSelector(flowDataSelector) || {};
+  const { flow, respondParty } = useSelector(flowDataSelector);
   const formValue = useSelector(formdataSelector);
   const formType = useSelector(formTypeSelector);
   const [formComment] = useFormComments();

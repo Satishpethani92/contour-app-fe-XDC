@@ -15,7 +15,7 @@ const statusFilterI18n = [
 const AdminStatusFilter = () => {
   const [dispatch] = useAppDispatch();
   const t = useAppI18nContext();
-  const { status } = useSelector(adminsParamsSelector) || {};
+  const { status } = useSelector(adminsParamsSelector);
 
   const options = useMemo(
     () =>

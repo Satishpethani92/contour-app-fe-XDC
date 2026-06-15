@@ -9,7 +9,7 @@ import ReviewPresentation from './ReviewPresentation';
 
 export default (props: ComponentProps<typeof ReviewPresentation>) => {
   const dcType = useDcListType();
-  const { isCurrentHolder, myRoles } = useSelector(getDPInfoSelector) || {};
+  const { isCurrentHolder, myRoles } = useSelector(getDPInfoSelector);
   const isReviewingExportBank =
     myRoles.nominatedBank || myRoles.confirmingBank || myRoles.presentingBank;
   const applicableCategory =

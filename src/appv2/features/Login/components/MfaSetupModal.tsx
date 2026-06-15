@@ -75,13 +75,9 @@ export const MfaSetupModal = ({
                     )}
                   </li>
                   <li>
-                    <Trans
-                      i18nKey="components.MFA.SetupMFAModal.description.instruction.step2"
-                      values={{ mfaSecretString }}
-                      components={{ strong: <strong /> }}
-                    >
+                    <Trans i18nKey="components.MFA.SetupMFAModal.description.instruction.step2">
                       Scan the QR code or Enter the key{' '}
-                      <strong>{'{{mfaSecretString}}'}</strong> on your app
+                      <strong>{{ mfaSecretString }}</strong> on your app
                     </Trans>
                   </li>
                   <li>

@@ -1,5 +1,5 @@
 import moment, { DurationInputArg2, Moment } from 'moment-timezone';
-import { TFunction } from 'i18next';
+import { TFunction } from 'react-i18next';
 import { Values } from 'src/types';
 import { VALIDATION_REGEX } from './validation';
 import { Optional } from './optional';

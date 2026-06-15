@@ -31,7 +31,7 @@ const ComposeModal = () => {
 
   const isLocDraftProgress = useSelector(isLocDraftProgressSelector);
   const isComposeMessageMode = useSelector(isComposeMessageModeSelector);
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const [bnoIsUnreachable] = useBNOCacheAlert();
 
   const isComposeButtonDisabled: boolean = useMemo(

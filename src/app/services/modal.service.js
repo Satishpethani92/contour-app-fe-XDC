@@ -1,14 +1,12 @@
 import React from 'react';
-import {
-  renderIntoContainer,
-  unmountRoot
-} from 'src/app/utils/react18RootManager';
+import ReactDOM from 'react-dom';
 
 const launchModal = Modal => {
   return new Promise((resolve, reject) => {
-    const closeModal = () => unmountRoot(document.getElementById('overlap'));
+    const closeModal = () =>
+      ReactDOM.unmountComponentAtNode(document.getElementById('overlap'));
 
-    renderIntoContainer(
+    ReactDOM.render(
       <div className="overlap-shield">
         <Modal resolve={resolve} reject={reject} closeModal={closeModal} />
       </div>,

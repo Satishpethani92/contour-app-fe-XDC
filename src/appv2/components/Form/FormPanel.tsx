@@ -28,8 +28,8 @@ const Context = createContext<{
   usePanelMapping: (options?: PanelMappingOptions) => void;
 }>({
   usePanelMapping() {
-    // No-op - Field component used in simple form without FormPanel
-    // This is expected behavior for forms like login that don't need panel navigation
+    // No-op
+    console.warn('No panel context');
   }
 });
 
@@ -146,7 +146,7 @@ const FormPanel = ({
       {...panelProps}
     >
       <Context.Provider value={panelContext}>
-        {(visible ? children : undefined) as React.ReactNode}
+        {visible ? children : undefined}
       </Context.Provider>
     </Panel>
   );

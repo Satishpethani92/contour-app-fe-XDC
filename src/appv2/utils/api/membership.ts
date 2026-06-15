@@ -1,7 +1,7 @@
 import { Identity, Membership } from 'src/types';
 
 export const membershipIsBank = (member: Membership | null): boolean =>
-  member?.membershipMetadata.isBank ?? false;
+  member?.membershipMetadata?.isBank ?? false;
 
 export const membershipIsCorporate = (member?: Membership): boolean =>
   (member && !membershipIsBank(member)) ?? false;
@@ -14,25 +14,25 @@ export const membershipIdentityByParty =
     members.find(it => it.party === identity);
 
 export const membershipIsLcEnabled = (member: Membership | null): boolean =>
-  member?.membershipMetadata.enableLC ?? false;
+  member?.membershipMetadata?.enableLC ?? false;
 
 export const membershipDisplayName = (member: Membership) =>
-  member.membershipMetadata.displayName;
+  member.membershipMetadata?.displayName ?? '';
 
 export const membershipAddress = (member: Membership) =>
-  member.membershipMetadata.address;
+  member.membershipMetadata?.address ?? '';
 
 export const membershipLegalName = (member: Membership) =>
-  member.membershipMetadata.aliases.LEGAL_NAME;
+  member.membershipMetadata?.aliases?.LEGAL_NAME ?? '';
 
 export const membershipLEI = (member: Membership) =>
-  member.membershipMetadata.aliases.LEI;
+  member.membershipMetadata?.aliases?.LEI ?? '';
 
 export const membershipSwiftBIC = (member: Membership) =>
-  member.membershipMetadata.aliases.SWIFT_BIC;
+  member.membershipMetadata?.aliases?.SWIFT_BIC ?? '';
 
 export const membershipSwiftBEI = (member: Membership) =>
-  member.membershipMetadata.aliases.SWIFT_BEI;
+  member.membershipMetadata?.aliases?.SWIFT_BEI ?? '';
 
 export const membershipIsChildIdentity = (member: Membership): boolean =>
   member.party !== member.parentParty;

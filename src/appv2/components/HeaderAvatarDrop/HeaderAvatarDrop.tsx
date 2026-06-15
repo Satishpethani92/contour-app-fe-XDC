@@ -45,13 +45,15 @@ const HeaderAvatarDrop = () => {
         ? {
             element: (
               <Box pad="small" direction="row" justify="between">
-                <Text truncate>{identity.membershipMetadata.displayName}</Text>
+                <Text truncate>
+                  {identity.membershipMetadata?.displayName || ''}
+                </Text>
                 <Tick />
               </Box>
             )
           }
         : {
-            label: identity.membershipMetadata.displayName,
+            label: identity.membershipMetadata?.displayName || identity.party,
             onClick: () => {
               dispatch(setInitialized(false));
               switchUserIdentity(identity.party)

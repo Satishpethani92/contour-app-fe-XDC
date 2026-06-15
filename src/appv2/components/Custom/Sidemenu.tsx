@@ -1,5 +1,5 @@
 import { compose } from '@reduxjs/toolkit';
-import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import React from 'react';
 import { WithTranslation, withTranslation } from 'react-i18next';
 import SVG from 'react-inlinesvg';
 import { connect } from 'react-redux';
@@ -22,7 +22,7 @@ import { MenuState } from 'src/appv2/modules/menus';
 import { Tab } from './Tab';
 import { AppSliceState } from 'src/appv2/modules/app';
 import { UserSliceState } from 'src/appv2/modules/user/common';
-import { ProductType } from 'src/types';
+import { KeyOf, ProductType } from 'src/types';
 
 interface SidemenuProps
   extends GetProductsProps,
@@ -42,176 +42,162 @@ const mapStateToProps = (
   canAccessExportDC: canCurrentUserAccessExportDC(state)
 });
 
-const Sidemenu: React.FC<SidemenuProps> = props => {
-  const {
-    location,
-    history,
-    t,
-    productType,
-    isReduxInitialized,
-    isDCEnabled,
-    canAccessDC,
-    canAccessImportDC,
-    canAccessExportDC
-  } = props;
+class Sidemenu extends React.Component<SidemenuProps, MenuState> {
+  initTabs: () => Tab[];
 
-  const [state, setState] = useState<MenuState>({
-    isCollapsed: false,
-    currentTab: PRODUCT.DC_IMPORT,
-    currentTabIndex: 0
-  });
+  constructor(props: SidemenuProps) {
+    super(props);
+    this.state = {
+      isCollapsed: false,
+      currentTab: PRODUCT.DC_IMPORT,
+      currentTabIndex: 0
+    };
+    this.initTabs = GetProducts(this.props);
 
-  // Memoize tabs generator to avoid recreating on every render
-  const getInitTabs = useMemo(
-    () =>
-      GetProducts({
-        isDCEnabled,
-        canAccessDC,
-        canAccessImportDC,
-        canAccessExportDC
-      }),
-    [isDCEnabled, canAccessDC, canAccessImportDC, canAccessExportDC]
-  );
+    $expose('sidemenu', this);
+  }
 
-  const initTabs = useMemo(() => getInitTabs(), [getInitTabs]);
+  componentDidMount() {
+    this.updateAppearance();
+  }
 
-  // Expose to global scope for debugging (only in development)
-  useEffect(() => {
-    if (process.env.NODE_ENV === 'development') {
-      $expose('sidemenu', { state, initTabs });
+  componentDidUpdate(prevProps: SidemenuProps) {
+    if (prevProps.location !== this.props.location) {
+      this.updateAppearance();
     }
-  }, [state, initTabs]);
-
-  const setSession = useCallback((tab: Tab) => {
-    if (tab && tab.roles) {
-      sessionStorage.setItem('userRole', tab.roles.join(','));
-      sessionStorage.setItem('currentRole', tab.roles[tab.roles.length - 1]);
-      sessionStorage.setItem('userType', tab.userType);
+    if (!prevProps.isReduxInitialized && this.props.isReduxInitialized) {
+      this.updateAppearance();
     }
-  }, []);
+    if (
+      [
+        'isReduxInitialized',
+        'isDCEnabled',
+        'canAccessDC',
+        'canAccessImportDC',
+        'canAccessExportDC'
+      ].some(
+        propKey =>
+          prevProps[propKey as KeyOf<SidemenuProps>] !==
+          this.props[propKey as KeyOf<SidemenuProps>]
+      )
+    ) {
+      this.initTabs = GetProducts(this.props);
+    }
+  }
 
-  const updateAppearance = useCallback(() => {
-    const { pathname } = location;
-    const loadingTab: Tab = !productType
-      ? initTabs[0]
-      : (initTabs.find(tab => tab.id === productType) as Tab);
+  updateAppearance = () => {
+    const { pathname } = this.props.location;
+    const loadingTab: Tab = !this.props.productType
+      ? this.initTabs()[0]
+      : (this.initTabs().find(tab => tab.id === this.props.productType) as Tab);
 
     switch (pathname) {
       case '/ui/requests/templates':
       case '/ui/requests/template/create':
       case '/ui/requests/template/edit':
       case '/ui/requests/create':
-        setState({
+        this.setState({
           isCollapsed: false,
-          currentTab: PRODUCT.DC_IMPORT,
-          currentTabIndex: 0
+          currentTab: PRODUCT.DC_IMPORT
         });
         break;
       case '/ui/request/lclist': {
-        setSession(loadingTab);
-        setState({
+        this.setSession(loadingTab);
+
+        this.setState({
           isCollapsed: false,
-          currentTab: loadingTab.id,
-          currentTabIndex: 0
+          currentTab: loadingTab.id
         });
         break;
       }
       case '/ui/bolero': {
-        setState({
+        this.setState({
           isCollapsed: false,
-          currentTab: PRODUCT.BOLERO,
-          currentTabIndex: 0
+          currentTab: PRODUCT.BOLERO
         });
         break;
       }
       default: {
         if (/\/ui\/bolero/.test(pathname)) {
-          setState({
+          this.setState({
             currentTab: PRODUCT.BOLERO,
-            isCollapsed: false,
-            currentTabIndex: 0
+            isCollapsed: false
           });
         } else if (/\/ui\/account/.test(pathname)) {
-          setState({
+          this.setState({
             currentTab: 'account',
-            isCollapsed: false,
-            currentTabIndex: 0
+            isCollapsed: false
           });
         } else {
-          setState({
+          this.setState({
             currentTab: loadingTab?.id ?? PRODUCT.DC_IMPORT,
-            isCollapsed: true,
-            currentTabIndex: 0
+            isCollapsed: true
           });
         }
         break;
       }
     }
-  }, [location, productType, initTabs, setSession]);
+  };
 
-  // Update appearance on mount and when dependencies change
-  useEffect(() => {
-    updateAppearance();
-  }, [updateAppearance]);
-
-  // Update appearance when Redux initializes
-  useEffect(() => {
-    if (isReduxInitialized) {
-      updateAppearance();
+  changeTab = (tab: Tab) => {
+    if (tab.id) {
+      this.setState({
+        currentTab: tab.id
+      });
     }
-  }, [isReduxInitialized, updateAppearance]);
 
-  const changeTab = useCallback(
-    (tab: Tab) => {
-      if (tab.id) {
-        setState(prevState => ({
-          ...prevState,
-          currentTab: tab.id
-        }));
-      }
+    this.setSession(tab);
 
-      setSession(tab);
-      history.push(tab.path);
-    },
-    [setSession, history]
-  );
+    this.props.history.push(tab.path);
+  };
 
-  const userType = userService.userType;
+  setSession(tab: Tab) {
+    if (!!tab && !!tab.roles) {
+      sessionStorage.setItem('userRole', tab.roles.join(','));
+      sessionStorage.setItem('currentRole', tab.roles[tab.roles.length - 1]); // DEVNOTE: set assumption role.
+      sessionStorage.setItem('userType', tab.userType);
+    }
+  }
 
-  return (
-    <div
-      className={classNames({
-        'contour-sidemenu': true,
-        'is-primary': true,
-        'is-collapsed': state.isCollapsed
-      })}
-    >
-      <div className="contour-sidemenu-start">
-        {initTabs.map((tab, index) => {
-          const icon = tab.icon;
-          const isActive =
-            (tab.userType === userType || tab.userType === null) &&
-            state.currentTab === tab.id;
+  render() {
+    const { t } = this.props;
+    const userType = userService.userType;
 
-          return (
-            <div
-              key={index}
-              onClick={() => changeTab(tab)}
-              data-testid={t(tab.label).replace(/\s/g, '')}
-              className={classNames({
-                'contour-sidemenu-item': true,
-                'is-active': isActive
-              })}
-            >
-              <SVG src={icon} className="item-icon"></SVG>
-              <span className="item-text">{t(tab.label)}</span>
-            </div>
-          );
+    return (
+      <div
+        className={classNames({
+          'contour-sidemenu': true,
+          'is-primary': true,
+          'is-collapsed': this.state.isCollapsed
         })}
+      >
+        <div className="contour-sidemenu-start">
+          {this.initTabs().map((tab, index) => {
+            const icon = tab.icon;
+            const isActive =
+              (tab.userType === userType || tab.userType === null) &&
+              this.state.currentTab === tab.id;
+
+            return (
+              <div
+                key={index}
+                onClick={this.changeTab.bind(this, tab)}
+                data-testid={t(tab.label).replace(/\s/g, '')}
+                className={classNames({
+                  'contour-sidemenu-item': true,
+                  'is-active': isActive
+                })}
+              >
+                <SVG src={icon} className="item-icon"></SVG>
+                <span className="item-text">{t(tab.label)}</span>
+              </div>
+            );
+          })}
+        </div>
       </div>
-    </div>
-  );
-};
+    );
+  }
+}
 
 export default compose<React.ComponentClass>(
   withDcListType,

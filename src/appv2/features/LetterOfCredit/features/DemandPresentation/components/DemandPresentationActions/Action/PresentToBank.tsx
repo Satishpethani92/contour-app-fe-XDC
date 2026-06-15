@@ -6,7 +6,7 @@ import { useAppI18nContext } from '../../../i18n';
 
 export default ({ onClick }: { onClick: () => void }) => {
   const t = useAppI18nContext();
-  const { maker: isMaker } = useSelector(userBusinessActionSelector) || {};
+  const { maker: isMaker } = useSelector(userBusinessActionSelector);
   if (!isMaker) return null;
   return (
     <Button

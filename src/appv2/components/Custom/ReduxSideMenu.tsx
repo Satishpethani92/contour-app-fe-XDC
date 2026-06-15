@@ -17,8 +17,9 @@ const ReduxSideMenu = () => {
   const { t } = useTranslation();
   const location = useLocation();
   const dispatch = useDispatch();
-  const { currentTabIndex: currentMenu, isCollapsed } =
-    useSelector((state: MenuSliceState) => state[MAIN_MENU_IDENTIFIER]) || {};
+  const { currentTabIndex: currentMenu, isCollapsed } = useSelector(
+    (state: MenuSliceState) => state[MAIN_MENU_IDENTIFIER]
+  );
   const tabs = useSelector(mainTabsSelector);
 
   useEffect(() => {

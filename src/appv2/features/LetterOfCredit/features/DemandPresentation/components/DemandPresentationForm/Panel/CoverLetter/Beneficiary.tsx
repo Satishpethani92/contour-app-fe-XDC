@@ -112,8 +112,7 @@ const Beneficiary = () => {
   const t = useAppI18nContext();
   const isCreatePresentation = useIsCreateDP();
   const dpEntity = useSelector(getDPEntitySelector);
-  const { myRoles, beneficiaryDisplayName } =
-    useSelector(getDPInfoSelector) || {};
+  const { myRoles, beneficiaryDisplayName } = useSelector(getDPInfoSelector);
   const coverLetterExists = useMemo(
     () =>
       isCreatePresentation ||

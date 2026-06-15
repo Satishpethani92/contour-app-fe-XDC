@@ -1,9 +1,6 @@
 import { DiscardApplication } from 'Components/Common/DiscardApplication';
 import React from 'react';
-import {
-  renderIntoContainer,
-  unmountRoot
-} from 'src/app/utils/react18RootManager';
+import ReactDOM from 'react-dom';
 import { $expose } from 'Tools';
 
 class DiscardService {
@@ -13,14 +10,14 @@ class DiscardService {
       callback(result);
     };
 
-    renderIntoContainer(
+    ReactDOM.render(
       React.createElement(DiscardApplication, { callback: onClick }, null),
       document.getElementById('overlap')
     );
   };
 
   close = () => {
-    unmountRoot(document.getElementById('overlap'));
+    ReactDOM.unmountComponentAtNode(document.getElementById('overlap'));
   };
 }
 

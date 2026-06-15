@@ -54,19 +54,19 @@ export const StaticText = <T,>({
   const [value] = useFormInput(name, valueProp, undefined);
 
   const getText = useCallback(
-    (valueArgs: T) => {
+    valueArgs => {
       return (
         format?.(valueArgs) ??
         (mask
           ? Array(10).fill('\u2022').join('')
           : // Sometimes need to match back to option label (eg. Select FormField is read-only)
-            getLabelByValue(valueArgs as any, options))
+            getLabelByValue(valueArgs, options))
       );
     },
     [format, mask, options]
   );
 
-  const getValue = useCallback((_value: any) => {
+  const getValue = useCallback(_value => {
     if (_value === undefined || _value === null) {
       return undefined;
     }

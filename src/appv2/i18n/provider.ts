@@ -18,7 +18,7 @@ type UseAppTranslationOptions = {
   // eslint-disable-next-line react/require-default-props
   fallbackNs?: string[];
   // eslint-disable-next-line react/require-default-props
-  options?: UseTranslationOptions<any>;
+  options?: UseTranslationOptions;
 };
 
 const useAppTranslation = ({

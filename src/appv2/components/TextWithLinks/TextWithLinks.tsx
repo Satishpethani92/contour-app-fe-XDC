@@ -1,6 +1,5 @@
 import React from 'react';
-import { TFunction } from 'i18next';
-import { Trans } from 'react-i18next';
+import { TFunction, Trans } from 'react-i18next';
 import { LinkProps } from 'react-router-dom';
 import { Text, TextExtendedProps } from '@contour/ui-templates/components';
 import { useAppI18nContext } from 'src/appv2/i18n';

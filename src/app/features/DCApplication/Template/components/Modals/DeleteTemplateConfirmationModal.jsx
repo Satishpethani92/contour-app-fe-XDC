@@ -1,5 +1,5 @@
 import React from 'react';
-import { unmountRoot } from 'src/app/utils/react18RootManager';
+import ReactDOM from 'react-dom';
 import { withTranslation } from 'react-i18next';
 import { httpService } from 'Services';
 
@@ -22,7 +22,8 @@ class DeleteTemplateConfirmationModal extends React.Component {
     };
   }
 
-  closeModal = () => unmountRoot(document.getElementById('overlap'));
+  closeModal = () =>
+    ReactDOM.unmountComponentAtNode(document.getElementById('overlap'));
 
   deleteTemplate = async () => {
     const { templateId, deleteTemplateCallback } = this.props;

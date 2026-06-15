@@ -22,9 +22,9 @@ const BeneficiarySubmitModal = () => {
     () => ({ recipient, action: t('modalAction', { context: 'presentThis' }) }),
     [recipient, t]
   );
-  const { myRoles } = useSelector(getDPInfoSelector) || {};
+  const { myRoles } = useSelector(getDPInfoSelector);
   const showModal = useSelector(confirmationModalSelector);
-  const { approver, checker } = useSelector(userBusinessActionSelector) || {};
+  const { approver, checker } = useSelector(userBusinessActionSelector);
   const isMCA = approver && checker;
   const context = isMCA ? 'presentToBank' : 'sendForInternalApproval';
 

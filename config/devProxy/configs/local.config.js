@@ -1,7 +1,7 @@
 module.exports = localConfigModule();
 
 function localConfigModule() {
-  const hostName = process.env.LOCAL_PROXY_HOST || 'localhost';
+  const hostName = process.env.LOCAL_PROXY_HOST || 'localhost'
 
   const ENTITY = {
     Corp: {

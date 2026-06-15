@@ -42,7 +42,7 @@ const useTitle = (bank: UserPartyType) => {
   const t = useAppI18nContext();
   const dcType = useDcListType();
   const bankDisplayName = useBankDisplayName(bank);
-  const { myRoles } = useSelector(getDPInfoSelector) || {};
+  const { myRoles } = useSelector(getDPInfoSelector);
   const status = useDPStatus();
 
   return useMemo(() => {
@@ -82,7 +82,7 @@ const useTitle = (bank: UserPartyType) => {
 };
 
 const useOverlapGuard = (bank: UserPartyType) => {
-  const { myRoles } = useSelector(getDPInfoSelector) || {};
+  const { myRoles } = useSelector(getDPInfoSelector);
   const { confirmingBankIdentity, availableWithBankIdentity } = useSelector(
     getDPParticipantDetailsSelector
   );
@@ -113,7 +113,7 @@ const Bank = (props: BankCoverLetterProps) => {
   const t = useAppI18nContext();
   const [dispatch] = useAppDispatch();
   const coverLetterIsAvailable = useBankCoverLetterAvailable(bank);
-  const { myRoles } = useSelector(getDPInfoSelector) || {};
+  const { myRoles } = useSelector(getDPInfoSelector);
   const documentVersion = useSelector(versionSelector);
   const isExtendedDetailsSupported = isVersionCompatible(
     Feature.fieldPropsChangesV9,

@@ -85,9 +85,7 @@ const AdminRolessRolesTab = () => {
                     <AnchorLink to={getAdminRolePath(id)} underline>
                       {name}
                     </AnchorLink>
-                    {builtin && (
-                      <Tag value={t('defaultSystemRole') as string} />
-                    )}
+                    {builtin && <Tag value={t<string>('defaultSystemRole')} />}
                   </Box>
                   <Text size="small">
                     {getAdminDescription(description, type, t)}

@@ -9,8 +9,8 @@ import { useAppI18nContext } from './i18n';
 import { overviewUISelector } from 'src/appv2/features/LetterOfCredit/features/Dashboard/redux';
 
 const OverviewMainModalDetails = () => {
-  const overviewUI = useSelector(overviewUISelector);
-  const { reference, applicant, amount, expiryDate } = overviewUI || {};
+  const { reference, applicant, amount, expiryDate } =
+    useSelector(overviewUISelector);
   const mt = useAppI18nContext();
 
   const getOutput = ({ label, value }: Option) => {

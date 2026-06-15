@@ -25,7 +25,7 @@ const AdminRolesRoleAction = ({ role: { id } }: AdminRolesRoleActionProps) => {
   );
 
   const submit = useCallback(
-    (action: any, message: string) => {
+    (action, message) => {
       dispatch(action())
         .then(() => {
           toast.success({

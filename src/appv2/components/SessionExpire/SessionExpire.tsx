@@ -69,14 +69,13 @@ export const BaseSessionExpire = ({ onExtend, onLogout }: Props) => {
         {time}
       </Text>
       <Text>
-        <Trans
-          i18nKey="components.Common.SessionExpire.text.continueSession"
-          values={{
-            value: t('components.Common.SessionExpire.text.staySignedIn')
-          }}
-          components={{ strong: <strong /> }}
-        >
-          To continue your session, please select <strong>{'{{value}}'}</strong>
+        <Trans i18nKey="components.Common.SessionExpire.text.continueSession">
+          To continue your session, please select{' '}
+          <strong>
+            {{
+              value: t('components.Common.SessionExpire.text.staySignedIn')
+            }}
+          </strong>
         </Trans>
       </Text>
     </Box>

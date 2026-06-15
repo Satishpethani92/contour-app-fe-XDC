@@ -103,8 +103,7 @@ module.exports = {
     const useLegacyConfig = process.env.LEGACY_PROXY_CONFIG === 'true';
     if (useLegacyConfig) {
       app.use(
-        createProxyMiddleware({
-          pathFilter: ['/api', '/login', '/logout', '/saml2'],
+        createProxyMiddleware(['/api', '/login', '/logout', '/saml2'], {
           secure: true,
           changeOrigin: true,
           ws: true,
@@ -116,8 +115,7 @@ module.exports = {
 
     configure(app);
     app.use(
-      createProxyMiddleware({
-        pathFilter: ['/api', '/login', '/logout', '/saml2'],
+      createProxyMiddleware(['/api', '/login', '/logout', '/saml2'], {
         secure: true,
         changeOrigin: true,
         ws: true,

@@ -12,8 +12,6 @@ import letterOfCreditModule, {
   reset,
   setReady
 } from './redux';
-import DashboardModule from './features/Dashboard/redux';
-import MessagesModule from './features/Dashboard/features/Messages/redux';
 import Routes from './routes';
 import { AppI18nProvider, translations } from './i18n';
 import { useLocSavedPresentationDraft } from './hooks';
@@ -46,23 +44,17 @@ const LetterOfCredit = () => {
       setPending(false);
       dispatch(setReady(true));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [refresh]);
 
-  // Only reset state when component truly unmounts (navigating away from LOC)
-  useEffect(() => {
     return () => {
       dispatch(reset());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [refresh]);
   return <Routes />;
 };
 
 export default () => (
-  <DynamicModuleLoader
-    modules={[letterOfCreditModule, ...DashboardModule, ...MessagesModule]}
-  >
+  <DynamicModuleLoader modules={[letterOfCreditModule]}>
     <AppI18nProvider namespace={IDENTIFIER} resources={translations}>
       <LetterOfCredit />
     </AppI18nProvider>

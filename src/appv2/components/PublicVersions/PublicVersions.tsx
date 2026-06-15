@@ -19,7 +19,7 @@ const PublicVersionItem = ({ item }: PublicVerionItemProps) => {
 };
 
 const PublicVersionSection = () => {
-  const { publicVersions } = useSelector(appSettingsSelector) || {};
+  const { publicVersions } = useSelector(appSettingsSelector);
   if (process.env.CONTOUR_DEBUG_MODE !== 'true') return null;
   return (
     <Box

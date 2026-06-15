@@ -1,8 +1,5 @@
 import React from 'react';
-import {
-  renderIntoContainer,
-  unmountRoot
-} from 'src/app/utils/react18RootManager';
+import ReactDOM from 'react-dom';
 import { $expose } from 'Tools';
 
 import i18n from '../i18n';
@@ -58,11 +55,11 @@ class CommentService {
       </div>
     );
 
-    renderIntoContainer(this.panel, document.getElementById('overlap'));
+    ReactDOM.render(this.panel, document.getElementById('overlap'));
   }
 
   hide() {
-    unmountRoot(document.getElementById('overlap'));
+    ReactDOM.unmountComponentAtNode(document.getElementById('overlap'));
   }
 }
 

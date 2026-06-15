@@ -74,7 +74,7 @@ const useAdditionalBankFields = (preview?: boolean) => {
   const t = useAppI18nContext();
   const currentIdentity = useSelector(currentIdentitySelector);
   const loc = useSelector(getLocEntitySelector);
-  const { issuerIdentity } = useSelector(getDPParticipantDetailsSelector) || {};
+  const { issuerIdentity } = useSelector(getDPParticipantDetailsSelector);
   const formValue = useSelector(getFormDataSelector);
   const presentToFormValue = formValue[PresentationDetails.nominatedBank];
   const presentToRefFormValue =
@@ -306,7 +306,7 @@ const MaturityDateField = () => {
 type DetailsProps = { preview?: boolean; isSwiftToggle: boolean };
 const Details = ({ preview, isSwiftToggle }: DetailsProps) => {
   const { readOnly } = useContext(FormContext);
-  const { issuerRef } = useSelector(getDPParticipantDetailsSelector) || {};
+  const { issuerRef } = useSelector(getDPParticipantDetailsSelector);
   const dpEntity = useSelector(getDPEntitySelector);
   const currencyCode = useSelector(getLocCurrencySelector);
   const t = useAppI18nContext();

@@ -177,8 +177,22 @@ export const getCommonMessageInfo = (
   index: number,
   type: MessageStateType
 ): CommonMessageInfo => {
-  const messageData = (message._data ??
-    message.drafts?.[0]?._data.message) as GeneralMessageState;
+  const rawMessageData = (message._data ??
+    message.drafts?.[0]?._data.message) as GeneralMessageState & {
+    authorName?: string;
+    recipientNames?: string[];
+    participantNames?: string[];
+  };
+  const messageData = {
+    ...rawMessageData,
+    author: rawMessageData.author ?? rawMessageData.authorName,
+    recipients: Array.isArray(rawMessageData.recipients)
+      ? rawMessageData.recipients
+      : rawMessageData.recipientNames ?? [],
+    participants: Array.isArray(rawMessageData.participants)
+      ? rawMessageData.participants
+      : rawMessageData.participantNames ?? []
+  } as GeneralMessageState;
   return {
     attachmentsToUI: messageData.attachments || [],
     draftData: messageToDraftDataState(message),
@@ -211,7 +225,7 @@ export const transformMessagesByState = (
 export const getThreadDpLinId = (messages: Message<GeneralMessageState>[]) => {
   let threadDpLinearId = undefined;
   if (messages.length > 0) {
-    if (messages[0].message.drafts) {
+    if (messages[0].message.drafts?.length) {
       threadDpLinearId =
         messages[0].message.drafts[0]._data.message.p2pLinId?.id;
     } else if (messages[0].message._data) {

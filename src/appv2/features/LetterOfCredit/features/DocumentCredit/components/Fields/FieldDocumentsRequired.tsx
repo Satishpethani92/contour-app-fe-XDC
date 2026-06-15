@@ -183,10 +183,7 @@ const FieldDocumentsRequired = () => {
   );
 
   const handleChangeCheckBox = useCallback(
-    (
-      e: React.ChangeEvent<HTMLInputElement>,
-      { condition }: DocumentsTableData
-    ) => {
+    (e, { condition }: DocumentsTableData) => {
       const checked = e.target.checked;
       const isCheckBox = e.target.type === 'checkbox';
       if (!checked && isCheckBox) {
@@ -207,7 +204,7 @@ const FieldDocumentsRequired = () => {
   );
 
   useEffect(() => {
-    const keys = Object.keys(getOtherDocumentsValues(formValue) || {});
+    const keys = Object.keys(getOtherDocumentsValues(formValue));
 
     const [oldKeys, newKeys] = arrayDifferences(getKeys(false) ?? [], keys);
     oldKeys.length && removeDocument(oldKeys);
@@ -218,7 +215,7 @@ const FieldDocumentsRequired = () => {
     if (formTracked) {
       const currentKeys = getKeys();
       const defaultKeys = formValueDefault
-        ? Object.keys(getOtherDocumentsValues(formValueDefault) || {})
+        ? Object.keys(getOtherDocumentsValues(formValueDefault))
         : [];
       const [removedKeys] = arrayDifferences(defaultKeys, currentKeys);
       removedKeys.length && addDocument(removedKeys, true);

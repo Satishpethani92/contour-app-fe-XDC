@@ -34,7 +34,7 @@ export default (): UseFormStatus => {
     partyReturned,
     confirmation,
     flow
-  } = useSelector(flowDataSelector) || {};
+  } = useSelector(flowDataSelector);
   const formType = useSelector(formTypeSelector);
 
   return useMemo(

@@ -20,7 +20,7 @@ export default (): UseLinearState => {
   const linearId = useParams<{ linearId?: string }>().linearId;
   const linearState = useSelector(stateByLinearIdSelector(linearId));
   const locApp = useSelector(locAppSelector);
-  const { flowCancel } = useSelector(flowDataSelector) || {};
+  const { flowCancel } = useSelector(flowDataSelector);
 
   const cancelState = useMemo(
     () => (flowCancel ? locApp : undefined),

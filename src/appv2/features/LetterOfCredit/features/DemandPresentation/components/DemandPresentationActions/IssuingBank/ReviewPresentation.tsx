@@ -29,7 +29,7 @@ const MakerReturnPresentationCTA = ({
 }: {
   onReturn?: () => void;
 }) => {
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const userAction = useSelector(userActionSelector);
 
   if (
@@ -47,7 +47,7 @@ const MakerReturnPresentationCTA = ({
 };
 
 const MakerAcceptOrReturnCTA = () => {
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const dp = useSelector(getDPEntitySelector);
   const dpHasDraft = !!draft(dp);
   const userAction = useSelector(userActionSelector);
@@ -63,8 +63,8 @@ const MakerAcceptOrReturnCTA = () => {
 
 const MakerReturnedInternallyCTA = () => {
   const t = useAppI18nContext();
-  const { returnParty } = useSelector(getPartyChainInfoSelector) || {};
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { returnParty } = useSelector(getPartyChainInfoSelector);
+  const { maker } = useSelector(userBusinessActionSelector);
   const dp = useSelector(getDPEntitySelector);
   const entity = useSelector(locEntitySelector);
   const {
@@ -104,7 +104,7 @@ const MakerReturnedInternallyCTA = () => {
 };
 
 export default ({ onReturn }: { onReturn?: () => void }) => {
-  const { flowState } = useSelector(getDPInfoSelector) || {};
+  const { flowState } = useSelector(getDPInfoSelector);
 
   if (!flowState.underReview) return null;
   return (

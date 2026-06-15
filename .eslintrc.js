@@ -61,7 +61,7 @@ module.exports = {
         'global-require': 0,
         'react-hooks/rules-of-hooks': 'error',
         'default-case': 'off',
-        eqeqeq: 'off',
+        'eqeqeq': 'off',
         'array-callback-return': 'off',
         'jsx-a11y/anchor-is-valid': 'off',
         'react-hooks/exhaustive-deps': 'off',

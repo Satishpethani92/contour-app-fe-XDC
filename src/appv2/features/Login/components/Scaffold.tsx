@@ -115,5 +115,8 @@ export const Scaffold = ({ modal, main, rightContent }: ScaffoldProps) => {
     </OneApplicationLayout>
   );
 };
+Scaffold.defaultProps = {
+  modal: undefined
+} as ScaffoldProps;
 
 export default Scaffold;

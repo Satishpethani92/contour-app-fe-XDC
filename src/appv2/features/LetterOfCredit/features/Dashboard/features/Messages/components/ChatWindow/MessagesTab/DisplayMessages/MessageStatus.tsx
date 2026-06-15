@@ -41,7 +41,6 @@ export const MessageStatus = ({
           <Text>{statusMessage}</Text>
         </Box>
       }
-      {...({ children: undefined } as any)}
     >
       <Box alignSelf="end" margin={{ left: 'xsmall' }}>
         {statusIcon}

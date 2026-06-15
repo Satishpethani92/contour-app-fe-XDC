@@ -32,7 +32,7 @@ type UseLocActionableReturned = {
 
 export default (): UseLocActionableReturned => {
   const userIdentity = useSelector(currentIdentitySelector);
-  const { maker } = useSelector(userBusinessActionSelector) || {};
+  const { maker } = useSelector(userBusinessActionSelector);
   const loc = useSelector(latestLocSelector);
   const locApp = useSelector(locApplicationSelector);
   const cancelId = useSelector(cancellableSelector);

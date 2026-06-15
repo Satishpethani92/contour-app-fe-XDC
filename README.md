@@ -173,10 +173,13 @@ where `{host}` is the local endpoint for the UI files, eg. `http://corp-a.contou
 
 - Don't mutate props directly. It may accidentally mutate parent's state.
 - Don't update state in this way.
+  ```
   const nextState = this.state.formInput;
   formInput.attachments = someNewFiles;       // you have already updated state at this line.
   this.setState({formInput});                 // this just informs react 'Hey, I just let you know I changed the state. Please re-render for me.'
+  ```
   The proper way is to let react **update the state** and re-render for you.
+  ```
   this.setState(state => ({
       formInput: {
           ...state.formInput,

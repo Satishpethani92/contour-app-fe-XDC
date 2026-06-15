@@ -1,4 +1,4 @@
-import { TFunction } from 'i18next';
+import { TFunction } from 'react-i18next';
 import { MfaActionType, MfaAction } from 'src/types';
 
 export const requestMessage = {

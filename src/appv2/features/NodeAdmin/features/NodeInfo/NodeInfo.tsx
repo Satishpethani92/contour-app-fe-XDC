@@ -13,7 +13,7 @@ import { nodeDetailsSelector } from './redux';
 const NodeInformation = () => {
   const t = useAppI18nContext();
   const [dispatch, pending] = useAppDispatch();
-  const { x500name } = useSelector(nodeDetailsSelector) || {};
+  const { x500name } = useSelector(nodeDetailsSelector);
 
   useEffect(() => {
     dispatch(fetchNodeDetails());

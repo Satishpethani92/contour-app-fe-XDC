@@ -34,12 +34,12 @@ const ChatWindow = ({ selectedThreadId }: { selectedThreadId: string }) => {
       {
         index: mt('tabs', { context: 'messages' }),
         title: 'Messages',
-        content: MessagesTab as any
+        content: MessagesTab
       },
       {
         index: mt('tabs', { context: 'files' }),
         title: 'Files',
-        content: FilesTab as any
+        content: FilesTab
       }
     ],
     [mt]

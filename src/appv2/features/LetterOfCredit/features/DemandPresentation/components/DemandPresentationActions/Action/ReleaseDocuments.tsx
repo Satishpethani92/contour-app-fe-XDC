@@ -32,8 +32,8 @@ const ApprovalActionByStatus: Record<string, string> = {
 const ReleaseDocuments = () => {
   const [dispatch] = useAppDispatch();
   const t = useAppI18nContext();
-  const { checker, approver } = useSelector(userBusinessActionSelector) || {};
-  const { applicant } = useSelector(getDPParticipantDetailsSelector) || {};
+  const { checker, approver } = useSelector(userBusinessActionSelector);
+  const { applicant } = useSelector(getDPParticipantDetailsSelector);
   const dp = useSelector(getDPEntitySelector);
   const dpStatus = presentationStateStatus(dp);
   const allowEditDueDate = useMemo(

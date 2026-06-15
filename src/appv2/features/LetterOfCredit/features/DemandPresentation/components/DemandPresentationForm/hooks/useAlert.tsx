@@ -82,7 +82,7 @@ const useSendForInternalApprovalAlert = (): Nullable<AlertProps> => {
   const entity = useSelector(locEntitySelector);
   const dpNextAction = draftNextAction(entity, dp);
   const dpFlow = draftActionFlow(dp);
-  const { approver, checker } = useSelector(userBusinessActionSelector) || {};
+  const { approver, checker } = useSelector(userBusinessActionSelector);
   return useMemo(() => {
     let context = 'sendForInternalApproval';
     const actionFlowContext: Record<string, string> = {
@@ -174,7 +174,7 @@ const useSubmitErrorAlert = (): Nullable<AlertProps> => {
 const usePresentedToBankAlert = (): Nullable<AlertProps> => {
   const t = useAppI18nContext();
   const recipient = useRecipientName();
-  const { flowState } = useSelector(getDPInfoSelector) || {};
+  const { flowState } = useSelector(getDPInfoSelector);
   const { currentParty, previousParty } = useSelector(
     getPartyChainInfoSelector
   );
@@ -196,8 +196,7 @@ const usePresentedToBankAlert = (): Nullable<AlertProps> => {
 
 const useReturnedByBankAlert = (): Nullable<AlertProps> => {
   const t = useAppI18nContext();
-  const { reasonForReturn, isCurrentHolder } =
-    useSelector(getDPInfoSelector) || {};
+  const { reasonForReturn, isCurrentHolder } = useSelector(getDPInfoSelector);
   const { previousParty, currentParty } = useSelector(
     getPartyChainInfoSelector
   );
@@ -260,7 +259,7 @@ const useDocumentsReleasedAlert = (): Nullable<AlertProps> => {
   const t = useAppI18nContext();
   const dp = useSelector(getDPEntitySelector);
   const dpStatus = presentationStateStatus(dp);
-  const { applicant } = useSelector(getDPParticipantDetailsSelector) || {};
+  const { applicant } = useSelector(getDPParticipantDetailsSelector);
 
   return useMemo(() => {
     if (dpStatus && dpStatus === PresentationStatus.IssuingBankReleased)
@@ -323,7 +322,7 @@ export const useAlert = (
   preview?: boolean,
   validationErrors?: Record<string, any>
 ): AlertProps | undefined => {
-  const { myRoles, flowState } = useSelector(getDPInfoSelector) || {};
+  const { myRoles, flowState } = useSelector(getDPInfoSelector);
   const internalReturnAlert = useInternalReturnAlert();
   const documentsReleasedAlert = useDocumentsReleasedAlert();
   const sendForInternalApprovalAlert = useSendForInternalApprovalAlert();

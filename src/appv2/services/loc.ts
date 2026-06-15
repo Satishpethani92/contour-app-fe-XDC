@@ -27,7 +27,7 @@ const locAggregatedSortedLocList = (
   locAggregated: LOCApplicationAggregated
 ): LOCApplicationAggregated => ({
   ...locAggregated,
-  locList: locAggregated.locList.sort(
+  locList: (locAggregated.locList ?? []).sort(
     (loc1, loc2) =>
       (locStateLcVerion(loc1) ?? 0) - (locStateLcVerion(loc2) ?? 0)
   )
@@ -43,7 +43,7 @@ export const getLocAggregated = (
     )
     .then(response => ({
       ...response,
-      content: response.content.map(locAggregatedSortedLocList)
+      content: (response.content ?? []).map(locAggregatedSortedLocList)
     }));
 };
 

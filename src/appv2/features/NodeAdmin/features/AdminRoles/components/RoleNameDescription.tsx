@@ -24,7 +24,7 @@ const RoleNameDescription = ({
         <AnchorLink to={to} underline>
           {name}
         </AnchorLink>
-        {tag && <Tag value={t('defaultSystemRole') as string} />}
+        {tag && <Tag value={t<string>('defaultSystemRole')} />}
       </Box>
       {description && <Text size="small">{description}</Text>}
     </Box>

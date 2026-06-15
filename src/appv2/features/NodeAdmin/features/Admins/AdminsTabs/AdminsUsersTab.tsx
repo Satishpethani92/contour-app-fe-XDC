@@ -66,7 +66,7 @@ const AdminsTabs = () => {
   );
 
   const handleSortTimestamp = useCallback(
-    ({ direction }: { direction: 'asc' | 'desc' }) => {
+    ({ direction }) => {
       setSortDir(direction);
       if (direction === 'asc') {
         dispatch(fetchAdminUsers.ascend());

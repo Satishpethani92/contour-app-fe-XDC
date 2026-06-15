@@ -39,30 +39,10 @@ import { OverviewTableUI, OverviewUI } from '../redux';
 export const entityToOverviewUI = (
   entity: LOCApplicationAggregated
 ): OverviewUI => {
-  // Return empty state if entity is undefined
-  if (!entity) {
-    return {
-      reference: '',
-      applicant: '',
-      amount: '',
-      expiryDate: ''
-    };
-  }
-
   const { locList, locApp, locAmend } = entity;
 
   const stateObject =
     locApp ?? locStateFirst(locList) ?? locAmendmentLatest(locAmend);
-
-  // Return empty state if no state object found
-  if (!stateObject) {
-    return {
-      reference: '',
-      applicant: '',
-      amount: '',
-      expiryDate: ''
-    };
-  }
 
   const properties = {
     reference: 'issuedLCRef',
@@ -97,7 +77,7 @@ export const entityToOriginalUI = (
   entity: LOCApplicationAggregated,
   originalUI: LetterOfCreditStateObjectUI
 ): OverviewTableUI => {
-  const { locApp } = entity || {};
+  const { locApp } = entity;
   return {
     ...originalUI,
     isOriginal: true,
@@ -113,13 +93,8 @@ export const amendmentsToAmendmentsUI = (
   amendments: DataWrapper<LOCAmendmentState>[],
   entity: LOCApplicationAggregated,
   amendmentsUI: LetterOfCreditStateObjectUI[]
-): OverviewTableUI[] => {
-  // Return empty array if inputs are undefined
-  if (!amendments || !amendmentsUI || !entity) {
-    return [];
-  }
-
-  return amendments.reduce((accu, amendment) => {
+): OverviewTableUI[] =>
+  amendments.reduce((accu, amendment) => {
     const amUI = amendmentsUI.find(
       ({ id }) => id === locAmendmentId(amendment)
     );
@@ -135,18 +110,12 @@ export const amendmentsToAmendmentsUI = (
     }
     return accu;
   }, [] as OverviewTableUI[]);
-};
 
 export const presentationsToPresentationsUI = (
   presentations: DataWrapper<DemandPresentationState>[],
   presentationsUI: LetterOfCreditStateObjectUI[]
-): OverviewTableUI[] => {
-  // Return empty array if inputs are undefined
-  if (!presentations || !presentationsUI) {
-    return [];
-  }
-
-  return presentations.reduce((accu, presentation) => {
+): OverviewTableUI[] =>
+  presentations.reduce((accu, presentation) => {
     const dpUI = presentationsUI.find(
       ({ id }) => id === presentationStateId(presentation)
     );
@@ -159,4 +128,3 @@ export const presentationsToPresentationsUI = (
     }
     return accu;
   }, [] as OverviewTableUI[]);
-};

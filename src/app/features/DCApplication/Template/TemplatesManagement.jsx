@@ -1,6 +1,6 @@
 import { compose } from '@reduxjs/toolkit';
 import React from 'react';
-import { renderIntoContainer } from 'src/app/utils/react18RootManager';
+import ReactDOM from 'react-dom';
 import { withTranslation } from 'react-i18next';
 import { formHeaderService, httpService } from 'Services';
 import styled from 'styled-components';
@@ -73,7 +73,7 @@ class TemplatesManagement extends React.Component {
 
   onDeleteIconClick = id => e => {
     e.preventDefault();
-    renderIntoContainer(
+    ReactDOM.render(
       <DeleteTemplateConfirmationModal
         templateId={id}
         deleteTemplateCallback={this.deleteTemplateCallback}

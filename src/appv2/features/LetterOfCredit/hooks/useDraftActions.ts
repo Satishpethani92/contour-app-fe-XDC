@@ -55,7 +55,7 @@ export const useDraftActions = <
   const stateDraft = state && draft(state);
   const linearId = state && draftDataLinearId(state);
   const validLinearId = linearId || '';
-  const { approver } = useSelector(userBusinessActionSelector) || {};
+  const { approver } = useSelector(userBusinessActionSelector);
   const userScopedId = useSelector(userCurrentSelector)?.scopedId;
   // const userHasAction = state ? draftHasAction(state, userScopedId) : false
   const currentUser = useSelector(userCurrentSelector);
@@ -120,7 +120,7 @@ export const useDraftActions = <
     [nextBusinessAction, stateDraft, isApproverAction, userScopedId]
   );
   return useMemo(() => {
-    const isReturnedDraft = stepNumber === 1;
+    const isReturnedDraft = stepNumber === 1 ?? false;
     const info: DraftActionInfo = {
       isApproverAction,
       pendingOtherApprovers,
