@@ -86,10 +86,8 @@ export const getLcStatus = (
     const draft = getIssuanceDraft(dc) || getLocDraft(dc);
     const currentApprovers = dc.currentApprovers;
     draftId = get(draft, 'action.id');
-    draftStatus = hasPartyAction && (DraftUtils.getDraftStatus(dc) as any);
-    hasAction =
-      hasPartyAction &&
-      DraftUtils.hasDraftAction(currentApprovers, currentUser);
+    draftStatus = DraftUtils.getDraftStatus(dc) as any;
+    hasAction = DraftUtils.hasDraftAction(currentApprovers, currentUser);
   } else {
     hasAction = userService.isMaker() && hasPartyAction;
   }

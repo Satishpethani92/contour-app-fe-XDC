@@ -84,7 +84,7 @@
     "react-table": "^7.6.3",
     "react-textarea-autosize": "^7.1.2",
     "react-toastify": "^7.0.1",
-    "react-tooltip": "^3.11.1",
+    "react-tooltip": "3.11.1",
     "react-trigger-change": "^1.0.2",
     "redux-dynamic-modules": "^5.2.3",
     "rxjs": "^6.5.3",

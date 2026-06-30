@@ -66,6 +66,17 @@ type User = {
   isApprover: boolean;
 };
 
+const normalizeId = (id?: string | null) => (id == null ? null : String(id));
+
+const currentScopedUserId = (user: User) =>
+  normalizeId(user.scopedId?.split(':')[1] ?? user.scopedId);
+
+const roleMatches = (listOfRoles: string[] | undefined, roleId: string) =>
+  (listOfRoles ?? []).map(normalizeId).includes(normalizeId(roleId));
+
+const userAlreadyApproved = (approvedUsers: string[] | undefined, user: User) =>
+  (approvedUsers ?? []).map(normalizeId).includes(currentScopedUserId(user));
+
 const hasDraftAction = (
   currentApprovers: CurrentApproverState,
   currentUser: any,
@@ -88,35 +99,35 @@ const hasDraftAction = (
   const hasPresentationRole =
     currentApprovers.presentationApproverList[id as string] &&
     currentUser.roles?.some((role: UserRoleInfo) => {
-      const approvedUsersIncludes = currentApprovers.presentationApproverList[
-        id as string
-      ]?.approvedUsers.includes(user.scopedId?.split(':')[1] as string);
-      const listOfRolesIncludes = currentApprovers.presentationApproverList[
-        id as string
-      ]?.listOfRoles?.includes(role.id);
+      const approvedUsers =
+        currentApprovers.presentationApproverList[id as string]?.approvedUsers;
+      const listOfRoles =
+        currentApprovers.presentationApproverList[id as string]?.listOfRoles;
+      const approvedUsersIncludes = userAlreadyApproved(approvedUsers, user);
+      const listOfRolesIncludes = roleMatches(listOfRoles, role.id);
       return listOfRolesIncludes && !approvedUsersIncludes;
     });
   const hasAmendmentRole =
     currentApprovers.amendmentApproverList[id as string] &&
     currentUser.roles?.some((role: UserRoleInfo) => {
-      const approvedUsersIncludes = currentApprovers.amendmentApproverList[
-        id as string
-      ]?.approvedUsers.includes(user.scopedId?.split(':')[1] as string);
-      const listOfRolesIncludes = currentApprovers.amendmentApproverList[
-        id as string
-      ]?.listOfRoles?.includes(role.id);
+      const approvedUsers =
+        currentApprovers.amendmentApproverList[id as string]?.approvedUsers;
+      const listOfRoles =
+        currentApprovers.amendmentApproverList[id as string]?.listOfRoles;
+      const approvedUsersIncludes = userAlreadyApproved(approvedUsers, user);
+      const listOfRolesIncludes = roleMatches(listOfRoles, role.id);
       return listOfRolesIncludes && !approvedUsersIncludes;
     });
   // Print the result for debugging
   const hasDcApproverRole =
-    currentApprovers?.dcApproverStep !== null &&
+    !!currentApprovers?.dcApproverStep &&
     currentUser.roles?.some((role: UserRoleInfo) => {
       const {
         dcApproverStep: { listOfRoles, approvedUsers }
       } = currentApprovers;
       return (
-        listOfRoles?.includes(role.id) &&
-        !approvedUsers.includes(user.scopedId?.split(':')[1] as string)
+        roleMatches(listOfRoles, role.id) &&
+        !userAlreadyApproved(approvedUsers, user)
       );
     });
   return !!(hasPresentationRole || hasAmendmentRole || hasDcApproverRole);

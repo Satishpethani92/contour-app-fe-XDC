@@ -7,6 +7,9 @@ function localDevEnvModule() {
   return {
     /** @type {(entity: string) => string} */
     getProxyTarget(entity) {
+      if (entity === 'localhost' || entity === '127' || entity === '') {
+        entity = getFallbackEntity();
+      }
       let port = config.PORTS[entity];
       if (!port) {
         const fallbackEntity = getFallbackEntity();

@@ -84,14 +84,19 @@ export const locPartiesMembership = (locAggregated: LOCApplicationAggregated) =>
   locStatePartiesMembership(locStateLatest(locAggregated.locList));
 
 export const locStateObjectByLinearId =
-  (locAggregated: LOCApplicationAggregated) => (linearId: string) =>
-    [
+  (locAggregated: LOCApplicationAggregated) => (linearId: string) => {
+    const matchingStates = [
       ...locAggregated.locAmend,
       ...locAggregated.locList,
       locAggregated.locApp
-    ].find(
+    ].filter(
       state =>
         // @ts-ignore
         state._data?.linearId.id === linearId ||
         draftStateId(state as any) === linearId
     );
+
+    return (
+      matchingStates.find(state => state?.drafts?.length) ?? matchingStates[0]
+    );
+  };
